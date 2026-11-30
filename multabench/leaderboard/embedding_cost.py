@@ -14,7 +14,8 @@ import pandas as pd
 from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
 from multabench.encoders.constants import ImageEncoder, TextEncoder
-from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned
+from multabench.embeddings.hub import (CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned,
+                                       on_hub)
 
 EMBEDDING_COST_CSV = os.path.join(os.path.dirname(__file__), "embedding_cost.csv")
 TAR_SUFFIX = "-tar"
@@ -24,7 +25,7 @@ SMALL_TAR_ENCODERS = (str(TextEncoder.E5_SMALL_TAR), str(ImageEncoder.DINO_SMALL
 
 def embedding_cost() -> pd.DataFrame:
     rows = []
-    for encoder in CACHED_ENCODERS:
+    for encoder in filter(on_hub, CACHED_ENCODERS):
         for dataset in MulTaBenchDatasetID:
             if not embeds_dataset(encoder, dataset):
                 continue

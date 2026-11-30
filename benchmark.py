@@ -35,6 +35,7 @@ from multabench.encoders.constants import (DEFAULT_IMAGE_ENCODER, DEFAULT_TEXT_E
                                            TEXT_ENCODERS, TextEncoder)
 from multabench.embeddings.hub import reads_cache
 from multabench.interfaces.case.models import CASE_MODELS
+from multabench.interfaces.mmview import MMVIEW_MODELS
 from multabench.interfaces.tile.models import TILE_MODELS
 from multabench.result_keys import ResultKey, RunStatus
 from multabench.utils.hardware import CPU_RUN_HARDWARE, assert_hardware, run_hardware
@@ -52,7 +53,7 @@ BASELINES = [TabSTARv1p1,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
              MitraV2, LimiX2,
-             *TILE_MODELS, *CASE_MODELS]
+             *TILE_MODELS, *CASE_MODELS, *MMVIEW_MODELS]
 
 SHORT2MODELS = {model.SHORT_NAME: model for model in BASELINES}
 

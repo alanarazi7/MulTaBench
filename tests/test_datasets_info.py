@@ -5,7 +5,7 @@ from multabench.datasets.all_datasets import MulTaBenchDatasetID
 from multabench.datasets.hub import hf_repo_id
 from multabench.datasets.info import dataset_info
 from multabench.datasets.revisions import revision
-from multabench.embeddings.hub import CACHED_ENCODERS, embeddings_repo_id
+from multabench.embeddings.hub import CACHED_ENCODERS, embeddings_repo_id, on_hub
 from multabench.leaderboard.export import dataset_tier
 
 
@@ -31,6 +31,6 @@ def test_info_matches_the_repo(dataset_id):
 
 
 def test_every_repo_is_pinned_to_a_commit():
-    repos = [hf_repo_id(d) for d in MulTaBenchDatasetID] + [embeddings_repo_id(e) for e in CACHED_ENCODERS]
+    repos = [hf_repo_id(d) for d in MulTaBenchDatasetID] + [embeddings_repo_id(e) for e in CACHED_ENCODERS if on_hub(e)]
     for repo in repos:
         assert len(revision(repo)) == 40 and int(revision(repo), 16) >= 0
