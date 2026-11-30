@@ -79,8 +79,10 @@ class Adapters:
 @embedding_step
 def finetune_mmview(encoder: MMViewCache, x_train: DataFrame, y_train: Series, x: DataFrame, features: List[str],
                     dataset: MultimodalDataset, device: torch.device) -> Tuple[Adapters, None, dict]:
-    """The 8 copies tuned together on the training rows' examples, as finetune_e5 and finetune_dino build them, over one
-    frozen pass that also covers x's inputs, which they then embed."""
+    """The 8 copies tuned together on the training rows' examples, as finetune_e5 and finetune_dino build them, then
+    embedding x's inputs (the fold's train and test rows). x's test rows only go through the frozen layers, in eval
+    mode, in the one frozen pass done before training, so they need no second one; training and validation read the
+    training rows only, and no test label reaches this function."""
     packed.enable_tf32()
     packed.limit_gpu_memory(device)
     model_name = MMVIEW_CACHES[encoder].encoder_name
