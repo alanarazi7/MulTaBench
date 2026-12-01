@@ -1,3 +1,4 @@
+from typing import List
 from unittest.mock import patch
 
 import numpy as np
@@ -24,16 +25,25 @@ class KumoEstimator:
     def _inference(self):
         return torch.amp.autocast(self.device.type, dtype=torch.float16, enabled=self.device.type == "cuda")
 
-    def fit(self, x: DataFrame, y: Series):
+    def _table(self, x: DataFrame | List[DataFrame]):
+        """x as sdm's input; for one frame per view (MMView), ensemble member m reads frame m mod the views."""
+        import sdm
+        if isinstance(x, DataFrame):
+            return sdm.TableTensor.from_pandas(df=x, stypes=self.stypes, device=self.device)
+        return sdm.EnsembleTable.from_tables([self._table(frame) for frame in x],
+                                             member_table_ids=[m % len(x) for m in range(self.num_estimators)])
+
+    def fit(self, x: DataFrame | List[DataFrame], y: Series):
         import sdm
         from sdm.cache import Cache
         self.model = sdm.models.KumoTabular(task=self.task, size=self.size, device=self.device)
-        self.stypes = sdm.infer_stypes(x, _low_cardinality="infer")
-        x_context = sdm.TableTensor.from_pandas(df=x, stypes=self.stypes, device=self.device)
+        first = x if isinstance(x, DataFrame) else x[0]
+        self.stypes = sdm.infer_stypes(first, _low_cardinality="infer")
+        x_context = self._table(x)
         target_stype = "numerical" if self.task == "regression" else "categorical"
         y_context = sdm.TableTensor.from_pandas(df=y.rename(TARGET).to_frame(), stypes={TARGET: target_stype},
                                                 device=self.device)
-        rows, cols = x_context.shape[-2:]
+        rows, cols = first.shape
         # NVIDIA's adapter fits one ensemble member at a time above these sizes, to bound GPU memory.
         self.batch_size = 1 if rows > 2_000 or rows * cols >= 50_000 else self.num_estimators
         self.context = None
@@ -56,23 +66,22 @@ class KumoEstimator:
     def _generator(self) -> torch.Generator:
         return torch.Generator(self.device).manual_seed(SEED)
 
-    def _forward(self, x: DataFrame):
-        import sdm
-        x_query = sdm.TableTensor.from_pandas(df=x, stypes=self.stypes, device=self.device)
+    def _forward(self, x: DataFrame | List[DataFrame]):
+        x_query = self._table(x)
         with torch.inference_mode(), self._inference():
             if self.context is None:
                 return self.model.predict(x_query)
             return self.model(*self.context, x_query, num_estimators=self.num_estimators,
                               estimator_batch_size=self.batch_size, generator=self._generator())
 
-    def predict(self, x: DataFrame) -> np.ndarray:
+    def predict(self, x: DataFrame | List[DataFrame]) -> np.ndarray:
         """The mean of the predicted quantiles."""
         return self._forward(x).numerical.float().mean(dim=-1).cpu().numpy()
 
-    def predict_proba(self, x: DataFrame) -> np.ndarray:
+    def predict_proba(self, x: DataFrame | List[DataFrame]) -> np.ndarray:
         import sdm
         out = self._forward(x)
-        probs = np.zeros((len(x), self.n_classes), dtype=np.float32)
+        probs = np.zeros((len(x if isinstance(x, DataFrame) else x[0]), self.n_classes), dtype=np.float32)
         probs[:, [int(label) for label in out.columns[sdm.Stype.numerical]]] = out.numerical.float().cpu().numpy()
         return probs
 

@@ -1,0 +1,118 @@
+import copy
+
+import numpy as np
+import pytest
+import torch
+
+from multabench.datasets.all_datasets import MulTaBenchDatasetID
+from multabench.embeddings.hub import CACHED_ENCODERS, DEFAULT_ENCODERS, embeds_dataset, encoder_inputs, is_tuned
+from multabench.finetune.lora import TunableEncoder
+from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
+from multabench.finetune.train_args import LoraArgs
+from multabench.interfaces.constants import MMVIEW_LAYERS, MMViewCache
+from multabench.interfaces.mmview import CACHE_DIR_ENV, MMVIEW_MODELS, SEEDS, MMView4KumoTabular, view_slot
+
+TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
+CPU = torch.device("cpu")
+
+
+def test_systems_and_caches():
+    assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmview4tabpfn3p5"] == "MMView4-TabPFN-3.5"
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 6 and SEEDS[0] == 42
+    assert all(c in CACHED_ENCODERS and c not in DEFAULT_ENCODERS and is_tuned(c) == c.endswith("-mmview")
+               for c in MMViewCache)
+    assert embeds_dataset(MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET)
+    assert not embeds_dataset(MMViewCache.E5_SMALL_MMVIEW, IMAGE_TEXT)
+    assert embeds_dataset(MMViewCache.E5_LARGE_LAYERS, IMAGE_TEXT) and embeds_dataset(MMViewCache.DINO_SMALL_MMVIEW,
+                                                                                     IMAGE_TEXT)
+    assert encoder_inputs(MMViewCache.E5_SMALL_LAYERS, "title", ["a"]) == ["passage: title: a"]
+    assert MMVIEW_LAYERS[MMViewCache.E5_LARGE_LAYERS] == tuple(range(24, 16, -1))
+
+
+@pytest.mark.parametrize("k", [0, 4, 8])
+def test_views_take_k_adapters_then_layers(k):
+    assert [view_slot(v, k, True, 8) for v in range(8)] == [(True, v) for v in range(k)] + [(False, i) for i in
+                                                                                             range(8 - k)]
+    assert [view_slot(v, k, True, 2) for v in range(8)][k:] == [(False, i % 2) for i in range(8 - k)]
+    assert [view_slot(v, k, False, 8) for v in range(8)][:k] == [(False, 0)] * k
+
+
+def test_runs_need_the_cache_directory(monkeypatch):
+    monkeypatch.delenv(CACHE_DIR_ENV, raising=False)
+    assert CACHE_DIR_ENV in MMView4KumoTabular.env_error()
+
+
+def _packed(kind):
+    from transformers import BertConfig, BertModel, DINOv3ViTConfig, DINOv3ViTModel
+    torch.manual_seed(0)
+    if kind == TEXT:
+        base = BertModel(BertConfig(vocab_size=50, hidden_size=16, num_hidden_layers=4, num_attention_heads=2,
+                                    intermediate_size=32, max_position_embeddings=32)).eval()
+        modules = lambda l: [f"encoder.layer.{l}.attention.self.query", f"encoder.layer.{l}.output.dense"]
+    else:
+        base = DINOv3ViTModel(DINOv3ViTConfig(hidden_size=16, num_hidden_layers=4, num_attention_heads=2,
+                                              intermediate_size=32, image_size=32, patch_size=8,
+                                              num_register_tokens=2)).eval()
+        modules = lambda l: [f"layer.{l}.attention.q_proj", f"layer.{l}.mlp.up_proj"]
+    encoder = TunableEncoder(lambda: copy.deepcopy(base), modules, None, None)
+    model = build_packed(encoder, kind, [42, 43, 44], LoraArgs(learning_rate=1e-2, epochs=5, layers=2, batch_size=16),
+                         d_output=3, device=CPU)
+    with torch.no_grad():  # non-zero B, so the adapters matter
+        for name in model.adapted:
+            model.backbone.get_submodule(name).lora_B.normal_()
+    return model, base
+
+
+def _text_inputs(sequences):
+    lengths = np.array([len(s) for s in sequences])
+
+    def inputs(ids):
+        tokens = torch.zeros(len(ids), int(lengths[ids].max()), dtype=torch.long)
+        for j, i in enumerate(ids):
+            tokens[j, :lengths[i]] = torch.tensor(sequences[i])
+        return {"input_ids": tokens, "attention_mask": (tokens > 0).long()}
+    return inputs, lengths
+
+
+@pytest.mark.parametrize("kind", [TEXT, IMAGE])
+def test_packed_copies_equal_their_own_lora_model(kind):
+    from peft import LoraConfig, get_peft_model
+    model, base = _packed(kind)
+    if kind == TEXT:
+        inputs, lengths = _text_inputs([[1, 5, 7, 2], [1, 9, 2], [1, 3, 4, 6, 8, 2]])
+    else:
+        pixels, lengths = torch.randn(5, 3, 32, 32), None
+        inputs = lambda ids: {"pixel_values": pixels[ids]}
+    n, ids = (5, np.arange(5)) if lengths is None else (3, np.arange(3))
+    cache = PrefixCache(model, inputs, n, CPU, lengths, rows_per_batch=3)
+    with torch.no_grad():
+        packed = model.features(cache.captured(ids), torch.arange(3))
+    for k in range(3):
+        peft = get_peft_model(copy.deepcopy(base), LoraConfig(r=16, lora_alpha=32, target_modules=model.adapted)).eval()
+        with torch.no_grad():
+            for name in model.adapted:
+                peft.base_model.model.get_submodule(name).lora_A["default"].weight.copy_(
+                    model.backbone.get_submodule(name).lora_A[k])
+                peft.base_model.model.get_submodule(name).lora_B["default"].weight.copy_(
+                    model.backbone.get_submodule(name).lora_B[k])
+            last = peft(**inputs(ids)).last_hidden_state
+        mask = inputs(ids)["attention_mask"].unsqueeze(-1).float() if kind == TEXT else None
+        expected = last[:, 0] if kind == IMAGE else (last * mask).sum(1) / mask.sum(1)
+        torch.testing.assert_close(packed[k], expected, atol=1e-5, rtol=1e-4)
+
+
+def test_fine_tune_is_the_same_with_the_frozen_layers_rerun():
+    rng = np.random.default_rng(0)
+    inputs, lengths = _text_inputs([[1, *rng.integers(3, 50, size=rng.integers(2, 8)), 2] for _ in range(60)])
+    labels, items, out = torch.from_numpy(lengths % 3), np.arange(60), []
+    for rerun in (False, True):
+        model, _ = _packed(TEXT)
+        cache = PrefixCache(model, inputs, 60, CPU, lengths)
+        if rerun:
+            cache.store = None
+        stats = fit_packed(model, cache, items[:45], labels[:45], items[45:], labels[45:],
+                           LoraArgs(learning_rate=1e-2, epochs=5, layers=2, batch_size=16), 42, log=lambda s: None)
+        assert all(np.isfinite(stats["best_val_loss"]))
+        out.append(embed_packed(model, cache, items, l2_normalize=True))
+    assert out[0].shape == (60, 3, 16)
+    np.testing.assert_allclose(out[0], out[1], atol=1e-4)
