@@ -80,7 +80,10 @@ class PackedEncoder(nn.Module):
 
     @property
     def layers(self) -> nn.ModuleList:
-        return self.backbone.layer if self.kind == IMAGE else self.backbone.encoder.layer
+        if self.kind == TEXT:
+            return self.backbone.encoder.layer
+        # DINOv3ViTModel keeps its layers in .layer up to transformers 4, in .model.layer from 5.
+        return self.backbone.layer if hasattr(self.backbone, "layer") else self.backbone.model.layer
 
     def trainable(self) -> List[Tuple[str, nn.Parameter, bool]]:
         """(name, parameter, weight decay?), as the Trainer decays them: LoRA and head weights, not the head bias."""
@@ -219,16 +222,19 @@ class PrefixCache:
         h = self.store.index_select(0, pos.reshape(-1)).reshape(len(idx), len(steps), -1)
         mask = valid.long()
         h = h * mask[..., None].to(h.dtype)
-        args = (h, _bert_layer_mask(self.model.backbone, mask, h.dtype), *self.template[0])
+        args = (h, _bert_layer_mask(self.model.backbone, mask, h), *self.template[0])
         return args, dict(self.template[1]), mask
 
 
-def _bert_layer_mask(backbone: nn.Module, mask: Tensor, dtype: torch.dtype) -> Tensor:
+def _bert_layer_mask(backbone: nn.Module, mask: Tensor, h: Tensor) -> Optional[Tensor]:
     """The attention mask BertModel.forward gives its layers for a 2-D mask."""
+    if not hasattr(backbone, "get_extended_attention_mask"):  # transformers 5
+        from transformers.masking_utils import create_bidirectional_mask
+        return create_bidirectional_mask(config=backbone.config, inputs_embeds=h, attention_mask=mask)
     from transformers.modeling_attn_mask_utils import _prepare_4d_attention_mask_for_sdpa
     if getattr(backbone, "attn_implementation", None) == "sdpa" and \
             getattr(backbone, "position_embedding_type", "absolute") == "absolute":
-        return _prepare_4d_attention_mask_for_sdpa(mask, dtype, tgt_len=mask.shape[1])
+        return _prepare_4d_attention_mask_for_sdpa(mask, h.dtype, tgt_len=mask.shape[1])
     return backbone.get_extended_attention_mask(mask, mask.shape)
 
 
