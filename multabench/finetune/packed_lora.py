@@ -28,8 +28,7 @@ from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.train_args import LoraArgs
 
 TEXT, IMAGE = "text", "image"
-# A fine-tune takes at most an 80 GB GPU's memory, as upstream's A100s and H100s have, even on a larger GPU; the frozen
-# layers' outputs stay on it up to CACHE_GPU_BYTES.
+# A fine-tune uses at most 80 GB of GPU memory; the frozen layers' outputs stay on the GPU up to CACHE_GPU_BYTES.
 GPU_MEMORY_BYTES, CACHE_GPU_BYTES, MARGIN_BYTES = 80 * 10 ** 9, 40 * 2 ** 30, 6 * 2 ** 30
 # GPU bytes per token through the adapted layers with autograd, per copy, for a 384-wide encoder, scaled by width;
 # measured on DINOv3-S, estimated with a margin for E5. Without autograd, a quarter.
