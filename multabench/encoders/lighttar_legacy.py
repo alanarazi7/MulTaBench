@@ -1,4 +1,4 @@
-"""LightTAR 0.1.0 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600), as the -lighttar runs used it, on
+"""LightTAR 0.1.0 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600), as the -lighttar-legacy runs used it, on
 frozen E5 or DINO: each column's last and middle layers projected, on the training rows and their target, to its
 default 30 PCA and 5 supervised features. Needs the lighttar-legacy extra."""
 from typing import List, Optional, Tuple
@@ -9,7 +9,7 @@ from pandas import DataFrame, Series
 from multabench.embeddings.hub import CachedEmbeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.column_encoders import column_caches, column_texts
-from multabench.encoders.constants import LIGHTTAR_LAST_LAYER, require_lighttar
+from multabench.encoders.constants import LEGACY_LAST_LAYER, require_lighttar
 from multabench.encoders.dino.dino_encoder import DinoColumnEncoder, get_image_encoder, image_urls_to_embeddings
 from multabench.encoders.e5.e5_encoder import E5ColumnEncoder
 from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, get_vanilla_e5
@@ -79,12 +79,12 @@ class LightTARImageColumnEncoder(LightTARProjected, DinoColumnEncoder):
         return super().transform(embeddings).astype(np.float32)
 
 
-class LightTAREncoder(EmbeddingEncoder):
+class LegacyLightTAREncoder(EmbeddingEncoder):
     """LightTAR on the text columns, with the last layer from the frozen E5's cache and the middle from its own."""
 
     def column_encoders(self, x: DataFrame, columns: List[str], y: Optional[Series],
                         is_cls: bool) -> List[LightTARColumnEncoder]:
-        last = column_caches(LIGHTTAR_LAST_LAYER[self.name], self.dataset, columns)
+        last = column_caches(LEGACY_LAST_LAYER[self.name], self.dataset, columns)
         middle = self.caches(columns)
         model, tokenizer = None, None
         if not (set(last) & set(middle)).issuperset(columns):
@@ -94,7 +94,7 @@ class LightTAREncoder(EmbeddingEncoder):
                 for col in columns]
 
 
-class LightTARImageEncoder(EmbeddingEncoder):
+class LegacyLightTARImageEncoder(EmbeddingEncoder):
     """LightTAR on the image columns, with both of DINO's layers from its own cache."""
 
     def column_encoders(self, x: DataFrame, columns: List[str], y: Optional[Series],

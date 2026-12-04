@@ -24,24 +24,24 @@ read these embeddings rather than fine-tuning live, so a tuned encoder needs the
 training rows it was tuned on, so their embeddings fit the target better than the test rows' do, and the model
 fitted on them sees a cleaner signal than it gets at test time. This is kept as is, so all runs share it.
 
-[LightTAR](https://arxiv.org/abs/2611.17600) ([code](https://github.com/eilamshapira/LightTAR)), `e5-small-lighttar`
-and `e5-large-lighttar`, runs on frozen E5's last and middle layers, the twelfth of e5-large's 24 and the sixth of
-e5-small's 12. The frozen E5 cache already has the last layer, so LightTAR's own,
-`multabench/embeddings-e5-<size>-lighttar`, has only the middle one, keyed and pooled as E5's, and a run reads both.
-LightTAR projects each column on the training rows and their target to its
-default 30 PCA and 5 supervised features. Like `e5-small-tar`, it runs on the text datasets only.
-`dino-small-lighttar` does the same with DINO's CLS token on the image datasets. The frozen DINO cache has the last
-layer after DINO's final norm, while LightTAR reads it before, so `multabench/embeddings-dino-small-lighttar` has both
-the last and the middle layer, the sixth of 12; `dino-large-lighttar`'s, the twelfth of 24. Like `dino-small-tar`, their
-runs embed the text columns with frozen E5 of the same size. These runs need LightTAR 0.1.0 (`lighttar-legacy`).
+`e5-small-lighttar` runs [LightTAR](https://arxiv.org/abs/2611.17600)
+[0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) as released, with its defaults, on all the text
+columns together: each column's 30 PCA components of frozen e5-small and its five feature groups, lexical, neighbors,
+numeracy, attention and PLS, some fitted on all columns at once. It runs on the text datasets only.
+`dino-small-lighttar` runs it on the image column of the image datasets: PCA of frozen DINO, neighbors, attention and
+PLS; LightTAR fits text and image columns separately, and like `dino-small-tar` their text stays frozen `e5-small`.
+LightTAR runs the encoder itself, and its features depend on the fold's training rows and target, so its caches,
+`multabench/embeddings-<encoder>-lighttar`, are per fold, like a tuned encoder's: the training rows' out-of-fold
+features and the test rows' from its fit on all training rows, keyed by each row's index and its text cells or image
+path. A model's validation rows are training rows, so they get out-of-fold features too.
 
-`e5-small-lighttar2` runs [LightTAR 0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) as released,
-on all the text columns together: each column's 30 PCA components of frozen e5-small and its five feature groups,
-lexical, neighbors, numeracy, attention and PLS, some fitted on all columns at once, with its defaults. It runs
-e5-small itself, and its features depend on the fold's training rows and target, so its cache is per fold, like a
-tuned encoder's: the training rows' out-of-fold features and the test rows' from its fit on all training rows, keyed by
-each row's index and text cells. A model's validation rows are training rows, so they get out-of-fold features too.
-It runs on the text datasets only.
+LightTAR 0.1.0, `e5-small-lighttar-legacy` and `e5-large-lighttar-legacy`, ran on frozen E5's last and middle layers,
+the twelfth of e5-large's 24 and the sixth of e5-small's 12. The frozen E5 cache already has the last layer, so its own,
+`multabench/embeddings-e5-<size>-lighttar-legacy`, has only the middle one, keyed and pooled as E5's, and a run reads
+both. It projects each column on the training rows and their target to its default 30 PCA and 5 supervised features,
+on the text datasets only. `dino-<size>-lighttar-legacy` does the same with DINO's CLS token on the image datasets. The
+frozen DINO cache has the last layer after DINO's final norm, while LightTAR reads it before, so its caches have both
+the last and the middle layer. These runs need LightTAR 0.1.0 (`lighttar-legacy`).
 
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but

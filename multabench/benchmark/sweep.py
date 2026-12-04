@@ -10,7 +10,7 @@ from multabench.benchmark.load import download_dataset
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
-from multabench.encoders.constants import LIGHTTAR_LAST_LAYER, ImageEncoder, TextEncoder
+from multabench.encoders.constants import LEGACY_LAST_LAYER, ImageEncoder, TextEncoder
 from multabench.embeddings.hub import CACHED_ENCODERS, download_embeddings, is_tuned
 from multabench.result_keys import ResultKey, RunStatus
 
@@ -22,8 +22,9 @@ IMAGE_TEXT_TEXT_ENCODERS = {ImageEncoder.DINO_SMALL: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_SMALL_TAR: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_LARGE: TextEncoder.E5_LARGE,
                             ImageEncoder.DINO_LARGE_TAR: TextEncoder.E5_LARGE,
-                            ImageEncoder.DINO_SMALL_LIGHTTAR: TextEncoder.E5_SMALL,
-                            ImageEncoder.DINO_LARGE_LIGHTTAR: TextEncoder.E5_LARGE}
+                            ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY: TextEncoder.E5_SMALL,
+                            ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY: TextEncoder.E5_LARGE,
+                            ImageEncoder.DINO_SMALL_LIGHTTAR: TextEncoder.E5_SMALL}
 
 
 def select_datasets(names: Optional[List[str]], modalities: Optional[List[Modality]]) -> List[MulTaBenchDatasetID]:
@@ -86,7 +87,7 @@ def prefetch(runs: List[Run]):
     for dataset in sorted({run.dataset for run in runs}):
         download_dataset(MulTaBenchDatasetID[dataset])
     caches = {(encoder, run.dataset, *((run.size, run.fold) if is_tuned(encoder) else (None, None)))
-              for run in runs for encoder in (run.text_encoder, LIGHTTAR_LAST_LAYER.get(run.text_encoder),
+              for run in runs for encoder in (run.text_encoder, LEGACY_LAST_LAYER.get(run.text_encoder),
                                               run.image_encoder) if encoder in CACHED_ENCODERS}
     for encoder, dataset, size, fold in sorted(caches, key=str):
         download_embeddings(encoder, MulTaBenchDatasetID[dataset], size=size, fold=fold)
