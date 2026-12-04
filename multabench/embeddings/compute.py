@@ -18,7 +18,7 @@ from multabench.encoders.dino.dino_encoder import get_image_encoder, image_urls_
 from multabench.encoders.dino.dino_finetune import finetune_dino
 from multabench.encoders.e5.constants import E5_LORA
 from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, finetune_e5, get_vanilla_e5
-from multabench.encoders.lighttar_encoder import middle_layer
+from multabench.encoders.lighttar_legacy import middle_layer
 from multabench.embeddings.hub import (CachedEncoder, encoder_inputs, encoder_spec, input_values, is_tuned,
                                        write_embeddings)
 from multabench.interfaces.case.rows import case_row_keys, embed_case_rows, load_case

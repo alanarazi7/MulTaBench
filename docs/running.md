@@ -34,6 +34,8 @@ three. A model whose requirements conflict with that lock declares its own venv 
 `requirements-<ENV>.txt` and set up with `source init.sh <ENV>`: Causilo, which needs a newer torch, runs in
 `.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, and LimiX-2 in `.venv-limix2`, on the
 Python 3.12 its lock names. `sweep.py` writes each model's venv python into its jobs, so one sweep covers every model.
+Every lock has LightTAR 0.2.0, the `lighttar` extra, for the `-lighttar2` encoders; the `-lighttar` runs used 0.1.0,
+the `lighttar-legacy` extra: `pip install lighttar==0.1.0` in a venv to rerun them.
 
 ## One run
 

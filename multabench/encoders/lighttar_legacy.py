@@ -1,16 +1,15 @@
-"""LightTAR (Shapira et al., 2026, https://arxiv.org/abs/2611.17600) on frozen E5 or DINO: each column's last and
-middle layers projected, on the training rows and their target, to its default 30 PCA and 5 supervised features."""
+"""LightTAR 0.1.0 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600), as the -lighttar runs used it, on
+frozen E5 or DINO: each column's last and middle layers projected, on the training rows and their target, to its
+default 30 PCA and 5 supervised features. Needs the lighttar-legacy extra."""
 from typing import List, Optional, Tuple
 
 import numpy as np
-from lighttar import LightTARProjection
-from lighttar.encoder import resolve_layers
 from pandas import DataFrame, Series
 
 from multabench.embeddings.hub import CachedEmbeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.column_encoders import column_caches, column_texts
-from multabench.encoders.constants import LIGHTTAR_LAST_LAYER
+from multabench.encoders.constants import LIGHTTAR_LAST_LAYER, require_lighttar
 from multabench.encoders.dino.dino_encoder import DinoColumnEncoder, get_image_encoder, image_urls_to_embeddings
 from multabench.encoders.e5.e5_encoder import E5ColumnEncoder
 from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, get_vanilla_e5
@@ -18,6 +17,8 @@ from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, get_vanilla
 
 def middle_layer(num_hidden_layers: int) -> int:
     """The index into the encoder's hidden states of LightTAR's default middle layer."""
+    require_lighttar("0.1.0", extra="lighttar-legacy")
+    from lighttar.encoder import resolve_layers
     return resolve_layers(["middle"], num_hidden_layers)[0]
 
 
@@ -27,6 +28,8 @@ class LightTARProjected:
     is_cls: bool
 
     def fit(self, embeddings: np.ndarray):
+        require_lighttar("0.1.0", extra="lighttar-legacy")
+        from lighttar import LightTARProjection
         task = "classification" if self.is_cls else "regression"
         self.projection = LightTARProjection(task=task).fit(embeddings, np.asarray(self.y))
         return self

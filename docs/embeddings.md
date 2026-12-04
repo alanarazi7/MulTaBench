@@ -33,7 +33,13 @@ default 30 PCA and 5 supervised features. Like `e5-small-tar`, it runs on the te
 `dino-small-lighttar` does the same with DINO's CLS token on the image datasets. The frozen DINO cache has the last
 layer after DINO's final norm, while LightTAR reads it before, so `multabench/embeddings-dino-small-lighttar` has both
 the last and the middle layer, the sixth of 12; `dino-large-lighttar`'s, the twelfth of 24. Like `dino-small-tar`, their
-runs embed the text columns with frozen E5 of the same size.
+runs embed the text columns with frozen E5 of the same size. These runs need LightTAR 0.1.0 (`lighttar-legacy`).
+
+`e5-small-lighttar2` runs [LightTAR 0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) as released,
+on all the text columns together: each column's 30 PCA components of frozen e5-small and its five feature groups,
+lexical, neighbors, numeracy, attention and PLS, some fitted on all columns at once, with its defaults. It reads no
+cache: it runs e5-small itself, for the token states and the layers its groups read. The training rows get its
+out-of-fold features and the test rows those of its fit on all training rows. It runs on the text datasets only.
 
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but
