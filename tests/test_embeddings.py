@@ -13,7 +13,7 @@ from multabench.embeddings.hub import (CACHED_ENCODERS, META_JSON, CachedEmbeddi
                                        embeddings_dir, embeddings_repo_id, embeds_dataset, encoder_inputs, input_values, parse_encoder,
                                        read_embeddings, reads_cache, write_embeddings)
 from multabench.embeddings.jobs import EmbeddingJob, list_jobs, pending_jobs
-from multabench.encoders import column_encoders, constants, lighttar_legacy
+from multabench.encoders import column_encoders, constants, lighttar2, lighttar_legacy
 from multabench.encoders.column_encoders import transform_columns
 from multabench.encoders.constants import IMAGE_ENCODERS, ImageEncoder, TEXT_ENCODERS, TF_IDF, TextEncoder
 from multabench.encoders.dino import dino_encoder
@@ -245,6 +245,25 @@ def test_lighttar2_fits_all_text_columns_together(monkeypatch):
     np.testing.assert_allclose(x_train[out.columns].to_numpy(), out.to_numpy(), rtol=1e-5)
     x_test = transform_columns(test, encoders=encoders)
     np.testing.assert_allclose(x_test[out.columns].to_numpy(), expected.transform(test[["body", "title"]]), rtol=1e-5)
+
+
+def test_lighttar2_reads_its_folds_features_by_row(monkeypatch):
+    x = DataFrame({"title": [f"t{i % 5}" for i in range(20)], "body": ["same"] * 20, "n": np.arange(20.0)})
+    features = np.random.default_rng(0).normal(size=(20, 3)).astype(np.float32)
+    keys = lighttar2.lighttar_row_keys(x, ["title", "body"])
+    meta = {"features": ["title", "body"], "names": ["body__pca_0", "body__lexical_0", "title__pca_0"]}
+    cache = CachedEmbeddings(inputs=keys, embeddings=features, meta=meta)
+    monkeypatch.setattr(column_encoders, "cached_embeddings", lambda encoder, dataset, size, fold: cache)
+    monkeypatch.setattr(lighttar2, "fit_lighttar", lambda *a, **k: pytest.fail("fitted LightTAR on a cached fold"))
+    lt = make_encoder(TextEncoder.E5_SMALL_LIGHTTAR2, device="cpu", dataset=TEXT, size=Size.TEN_K, fold=1)
+    train, test = x.iloc[:15], x.iloc[15:]
+    encoders, train_embeddings = lt.fit(train, columns=["title", "body"], y=Series(np.zeros(15)))
+    x_train = transform_columns(train, encoders=encoders, train_embeddings=train_embeddings)
+    assert list(x_train.columns) == ["n", *meta["names"]]
+    np.testing.assert_array_equal(x_train[meta["names"]].to_numpy(), features[:15])
+    np.testing.assert_array_equal(transform_columns(test, encoders=encoders)[meta["names"]].to_numpy(), features[15:])
+    with pytest.raises(KeyError, match="no cached embedding"):
+        transform_columns(test.set_index(test.index + 100), encoders=encoders)
 
 
 def test_a_lighttar_encoder_checks_the_installed_version(monkeypatch):

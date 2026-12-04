@@ -45,7 +45,8 @@ TEXT_ENCODERS = {
     TextEncoder.E5_LARGE_TAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
     TextEncoder.E5_SMALL_LIGHTTAR: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=False),
     TextEncoder.E5_LARGE_LIGHTTAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=False),
-    TextEncoder.E5_SMALL_LIGHTTAR2: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=False),
+    # Not fine-tuned, but cached per fold like the tuned encoders, as LightTAR fits the fold's training rows and target.
+    TextEncoder.E5_SMALL_LIGHTTAR2: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
 }
 # LightTAR reads the last layer from its frozen encoder's cache; its own cache has only the middle layer.
 LIGHTTAR_LAST_LAYER = {TextEncoder.E5_SMALL_LIGHTTAR: TextEncoder.E5_SMALL,

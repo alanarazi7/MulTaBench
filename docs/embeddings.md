@@ -37,9 +37,11 @@ runs embed the text columns with frozen E5 of the same size. These runs need Lig
 
 `e5-small-lighttar2` runs [LightTAR 0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) as released,
 on all the text columns together: each column's 30 PCA components of frozen e5-small and its five feature groups,
-lexical, neighbors, numeracy, attention and PLS, some fitted on all columns at once, with its defaults. It reads no
-cache: it runs e5-small itself, for the token states and the layers its groups read. The training rows get its
-out-of-fold features and the test rows those of its fit on all training rows. It runs on the text datasets only.
+lexical, neighbors, numeracy, attention and PLS, some fitted on all columns at once, with its defaults. It runs
+e5-small itself, and its features depend on the fold's training rows and target, so its cache is per fold, like a
+tuned encoder's: the training rows' out-of-fold features and the test rows' from its fit on all training rows, keyed by
+each row's index and text cells. A model's validation rows are training rows, so they get out-of-fold features too.
+It runs on the text datasets only.
 
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but

@@ -18,6 +18,7 @@ from multabench.encoders.dino.dino_encoder import get_image_encoder, image_urls_
 from multabench.encoders.dino.dino_finetune import finetune_dino
 from multabench.encoders.e5.constants import E5_LORA
 from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, finetune_e5, get_vanilla_e5
+from multabench.encoders.lighttar2 import fit_lighttar, lighttar_row_keys, transform_lighttar
 from multabench.encoders.lighttar_legacy import middle_layer
 from multabench.embeddings.hub import (CachedEncoder, encoder_inputs, encoder_spec, input_values, is_tuned,
                                        write_embeddings)
@@ -36,7 +37,7 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
                        size: Optional[Size] = None, fold: Optional[int] = None):
     """A frozen encoder embeds every row of the dataset. A tuned one is fine-tuned on the fold's training rows, as a run
     would, then embeds the fold's train and test rows; its LoRA adapter is saved next to the embeddings. CASE takes the
-    fold's training rows as its context instead."""
+    fold's training rows as its context instead, and LightTAR 0.2.0 is fitted on them and their target."""
     meta: Dict[str, Any] = {"dataset": dataset.dataset_id.name, "encoder": str(encoder),
                             "model": encoder_spec(encoder).encoder_name}
     if is_tuned(encoder):
@@ -55,6 +56,10 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
     model, processor = None, None
     if features and encoder == Interface.CASE:
         model = load_case(split.x_train, split.y_train)
+    elif features and encoder == TextEncoder.E5_SMALL_LIGHTTAR2:
+        model, train = fit_lighttar(_texts(split.x_train, features), split.y_train, features, is_cls=dataset.is_cls,
+                                    model_name=encoder_spec(encoder).encoder_name, device=device)
+        meta.update(names=[str(name) for name in model.get_feature_names_out()])
     elif features and is_tuned(encoder):
         model, processor, stats = _finetune(encoder, split.x_train, split.y_train, features, dataset, device)
         model.save_pretrained(path)
@@ -67,6 +72,8 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
         inputs, embeddings, seconds = _encode_rows(x, dataset.image_column, features, device)
     elif encoder == Interface.CASE:
         inputs, embeddings, seconds = _encode_case_rows(x, model)
+    elif encoder == TextEncoder.E5_SMALL_LIGHTTAR2:
+        inputs, embeddings, seconds = _lighttar_rows(split, features, model, train)
     else:
         inputs, embeddings, seconds = _encode(x, dataset.image_folder, encoder, features, model, processor, device)
     total_seconds = load_seconds + sum(seconds.values())
@@ -105,10 +112,26 @@ def _finetune(encoder: CachedEncoder, x_train: DataFrame, y_train: Series, featu
     """The encoder fine-tuned as a run fine-tunes it: on the training rows, texts after the missing-text fill."""
     model_name = encoder_spec(encoder).encoder_name
     if isinstance(encoder, TextEncoder):
-        texts = transform_feature_types(x_train[features], numerical_features=set(), image_features=set())
-        return finetune_e5(texts, y_train, features, is_cls=dataset.is_cls, device=device, model_name=model_name)
+        return finetune_e5(_texts(x_train, features), y_train, features, is_cls=dataset.is_cls, device=device,
+                           model_name=model_name)
     return finetune_dino(x_train[features[0]], y_train, is_cls=dataset.is_cls, image_folder=dataset.image_folder,
                          device=device, model_name=model_name)
+
+
+def _texts(x: DataFrame, features: List[str]) -> DataFrame:
+    """The text columns as a run's encoder gets them: after the missing-text fill."""
+    return transform_feature_types(x[features], numerical_features=set(), image_features=set())
+
+
+def _lighttar_rows(split, features: List[str], lighttar: Any,
+                   train: np.ndarray) -> Tuple[List[str], np.ndarray, Dict[str, float]]:
+    """LightTAR 0.2.0: the training rows' out-of-fold features, from its fit, and the test rows' from its transform."""
+    x_train, x_test = _texts(split.x_train, features), _texts(split.x_test, features)
+    test = transform_lighttar(lighttar, x_test, features)
+    seconds = {"rows": pop_embedding_seconds()}
+    print(f"LightTAR's {train.shape[1]} features of {len(x_train)} train and {len(x_test)} test rows")
+    keys = lighttar_row_keys(x_train, features) + lighttar_row_keys(x_test, features)
+    return keys, np.concatenate([train, test]), seconds
 
 
 def _encode(x: DataFrame, image_folder: str, encoder: CachedEncoder, features: List[str], model: Any, processor: Any,
