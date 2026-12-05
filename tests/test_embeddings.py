@@ -1,6 +1,8 @@
+from functools import partial
+from importlib.metadata import version
+
 import numpy as np
 import pytest
-from lighttar import LightTARProjection
 from pandas import DataFrame, Series
 
 from multabench.baselines.preprocessing.nulls import MISSING_VALUE
@@ -11,7 +13,7 @@ from multabench.embeddings.hub import (CACHED_ENCODERS, META_JSON, CachedEmbeddi
                                        embeddings_dir, embeddings_repo_id, embeds_dataset, encoder_inputs, input_values, parse_encoder,
                                        read_embeddings, reads_cache, write_embeddings)
 from multabench.embeddings.jobs import EmbeddingJob, list_jobs, pending_jobs
-from multabench.encoders import column_encoders, lighttar_encoder
+from multabench.encoders import column_encoders, constants, lighttar_encoder, lighttar_legacy
 from multabench.encoders.column_encoders import transform_columns
 from multabench.encoders.constants import IMAGE_ENCODERS, ImageEncoder, TEXT_ENCODERS, TF_IDF, TextEncoder
 from multabench.encoders.dino import dino_encoder
@@ -23,6 +25,7 @@ from multabench.encoders.registry import ENCODER_CLASSES, make_encoder
 
 TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING
 IMAGE_TEXT = MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
+legacy_lighttar = pytest.mark.skipif(version("lighttar") != "0.1.0", reason="needs the lighttar-legacy extra")
 
 
 def test_one_repo_per_encoder():
@@ -59,10 +62,12 @@ def test_encoders_follow_the_benchmark_runs(dataset_id):
     assert embeds_dataset(ImageEncoder.DINO_LARGE, dataset_id) == modality.has_images
     assert embeds_dataset(TextEncoder.E5_LARGE_TAR, dataset_id) == (modality == Modality.TEXT)
     assert embeds_dataset(ImageEncoder.DINO_LARGE_TAR, dataset_id) == modality.has_images
-    for encoder in (ImageEncoder.DINO_SMALL_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR):
+    for encoder in (ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY):
         assert embeds_dataset(encoder, dataset_id) == modality.has_images
-    for encoder in (TextEncoder.E5_SMALL_LIGHTTAR, TextEncoder.E5_LARGE_LIGHTTAR):
+    for encoder in (TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, TextEncoder.E5_LARGE_LIGHTTAR_LEGACY):
         assert embeds_dataset(encoder, dataset_id) == (modality == Modality.TEXT)
+    assert embeds_dataset(TextEncoder.E5_SMALL_LIGHTTAR, dataset_id) == (modality == Modality.TEXT)
+    assert embeds_dataset(ImageEncoder.DINO_SMALL_LIGHTTAR, dataset_id) == modality.has_images
 
 
 def test_round_trip_and_lookup(tmp_path):
@@ -162,21 +167,23 @@ def test_text_features_look_their_texts_up_in_the_cache(monkeypatch):
         transform_columns(DataFrame({"title": ["a text the cache never saw"]}), encoders=encoders)
 
 
-def test_lighttar_reads_the_last_layer_from_e5_and_the_middle_from_its_own_cache(monkeypatch):
+@legacy_lighttar
+def test_legacy_lighttar_reads_the_last_layer_from_e5_and_the_middle_from_its_own_cache(monkeypatch):
     rng = np.random.default_rng(0)
     texts = [f"t{i % 40}" for i in range(60)]
     distinct = sorted(set(texts))
     keys = encoder_inputs(TextEncoder.E5_SMALL, "title", distinct)
     last, middle = rng.normal(size=(2, len(distinct), 32)).astype(np.float32)
     caches = {encoder: CachedEmbeddings(inputs=keys, embeddings=vectors, meta={"features": ["title"]})
-              for encoder, vectors in ((TextEncoder.E5_SMALL, last), (TextEncoder.E5_SMALL_LIGHTTAR, middle))}
+              for encoder, vectors in ((TextEncoder.E5_SMALL, last), (TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, middle))}
     monkeypatch.setattr(column_encoders, "cached_embeddings", lambda encoder, dataset, size, fold: caches[encoder])
-    monkeypatch.setattr(lighttar_encoder, "get_vanilla_e5", lambda *a, **k: pytest.fail("loaded E5 for cached columns"))
+    monkeypatch.setattr(lighttar_legacy, "get_vanilla_e5", lambda *a, **k: pytest.fail("loaded E5 for cached columns"))
     x, y = DataFrame({"title": texts}), Series(rng.integers(0, 2, size=60))
-    encoders, train_embeddings = make_encoder(TextEncoder.E5_SMALL_LIGHTTAR, device="cpu", dataset=TEXT).fit(
+    encoders, train_embeddings = make_encoder(TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, device="cpu", dataset=TEXT).fit(
         x, columns=["title"], y=y, is_cls=True)
     rows = [distinct.index(t) for t in texts]
     np.testing.assert_array_equal(train_embeddings["title"], np.stack([last[rows], middle[rows]], axis=1))
+    from lighttar import LightTARProjection
     expected = LightTARProjection(task="classification").fit(train_embeddings["title"], y.to_numpy())
     x_test = transform_columns(x, encoders=encoders)
     assert list(x_test.columns) == [f"title_txt_lighttar_{i}" for i in range(35)]
@@ -201,22 +208,86 @@ def test_image_features_look_their_files_up_in_the_cache(monkeypatch):
     np.testing.assert_allclose(x_test.to_numpy(), encoders["photo"].transform(expected[test_idx]), rtol=1e-5)
 
 
-def test_lighttar_reads_both_dino_layers_from_its_cache(monkeypatch):
+@legacy_lighttar
+def test_legacy_lighttar_reads_both_dino_layers_from_its_cache(monkeypatch):
     rng = np.random.default_rng(0)
     files = [f"images/{i % 40}.jpg" for i in range(60)]
     distinct = sorted(set(files))
     layers = rng.normal(size=(len(distinct), 2, 32)).astype(np.float32)
     cache = CachedEmbeddings(inputs=distinct, embeddings=layers, meta={"features": ["photo"]})
     monkeypatch.setattr(column_encoders, "cached_embeddings", lambda encoder, dataset, size, fold: cache)
-    monkeypatch.setattr(lighttar_encoder, "get_image_encoder", lambda *a, **k: pytest.fail("loaded DINO, cached"))
+    monkeypatch.setattr(lighttar_legacy, "get_image_encoder", lambda *a, **k: pytest.fail("loaded DINO, cached"))
     x, y = DataFrame({"photo": files}), Series(rng.normal(size=60))
-    encoders, train_embeddings = make_encoder(ImageEncoder.DINO_SMALL_LIGHTTAR, device="cpu", dataset=IMAGE_TEXT,
+    encoders, train_embeddings = make_encoder(ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, device="cpu", dataset=IMAGE_TEXT,
                                               image_folder="unused").fit(x, columns=["photo"], y=y, is_cls=False)
     np.testing.assert_array_equal(train_embeddings["photo"], layers[[distinct.index(f) for f in files]])
+    from lighttar import LightTARProjection
     expected = LightTARProjection(task="regression").fit(train_embeddings["photo"], y.to_numpy())
     x_test = transform_columns(x, encoders=encoders)
     assert list(x_test.columns) == [f"photo_img_lighttar_{i}" for i in range(35)]
     np.testing.assert_allclose(x_test.to_numpy(), expected.transform(train_embeddings["photo"]), rtol=1e-5)
+
+
+@pytest.mark.skipif(version("lighttar") != "0.2.0", reason="needs the lighttar extra")
+def test_lighttar_fits_all_text_columns_together(monkeypatch):
+    import lighttar
+    no_encoder = partial(lighttar.LightTAR, neighbors=False, attention=False, pls=False, n_pca=0, parallel=False)
+    monkeypatch.setattr(lighttar, "LightTAR", no_encoder)
+    rng = np.random.default_rng(0)
+    x = DataFrame({"title": [f"a {i % 7} costs ${i} in {1990 + i % 30}" for i in range(80)],
+                   "body": [f"word{i % 11} and word{i % 5}" for i in range(80)], "n": np.arange(80.0)})
+    y = Series(rng.integers(0, 2, size=80))
+    train, test = x.iloc[:60], x.iloc[60:]
+    encoders, train_embeddings = make_encoder(TextEncoder.E5_SMALL_LIGHTTAR, device="cpu").fit(
+        train, columns=["title", "body"], y=y.iloc[:60], is_cls=True)
+    expected = no_encoder(columns=["body", "title"], task="classification", random_state=42)
+    out = expected.fit_transform(train[["body", "title"]], y.iloc[:60].to_numpy())
+    x_train = transform_columns(train, encoders=encoders, train_embeddings=train_embeddings)
+    assert list(x_train.columns) == ["n", *out.columns]
+    np.testing.assert_allclose(x_train[out.columns].to_numpy(), out.to_numpy(), rtol=1e-5)
+    x_test = transform_columns(test, encoders=encoders)
+    np.testing.assert_allclose(x_test[out.columns].to_numpy(), expected.transform(test[["body", "title"]]), rtol=1e-5)
+
+
+def test_lighttar_reads_its_folds_features_by_row(monkeypatch):
+    x = DataFrame({"title": [f"t{i % 5}" for i in range(20)], "body": ["same"] * 20, "n": np.arange(20.0)})
+    features = np.random.default_rng(0).normal(size=(20, 3)).astype(np.float32)
+    keys = lighttar_encoder.lighttar_row_keys(x, ["title", "body"])
+    meta = {"features": ["title", "body"], "names": ["body__pca_0", "body__lexical_0", "title__pca_0"]}
+    cache = CachedEmbeddings(inputs=keys, embeddings=features, meta=meta)
+    monkeypatch.setattr(column_encoders, "cached_embeddings", lambda encoder, dataset, size, fold: cache)
+    monkeypatch.setattr(lighttar_encoder, "fit_lighttar", lambda *a, **k: pytest.fail("fitted LightTAR, cached"))
+    lt = make_encoder(TextEncoder.E5_SMALL_LIGHTTAR, device="cpu", dataset=TEXT, size=Size.TEN_K, fold=1)
+    train, test = x.iloc[:15], x.iloc[15:]
+    encoders, train_embeddings = lt.fit(train, columns=["title", "body"], y=Series(np.zeros(15)))
+    x_train = transform_columns(train, encoders=encoders, train_embeddings=train_embeddings)
+    assert list(x_train.columns) == ["n", *meta["names"]]
+    np.testing.assert_array_equal(x_train[meta["names"]].to_numpy(), features[:15])
+    np.testing.assert_array_equal(transform_columns(test, encoders=encoders)[meta["names"]].to_numpy(), features[15:])
+    with pytest.raises(KeyError, match="no cached embedding"):
+        transform_columns(test.set_index(test.index + 100), encoders=encoders)
+
+
+def test_lighttar_reads_the_image_columns_features_from_its_fold(monkeypatch):
+    x = DataFrame({"photo": [f"img/{i % 7}.jpg" for i in range(20)], "n": np.arange(20.0)})
+    features = np.random.default_rng(0).normal(size=(20, 2)).astype(np.float32)
+    meta = {"features": ["photo"], "names": ["photo__pca_0", "photo__neighbors_0"]}
+    cache = CachedEmbeddings(inputs=lighttar_encoder.lighttar_row_keys(x, ["photo"]), embeddings=features, meta=meta)
+    monkeypatch.setattr(column_encoders, "cached_embeddings", lambda encoder, dataset, size, fold: cache)
+    monkeypatch.setattr(lighttar_encoder, "fit_lighttar", lambda *a, **k: pytest.fail("fitted LightTAR, cached"))
+    lt = make_encoder(ImageEncoder.DINO_SMALL_LIGHTTAR, device="cpu", dataset=IMAGE_TEXT, size=Size.TEN_K, fold=0,
+                      image_folder="images")
+    encoders, train_embeddings = lt.fit(x.iloc[:15], columns=["photo"], y=Series(np.zeros(15)))
+    np.testing.assert_array_equal(train_embeddings["photo"], features[:15])
+    x_test = transform_columns(x.iloc[15:], encoders=encoders)
+    assert list(x_test.columns) == ["n", *meta["names"]]
+    np.testing.assert_array_equal(x_test[meta["names"]].to_numpy(), features[15:])
+
+
+def test_a_lighttar_encoder_checks_the_installed_version(monkeypatch):
+    monkeypatch.setattr(constants, "version", lambda package: "0.2.0")
+    with pytest.raises(ImportError, match=r"needs lighttar==0\.1\.0, not 0\.2\.0.*lighttar-legacy"):
+        constants.require_lighttar("0.1.0", extra="lighttar-legacy")
 
 
 def _tuned_cache(texts, columns):

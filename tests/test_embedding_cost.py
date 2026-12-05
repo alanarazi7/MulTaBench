@@ -16,8 +16,8 @@ def test_large_frozen_caches_keep_their_own_encoding_time():
     assert with_tar_encode_times(caches)["encode_s_per_1k"].tolist() == [9.0, 2.0]
 
 
-def test_lighttar_caches_take_their_frozen_twins_time():
-    encoders = ["e5-small", "e5-small-tar", "e5-small-lighttar", "e5-large", "e5-large-lighttar"]
+def test_legacy_lighttar_caches_take_their_frozen_twins_time():
+    encoders = ["e5-small", "e5-small-tar", "e5-small-lighttar-legacy", "e5-large", "e5-large-lighttar-legacy"]
     caches = pd.DataFrame({"dataset": ["A"] * 5, "encoder": encoders,
                            "fold": [None, 0, None, None, None], "encode_s_per_1k": [9.0, 2.0, 5.0, 3.0, 8.0]})
     assert with_tar_encode_times(caches)["encode_s_per_1k"].tolist() == [2.0, 2.0, 2.0, 3.0, 3.0]
