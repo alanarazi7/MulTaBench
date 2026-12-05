@@ -170,3 +170,18 @@ def test_data_dir_files_skips_encoders_the_dataset_does_not_use():
                      join("embeddings-dino-small", IMAGE.value, "embeddings.npz"),
                      join("embeddings-dino-small", IMAGE.value, "meta.json")]
     assert join(IMAGE.value, "images") not in data_dir_files(IMAGE, encoders=[], with_image_files=False)
+
+
+@pytest.mark.parametrize("image_encoder, with_images", [(ImageEncoder.DINO_SMALL_LIGHTTAR, False), (None, True)])
+def test_the_benchmark_fetches_image_files_only_without_a_cache(monkeypatch, image_encoder, with_images):
+    from multabench.baselines.benchmarks import evaluate
+    asked = []
+
+    def stop(dataset_id, with_image_files=True):
+        asked.append(with_image_files)
+        raise StopIteration
+    monkeypatch.setattr(evaluate, "load_multabench_dataset", stop)
+    with pytest.raises(StopIteration):
+        evaluate.evaluate_on_dataset(type("M", (), {"MODEL_NAME": "m"}), IMAGE, fold=0, device=None,
+                                     image_encoder=image_encoder)
+    assert asked == [with_images]

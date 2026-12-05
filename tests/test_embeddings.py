@@ -201,7 +201,7 @@ def test_image_features_look_their_files_up_in_the_cache(monkeypatch):
     x = DataFrame({"photo": files})
     expected = vectors[[distinct.index(f) for f in files]]
     train_idx, test_idx = rng.permutation(60)[:45], np.arange(60)[::4]
-    dino = make_encoder(ImageEncoder.DINO_SMALL, device="cpu", dataset=IMAGE_TEXT, image_folder="unused")
+    dino = make_encoder(ImageEncoder.DINO_SMALL, device="cpu", dataset=IMAGE_TEXT, image_folder=None)
     encoders, train_embeddings = dino.fit(x.iloc[train_idx], columns=["photo"])
     np.testing.assert_array_equal(train_embeddings["photo"], expected[train_idx])
     x_test = transform_columns(x.iloc[test_idx], encoders=encoders)
@@ -219,7 +219,7 @@ def test_legacy_lighttar_reads_both_dino_layers_from_its_cache(monkeypatch):
     monkeypatch.setattr(lighttar_legacy, "get_image_encoder", lambda *a, **k: pytest.fail("loaded DINO, cached"))
     x, y = DataFrame({"photo": files}), Series(rng.normal(size=60))
     encoders, train_embeddings = make_encoder(ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, device="cpu", dataset=IMAGE_TEXT,
-                                              image_folder="unused").fit(x, columns=["photo"], y=y, is_cls=False)
+                                              image_folder=None).fit(x, columns=["photo"], y=y, is_cls=False)
     np.testing.assert_array_equal(train_embeddings["photo"], layers[[distinct.index(f) for f in files]])
     from lighttar import LightTARProjection
     expected = LightTARProjection(task="regression").fit(train_embeddings["photo"], y.to_numpy())

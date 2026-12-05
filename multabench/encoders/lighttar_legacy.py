@@ -99,11 +99,11 @@ class LegacyLightTARImageEncoder(EmbeddingEncoder):
 
     def column_encoders(self, x: DataFrame, columns: List[str], y: Optional[Series],
                         is_cls: bool) -> List[LightTARImageColumnEncoder]:
-        if self.image_folder is None:
-            raise ValueError(f"Image columns {columns} need an image_folder")
         caches = self.caches(columns)
         model, processor = None, None
         if not set(caches).issuperset(columns):
+            if self.image_folder is None:
+                raise ValueError(f"Image columns {columns} need an image_folder")
             model, processor = get_image_encoder(model_name=self.spec.encoder_name)
             model.to(self.device)
         return [LightTARImageColumnEncoder(col, model, processor, self.image_folder, y=y, is_cls=is_cls,
