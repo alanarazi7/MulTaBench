@@ -48,11 +48,11 @@ class DinoEncoder(EmbeddingEncoder):
 
     def column_encoders(self, x: DataFrame, columns: List[str], y: Optional[Series],
                         is_cls: bool) -> List[ColumnEncoder]:
-        if self.image_folder is None:
-            raise ValueError(f"Image columns {columns} need an image_folder")
         caches = self.caches(columns)
         model, processor = None, None
         if not set(caches).issuperset(columns):
+            if self.image_folder is None:
+                raise ValueError(f"Image columns {columns} need an image_folder")
             if self.spec.tune_encoder:
                 model, processor, _ = finetune_dino(x[columns[0]], y, is_cls=is_cls, image_folder=self.image_folder,
                                                     device=self.device, model_name=self.spec.encoder_name)
