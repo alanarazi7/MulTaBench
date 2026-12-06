@@ -14,7 +14,7 @@ file as the PRs that complete them are merged.
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR-S and LightTAR-L: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss`
+- [ ] LightTAR Legacy and LightTAR-L Legacy: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss`
       fails. Same fold for both, other encodings are fine: find which LightTAR features blow up TabM's training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
