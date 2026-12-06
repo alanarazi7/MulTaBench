@@ -61,15 +61,11 @@ Every model that embeds text or images also ran with `--text_encoder e5-small-li
 training rows and their target (see [embeddings](embeddings.md)). Those runs are in
 `multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR)`.
 
-The same models ran with LightTAR 0.1.0 too, `--text_encoder e5-small-lighttar-legacy` and `--image_encoder
-dino-small-lighttar-legacy`: its closed-form projection of the frozen encoder's last and middle layers to 30 PCA and 5
-supervised dimensions per column. Those runs are in `multabench/leaderboard/models_lighttar_legacy/`, as a ninth entry,
-e.g. `LimiX-2 (LightTAR Legacy)`. LightTAR Legacy TabM lacks one fold of Melbourne Airbnb, where it predicts NaN.
-
-LightTAR 0.1.0 also ran on the large encoders, `--text_encoder e5-large-lighttar-legacy` and `--image_encoder
-dino-large-lighttar-legacy`, whose text stays frozen `e5-large`. Those runs are in
-`multabench/leaderboard/models_large_lighttar/`, as a tenth entry, e.g. `LimiX-2 (LightTAR-L Legacy)`. It lacks the
-same Melbourne Airbnb fold of TabM.
+The same models ran with LightTAR 0.1.0 on the large encoders, `--text_encoder e5-large-lighttar-legacy` and
+`--image_encoder dino-large-lighttar-legacy`, whose text stays frozen `e5-large`: its closed-form projection of the
+frozen encoder's last and middle layers to 30 PCA and 5 supervised dimensions per column. Those runs are in
+`multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L Legacy)`. Its TabM lacks
+one fold of Melbourne Airbnb, where it predicts NaN.
 
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.

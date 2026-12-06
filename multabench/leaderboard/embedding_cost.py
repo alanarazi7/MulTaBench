@@ -2,9 +2,9 @@
 
 A frozen encoder has one cache per dataset; a tuned (-tar) one has one per fold, with the time fine-tuning took on the
 fold's training rows. The encoding time estimates what a run would pay to embed its rows live: the small frozen caches
-were computed on A100s, the tuned, large and TILE ones on H100s, and the image time includes reading the files. The
-board charges small frozen runs the tuned caches' time, and LightTAR runs their frozen twin's, see
-`with_tar_encode_times`.
+were computed on A100s, the tuned, large and TILE ones on H100s, and the image time includes reading the files. A
+LightTAR cache's fine-tuning time is its whole fit and transform, which embeds the rows itself. The board charges small
+frozen runs the tuned caches' time, and LightTAR runs their frozen twin's, see `with_tar_encode_times`.
 """
 import json
 import os
@@ -13,18 +13,19 @@ import pandas as pd
 
 from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
-from multabench.encoders.constants import ImageEncoder, TextEncoder
+from multabench.encoders.constants import LIGHTTAR_ENCODERS, ImageEncoder, TextEncoder
 from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned
 
 EMBEDDING_COST_CSV = os.path.join(os.path.dirname(__file__), "embedding_cost.csv")
 TAR_SUFFIX = "-tar"
-LEGACY_SUFFIX = "-lighttar-legacy"
+# A LightTAR encoder's frozen twin is its name without this suffix.
+LIGHTTAR_SUFFIX = r"-lighttar(-legacy)?$"
 SMALL_TAR_ENCODERS = (str(TextEncoder.E5_SMALL_TAR), str(ImageEncoder.DINO_SMALL_TAR))
 
 
-def embedding_cost() -> pd.DataFrame:
+def embedding_cost(encoders=CACHED_ENCODERS) -> pd.DataFrame:
     rows = []
-    for encoder in CACHED_ENCODERS:
+    for encoder in encoders:
         for dataset in MulTaBenchDatasetID:
             if not embeds_dataset(encoder, dataset):
                 continue
@@ -33,7 +34,8 @@ def embedding_cost() -> pd.DataFrame:
                 path = download_embeddings(encoder, dataset, **split, files=[META_JSON])
                 with open(os.path.join(path, META_JSON)) as f:
                     meta = json.load(f)
-                finetune = float(meta.get("finetune_seconds", 0.0)) / int(meta.get("n_train", 1)) * 1000
+                tuning = meta["total_seconds"] if encoder in LIGHTTAR_ENCODERS else meta.get("finetune_seconds", 0.0)
+                finetune = float(tuning) / int(meta.get("n_train", 1)) * 1000
                 rows.append({"dataset": dataset.name, "encoder": str(encoder), "fold": fold,
                              "encode_s_per_1k": sum(meta["encode_seconds"].values()) / int(meta["n_rows"]) * 1000,
                              "finetune_s_per_1k": finetune if fold is not None else 0.0, "gpu": meta["gpu_type"]})
@@ -46,16 +48,18 @@ def with_tar_encode_times(caches: pd.DataFrame) -> pd.DataFrame:
     Frozen and tuned encoders embed with the same model, but the small frozen caches were timed on A100s and the tuned
     ones on H100s, so frozen looked about twice as slow. The large caches were all timed on H100s and keep their own
     time, as does a small frozen encoder with no tuned twin on a dataset.
-    The legacy LightTAR caches, timed on A100s too, run the same model as their frozen twin and take its time, after
-    the above. Once the small frozen and legacy LightTAR encoders are re-timed on an H100, this can go.
+    LightTAR caches, timed on A100s too, take their frozen twin's time after the above, so LightTAR never looks cheaper
+    than Frozen-S; a LightTAR 0.2.0 run pays its own fit and transform on top, as fine-tuning. Once the small frozen and
+    LightTAR encoders are re-timed on an H100, this can go.
     """
     tuned = caches[caches["encoder"].isin(SMALL_TAR_ENCODERS)]
     tar_time = tuned.groupby([tuned["encoder"].str.removesuffix(TAR_SUFFIX), "dataset"])["encode_s_per_1k"].mean()
     twin = tar_time.reindex(pd.MultiIndex.from_frame(caches[["encoder", "dataset"]])).set_axis(caches.index)
     caches = caches.assign(encode_s_per_1k=twin.fillna(caches["encode_s_per_1k"]))
     frozen = caches[caches["fold"].isna()].set_index(["encoder", "dataset"])["encode_s_per_1k"]
-    keys = pd.MultiIndex.from_arrays([caches["encoder"].str.removesuffix(LEGACY_SUFFIX), caches["dataset"]])
-    lighttar = caches["encoder"].str.endswith(LEGACY_SUFFIX)
+    twin = caches["encoder"].str.replace(LIGHTTAR_SUFFIX, "", regex=True)
+    keys = pd.MultiIndex.from_arrays([twin, caches["dataset"]])
+    lighttar = twin != caches["encoder"]
     return caches.assign(encode_s_per_1k=caches["encode_s_per_1k"].mask(lighttar, frozen.reindex(keys).to_numpy()))
 
 
