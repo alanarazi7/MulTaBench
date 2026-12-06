@@ -7,6 +7,8 @@ file as the PRs that complete them are merged.
 
 - [ ] Re-time the frozen encoders on an H100, as the tuned ones were. Until then, `with_tar_encode_times` in
       `multabench/leaderboard/embedding_cost.py` charges frozen runs the tuned caches' encoding time.
+- [ ] LightTAR's encoding is timed with its own, more optimized code, so it can look faster than Frozen-S, which it
+      builds on. Optimize the frozen encoders' embedding (batching, precision) so the cost board is a fair comparison.
 
 ## Runs
 
@@ -14,8 +16,9 @@ file as the PRs that complete them are merged.
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR-S and LightTAR-L: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss`
-      fails. Same fold for both, other encodings are fine: find which LightTAR features blow up TabM's training.
+- [ ] LightTAR Legacy and LightTAR-L Legacy: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so
+      `log_loss` fails. Same fold for both, other encodings are fine: find which LightTAR features blow up TabM's
+      training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
