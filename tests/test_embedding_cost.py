@@ -23,6 +23,15 @@ def test_legacy_lighttar_caches_take_their_frozen_twins_time():
     assert with_tar_encode_times(caches)["encode_s_per_1k"].tolist() == [2.0, 2.0, 2.0, 3.0, 3.0]
 
 
+def test_lighttar_caches_take_their_frozen_twins_time_and_keep_their_fit():
+    caches = pd.DataFrame({"dataset": ["A"] * 3, "encoder": ["dino-small", "dino-small-tar", "dino-small-lighttar"],
+                           "fold": [None, 0, 0], "encode_s_per_1k": [9.0, 2.0, 0.5],
+                           "finetune_s_per_1k": [0.0, 30.0, 8.0]})
+    out = with_tar_encode_times(caches)
+    assert out["encode_s_per_1k"].tolist() == [2.0, 2.0, 2.0]
+    assert out["finetune_s_per_1k"].tolist() == [0.0, 30.0, 8.0]
+
+
 def test_every_frozen_image_cache_has_a_tuned_twin():
     caches = with_tar_encode_times(pd.read_csv(EMBEDDING_COST_CSV))
     frozen = caches[caches["encoder"] == "dino-small"].set_index("dataset")["encode_s_per_1k"]
