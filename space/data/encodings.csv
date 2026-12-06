@@ -1,217 +1,190 @@
 tier,task,modality,encoding,elo,elo_low,elo_high,datasets,models,win_rate,best_on
-core,classification,text,CASE,1518.0785,1491.286,1548.7937,10,24,0.7684,474
-core,classification,text,LightTAR,1494.9849,1469.6949,1522.1763,10,24,0.7435,416
-core,classification,text,TAR-L,1461.1839,1433.1856,1487.7288,10,24,0.7055,161
-core,classification,text,TILE,1404.2082,1365.0421,1443.0679,10,24,0.6379,363
-core,classification,text,LightTAR-L Legacy,1376.8377,1361.8194,1392.5278,10,24,0.6044,16
-core,classification,text,TAR-S,1252.7297,1228.3949,1277.1735,10,24,0.4522,7
-core,classification,text,LightTAR Legacy,1226.8026,1211.1205,1239.8698,10,24,0.4217,1
-core,classification,text,Frozen-L,1221.5512,1200.2594,1244.5798,10,24,0.4156,2
-core,classification,text,Frozen-S,1000.0,978.054,1020.6539,10,24,0.1981,0
-core,classification,text,TF-IDF,757.3286,718.986,792.9034,10,24,0.0528,0
-core,classification,image,TAR-L,1250.2878,1231.1943,1272.8134,12,24,0.6612,564
-core,classification,image,LightTAR-L Legacy,1240.7603,1218.3994,1263.388,12,24,0.6472,416
-core,classification,image,LightTAR,1236.5919,1219.0113,1255.8686,12,24,0.641,359
-core,classification,image,Frozen-L,1122.3707,1102.8723,1140.9509,12,24,0.4645,79
-core,classification,image,LightTAR Legacy,1110.3023,1093.4057,1125.5123,12,24,0.4457,90
-core,classification,image,TAR-S,1052.3093,1031.0314,1074.2628,12,24,0.3574,140
-core,classification,image,Frozen-S,1000.0,973.7321,1021.6849,12,24,0.283,80
-core,classification,all,LightTAR,1363.6259,1346.9518,1380.9683,22,24,0.7089,1094
-core,classification,all,TAR-L,1362.0828,1345.1111,1379.3519,22,24,0.7068,1140
-core,classification,all,LightTAR-L Legacy,1314.0729,1298.304,1328.6127,22,24,0.6406,491
-core,classification,all,Frozen-L,1176.9863,1163.1986,1191.248,22,24,0.4386,106
-core,classification,all,LightTAR Legacy,1159.8478,1148.2651,1171.6364,22,24,0.4134,96
-core,classification,all,TAR-S,1143.0085,1127.5623,1158.0224,22,24,0.389,159
-core,classification,all,Frozen-S,1000.0,981.1578,1019.5151,22,24,0.2028,82
-core,regression,text,LightTAR,1308.3837,1282.6612,1333.1689,10,24,0.7008,308
-core,regression,text,CASE,1299.0748,1262.9555,1336.3687,10,24,0.6889,575
-core,regression,text,TILE,1287.7698,1258.0732,1321.9806,10,24,0.6742,350
-core,regression,text,LightTAR-L Legacy,1230.7641,1216.9956,1244.3072,10,24,0.5971,55
-core,regression,text,TAR-L,1222.5097,1208.833,1236.5963,10,24,0.5856,43
-core,regression,text,LightTAR Legacy,1144.828,1128.1562,1160.2943,10,24,0.4758,25
-core,regression,text,TAR-S,1094.7776,1075.1576,1115.3077,10,24,0.4059,55
-core,regression,text,Frozen-L,1088.9761,1073.3785,1103.2869,10,24,0.398,9
-core,regression,text,Frozen-S,1000.0,978.8797,1019.257,10,24,0.2829,12
-core,regression,text,TF-IDF,916.5904,884.0511,945.2361,10,24,0.1907,8
-core,regression,image,LightTAR-L Legacy,1369.0204,1348.3669,1390.9764,8,24,0.7415,388
-core,regression,image,TAR-L,1329.547,1305.4202,1356.2696,8,24,0.6889,331
-core,regression,image,LightTAR,1216.5516,1192.9665,1240.6966,8,24,0.5234,166
-core,regression,image,Frozen-L,1210.074,1189.3482,1229.6133,8,24,0.5136,84
-core,regression,image,TAR-S,1143.8856,1120.5552,1166.9435,8,24,0.4136,115
-core,regression,image,LightTAR Legacy,1135.2036,1117.8665,1151.686,8,24,0.4008,50
-core,regression,image,Frozen-S,1000.0,975.675,1021.8643,8,24,0.2182,18
-core,regression,all,LightTAR-L Legacy,1319.1543,1307.1583,1331.5724,18,24,0.6852,570
-core,regression,all,LightTAR,1299.8488,1280.7409,1321.9227,18,24,0.6578,1000
-core,regression,all,TAR-L,1295.9227,1282.3927,1309.7805,18,24,0.6521,474
-core,regression,all,LightTAR Legacy,1157.5323,1146.5632,1168.6596,18,24,0.443,122
-core,regression,all,Frozen-L,1156.6849,1142.3329,1170.6535,18,24,0.4417,164
-core,regression,all,TAR-S,1126.3858,1110.737,1140.8966,18,24,0.3962,216
-core,regression,all,Frozen-S,1000.0,982.6607,1014.9686,18,24,0.2241,46
-core,all,text,CASE,1389.4014,1365.8913,1415.3464,20,24,0.7286,1049
-core,all,text,LightTAR,1383.9245,1365.8697,1403.7214,20,24,0.7221,724
-core,all,text,TILE,1330.4789,1306.0091,1355.3813,20,24,0.6561,713
-core,all,text,TAR-L,1322.3048,1307.8034,1337.3023,20,24,0.6456,204
-core,all,text,LightTAR-L Legacy,1288.0442,1278.8407,1297.9049,20,24,0.6008,71
-core,all,text,LightTAR Legacy,1174.1846,1163.2953,1184.8841,20,24,0.4488,26
-core,all,text,TAR-S,1159.1709,1143.5512,1175.4036,20,24,0.4291,62
-core,all,text,Frozen-L,1141.9439,1129.5817,1154.8317,20,24,0.4068,11
-core,all,text,Frozen-S,1000.0,984.9014,1014.3674,20,24,0.2405,12
-core,all,text,TF-IDF,866.1014,838.5016,889.8093,20,24,0.1217,8
-core,all,image,LightTAR-L Legacy,1288.18,1273.1105,1305.3916,20,24,0.6849,804
-core,all,image,TAR-L,1279.3218,1263.7328,1295.7806,20,24,0.6723,895
-core,all,image,LightTAR,1226.4738,1211.0938,1241.2423,20,24,0.594,525
-core,all,image,Frozen-L,1155.4684,1141.7274,1170.3613,20,24,0.4841,163
-core,all,image,LightTAR Legacy,1118.9839,1107.6855,1130.6285,20,24,0.4277,140
-core,all,image,TAR-S,1087.4258,1070.6388,1101.6856,20,24,0.3799,255
-core,all,image,Frozen-S,1000.0,982.0228,1016.9788,20,24,0.2571,98
-core,all,all,LightTAR,1333.7082,1320.2219,1346.7386,40,24,0.6859,2094
-core,all,all,TAR-L,1331.0544,1319.9001,1342.7037,40,24,0.6822,1614
-core,all,all,LightTAR-L Legacy,1315.7035,1306.1182,1325.2558,40,24,0.6607,1061
-core,all,all,Frozen-L,1167.4649,1157.3148,1177.7871,40,24,0.44,270
-core,all,all,LightTAR Legacy,1158.5847,1150.1026,1165.9558,40,24,0.4267,218
-core,all,all,TAR-S,1135.2139,1124.4088,1146.6863,40,24,0.3922,375
-core,all,all,Frozen-S,1000.0,986.3134,1012.1802,40,24,0.2124,128
-extended,classification,text,CASE,1197.0065,1167.6766,1228.4903,10,24,0.7447,456
-extended,classification,text,TILE,1160.3152,1129.0766,1194.8532,10,24,0.6987,550
-extended,classification,text,Frozen-L,1089.1259,1075.1737,1102.6997,10,24,0.6006,47
-extended,classification,text,TAR-L,1055.9355,1037.4645,1075.3985,10,24,0.5524,75
-extended,classification,text,Frozen-S,1000.0,985.875,1014.3861,10,24,0.4689,24
-extended,classification,text,LightTAR,993.9171,968.5571,1017.7568,10,24,0.4598,126
-extended,classification,text,LightTAR-L Legacy,946.348,923.8713,968.8848,10,24,0.39,52
-extended,classification,text,TF-IDF,940.0464,917.6122,959.8481,10,24,0.3811,36
-extended,classification,text,TAR-S,926.9876,908.3821,945.4317,10,24,0.3628,46
-extended,classification,text,LightTAR Legacy,911.6708,891.0403,930.9581,10,24,0.3411,27
-extended,classification,image,LightTAR-L Legacy,1198.7412,1173.6986,1226.1878,8,24,0.656,243
-extended,classification,image,LightTAR,1182.9864,1162.7316,1203.9431,8,24,0.6325,249
-extended,classification,image,TAR-L,1150.7589,1125.1316,1175.1613,8,24,0.5831,389
-extended,classification,image,Frozen-L,1143.5506,1121.0721,1165.3813,8,24,0.5719,170
-extended,classification,image,LightTAR Legacy,1041.0479,1025.8218,1055.5241,8,24,0.411,35
-extended,classification,image,Frozen-S,1000.0,979.441,1017.2584,8,24,0.349,33
-extended,classification,image,TAR-S,963.5483,941.0609,984.2431,8,24,0.2966,33
-extended,classification,all,Frozen-L,1119.2453,1104.7291,1134.0254,18,24,0.6316,492
-extended,classification,all,TAR-L,1106.2137,1089.8422,1122.178,18,24,0.6115,749
-extended,classification,all,LightTAR,1076.5384,1059.7108,1094.1478,18,24,0.5642,602
-extended,classification,all,LightTAR-L Legacy,1049.0255,1030.7558,1066.6028,18,24,0.5197,383
-extended,classification,all,Frozen-S,1000.0,988.6121,1010.9827,18,24,0.4404,130
-extended,classification,all,LightTAR Legacy,962.2595,951.1722,973.9368,18,24,0.3806,82
-extended,classification,all,TAR-S,943.5762,927.9302,958.4039,18,24,0.352,153
-extended,regression,text,CASE,1134.0284,1111.21,1160.7426,10,24,0.7145,600
-extended,regression,text,TILE,1069.1218,1048.3159,1091.2902,10,24,0.6242,318
-extended,regression,text,Frozen-L,1032.1147,1018.7004,1044.6959,10,24,0.5691,84
-extended,regression,text,Frozen-S,1000.0,986.3539,1013.7053,10,24,0.5201,64
-extended,regression,text,TAR-L,981.121,969.116,992.0303,10,24,0.4911,34
-extended,regression,text,LightTAR-L Legacy,965.2424,949.4076,980.8991,10,24,0.4667,65
-extended,regression,text,TAR-S,947.3628,928.5694,965.9876,10,24,0.4394,106
-extended,regression,text,LightTAR Legacy,936.0638,922.5396,948.2916,10,24,0.4223,30
-extended,regression,text,LightTAR,928.8404,910.1734,948.4931,10,24,0.4114,92
-extended,regression,text,TF-IDF,880.7247,862.945,898.6758,10,24,0.341,47
-extended,regression,image,Frozen-L,1171.5407,1155.5221,1188.1169,12,24,0.7423,458
-extended,regression,image,LightTAR-L Legacy,1149.0401,1126.4258,1171.076,12,24,0.713,575
-extended,regression,image,Frozen-S,1000.0,984.572,1013.8595,12,24,0.4961,145
-extended,regression,image,LightTAR Legacy,981.3787,969.0903,993.0149,12,24,0.4679,92
-extended,regression,image,LightTAR,957.3429,942.7964,970.8611,12,24,0.4316,103
-extended,regression,image,TAR-L,954.5771,932.5789,978.655,12,24,0.4275,282
-extended,regression,image,TAR-S,804.6595,782.8758,825.9751,12,24,0.2216,73
-extended,regression,all,Frozen-L,1103.5332,1093.027,1115.9783,22,24,0.6806,722
-extended,regression,all,LightTAR-L Legacy,1060.9333,1046.8885,1074.1234,22,24,0.6162,794
-extended,regression,all,Frozen-S,1000.0,989.4043,1009.9649,22,24,0.5193,351
-extended,regression,all,TAR-L,968.2969,956.2529,981.3873,22,24,0.4681,448
-extended,regression,all,LightTAR Legacy,960.9425,952.5472,968.6616,22,24,0.4562,201
-extended,regression,all,LightTAR,945.2732,933.1484,958.6921,22,24,0.4311,363
-extended,regression,all,TAR-S,878.9476,864.1724,893.297,22,24,0.3286,289
-extended,all,text,CASE,1164.2508,1145.4601,1184.657,20,24,0.7296,1056
-extended,all,text,TILE,1112.9946,1093.9092,1132.4369,20,24,0.6615,868
-extended,all,text,Frozen-L,1059.8785,1050.4787,1069.4428,20,24,0.5848,131
-extended,all,text,TAR-L,1017.818,1006.1523,1029.4642,20,24,0.5217,109
-extended,all,text,Frozen-S,1000.0,990.751,1009.4295,20,24,0.4945,88
-extended,all,text,LightTAR,961.1228,947.2268,976.5346,20,24,0.4356,218
-extended,all,text,LightTAR-L Legacy,956.302,940.9392,970.105,20,24,0.4284,117
-extended,all,text,TAR-S,937.8515,924.3466,952.0366,20,24,0.4011,152
-extended,all,text,LightTAR Legacy,924.7297,910.926,936.101,20,24,0.3817,57
-extended,all,text,TF-IDF,910.4514,895.8904,923.5835,20,24,0.361,83
-extended,all,image,LightTAR-L Legacy,1165.2144,1149.2503,1181.8579,20,24,0.6902,818
-extended,all,image,Frozen-L,1154.0012,1140.6373,1168.266,20,24,0.6741,628
-extended,all,image,LightTAR,1047.669,1034.6276,1058.9216,20,24,0.512,352
-extended,all,image,TAR-L,1033.531,1017.2091,1050.5196,20,24,0.4897,671
-extended,all,image,LightTAR Legacy,1005.0586,996.7252,1013.863,20,24,0.4451,127
-extended,all,image,Frozen-S,1000.0,987.9972,1010.908,20,24,0.4373,178
-extended,all,image,TAR-S,871.712,855.038,888.0854,20,24,0.2516,106
-extended,all,all,Frozen-L,1109.5387,1101.1909,1117.6668,40,24,0.6585,1214
-extended,all,all,LightTAR-L Legacy,1054.789,1044.4481,1065.8798,40,24,0.5728,1177
-extended,all,all,TAR-L,1029.9042,1019.4354,1040.6127,40,24,0.5326,1197
-extended,all,all,LightTAR,1004.4412,994.0818,1015.049,40,24,0.491,965
-extended,all,all,Frozen-S,1000.0,992.0049,1007.8444,40,24,0.4838,481
-extended,all,all,LightTAR Legacy,961.9833,954.4058,968.8798,40,24,0.4222,283
-extended,all,all,TAR-S,908.7457,898.5742,918.3778,40,24,0.3391,442
-all,classification,text,CASE,1309.0429,1288.412,1330.9264,20,24,0.7566,930
-all,classification,text,TILE,1238.3827,1215.084,1264.5144,20,24,0.6683,913
-all,classification,text,TAR-L,1209.2493,1193.7771,1225.2497,20,24,0.629,236
-all,classification,text,LightTAR,1189.7726,1170.6926,1208.0252,20,24,0.6017,542
-all,classification,text,Frozen-L,1124.2688,1112.9944,1136.432,20,24,0.508,49
-all,classification,text,LightTAR-L Legacy,1116.7972,1102.122,1130.9107,20,24,0.4972,68
-all,classification,text,TAR-S,1053.9785,1039.819,1068.9523,20,24,0.4075,53
-all,classification,text,LightTAR Legacy,1035.3449,1023.0172,1047.2899,20,24,0.3814,28
-all,classification,text,Frozen-S,1000.0,985.9241,1014.347,20,24,0.3334,24
-all,classification,text,TF-IDF,903.9664,882.2787,924.0049,20,24,0.2169,36
-all,classification,image,LightTAR-L Legacy,1222.6688,1204.9314,1241.0365,20,24,0.6507,659
-all,classification,image,LightTAR,1213.8734,1199.3542,1227.9153,20,24,0.6376,608
-all,classification,image,TAR-L,1208.7903,1192.2998,1224.9283,20,24,0.6299,953
-all,classification,image,Frozen-L,1129.9399,1115.4028,1144.3914,20,24,0.5075,249
-all,classification,image,LightTAR Legacy,1081.8144,1070.6343,1092.983,20,24,0.4318,125
-all,classification,image,TAR-S,1016.5238,999.9414,1031.0776,20,24,0.3331,173
-all,classification,image,Frozen-S,1000.0,984.732,1016.3694,20,24,0.3094,113
-all,classification,all,TAR-L,1230.2254,1218.2208,1242.4421,40,24,0.6639,1889
-all,classification,all,LightTAR,1216.6953,1204.5126,1228.4672,40,24,0.6438,1696
-all,classification,all,LightTAR-L Legacy,1179.0471,1167.3548,1190.7258,40,24,0.5862,874
-all,classification,all,Frozen-L,1140.3466,1129.8757,1150.2354,40,24,0.5254,598
-all,classification,all,LightTAR Legacy,1059.785,1050.902,1067.9843,40,24,0.3987,178
-all,classification,all,TAR-S,1042.5184,1032.2958,1052.9929,40,24,0.3723,312
-all,classification,all,Frozen-S,1000.0,988.2076,1011.3889,40,24,0.3097,212
-all,regression,text,CASE,1204.3498,1183.3551,1227.1484,20,24,0.7017,1175
-all,regression,text,TILE,1166.1376,1149.3604,1183.9434,20,24,0.6492,668
-all,regression,text,LightTAR,1102.6062,1085.5042,1119.3806,20,24,0.5561,400
-all,regression,text,TAR-L,1090.8656,1081.7716,1099.9345,20,24,0.5384,77
-all,regression,text,LightTAR-L Legacy,1086.6072,1076.0158,1096.785,20,24,0.5319,120
-all,regression,text,Frozen-L,1054.7224,1044.445,1065.0865,20,24,0.4836,93
-all,regression,text,LightTAR Legacy,1031.9155,1021.9084,1042.0816,20,24,0.4491,55
-all,regression,text,TAR-S,1014.3014,1001.5213,1027.2123,20,24,0.4227,161
-all,regression,text,Frozen-S,1000.0,987.268,1013.2235,20,24,0.4015,76
-all,regression,text,TF-IDF,901.4064,884.6523,917.3046,20,24,0.2658,55
-all,regression,image,LightTAR-L Legacy,1223.9471,1209.1202,1239.3054,20,24,0.7244,963
-all,regression,image,Frozen-L,1171.9247,1159.3265,1186.5635,20,24,0.6508,542
-all,regression,image,TAR-L,1094.3135,1078.3248,1111.0096,20,24,0.5321,613
-all,regression,image,LightTAR,1053.8018,1041.1682,1066.1989,20,24,0.4683,269
-all,regression,image,LightTAR Legacy,1036.3614,1027.167,1045.2396,20,24,0.441,142
-all,regression,image,Frozen-S,1000.0,986.608,1013.0635,20,24,0.385,163
-all,regression,image,TAR-S,940.9361,923.5962,956.4983,20,24,0.2984,188
-all,regression,all,LightTAR-L Legacy,1162.8222,1153.4897,1172.0371,40,24,0.6472,1364
-all,regression,all,Frozen-L,1115.622,1106.2845,1124.834,40,24,0.5731,886
-all,regression,all,TAR-L,1101.8716,1092.5794,1111.4502,40,24,0.5509,922
-all,regression,all,LightTAR,1090.9154,1080.2117,1102.3654,40,24,0.5331,1363
-all,regression,all,LightTAR Legacy,1039.9735,1033.3557,1046.4748,40,24,0.4503,323
-all,regression,all,Frozen-S,1000.0,990.1228,1009.4725,40,24,0.3864,397
-all,regression,all,TAR-S,982.345,971.4834,992.6755,40,24,0.359,505
-all,all,text,CASE,1253.6954,1239.0983,1268.2333,40,24,0.7291,2105
-all,all,text,TILE,1200.2238,1184.7805,1215.7698,40,24,0.6588,1581
-all,all,text,TAR-L,1147.3318,1138.4412,1156.7946,40,24,0.5837,313
-all,all,text,LightTAR,1144.1216,1131.5641,1157.4826,40,24,0.5789,942
-all,all,text,LightTAR-L Legacy,1100.5795,1091.5316,1109.5802,40,24,0.5146,188
-all,all,text,Frozen-L,1087.9454,1079.9663,1095.7833,40,24,0.4958,142
-all,all,text,LightTAR Legacy,1033.328,1025.2798,1040.8704,40,24,0.4152,83
-all,all,text,TAR-S,1033.19,1022.8911,1043.3466,40,24,0.4151,214
-all,all,text,Frozen-S,1000.0,989.807,1009.1108,40,24,0.3675,100
-all,all,text,TF-IDF,903.0866,888.7805,916.2215,40,24,0.2413,91
-all,all,image,LightTAR-L Legacy,1220.0627,1208.5919,1230.8507,40,24,0.6875,1622
-all,all,image,TAR-L,1149.4234,1138.2,1160.635,40,24,0.581,1566
-all,all,image,Frozen-L,1148.2303,1138.1372,1158.5293,40,24,0.5791,791
-all,all,image,LightTAR,1131.5918,1121.9512,1140.8818,40,24,0.553,877
-all,all,image,LightTAR Legacy,1058.1404,1051.1562,1065.0046,40,24,0.4364,267
-all,all,image,Frozen-S,1000.0,990.0368,1009.7488,40,24,0.3472,276
-all,all,image,TAR-S,978.5466,967.5688,989.9964,40,24,0.3158,361
-all,all,all,LightTAR-L Legacy,1169.2881,1161.9,1176.7062,80,24,0.6167,2238
-all,all,all,TAR-L,1163.2855,1155.6891,1170.0515,80,24,0.6074,2811
-all,all,all,LightTAR,1151.2659,1143.2892,1159.6723,80,24,0.5884,3059
-all,all,all,Frozen-L,1126.6878,1120.0683,1133.0894,80,24,0.5492,1484
-all,all,all,LightTAR Legacy,1049.1686,1043.9472,1054.3685,80,24,0.4245,501
-all,all,all,TAR-S,1011.5519,1004.1497,1019.0281,80,24,0.3657,817
-all,all,all,Frozen-S,1000.0,992.3443,1007.2644,80,24,0.348,609
+core,classification,text,CASE,1498.1459,1473.0501,1526.4472,10,24,0.7684,474
+core,classification,text,LightTAR,1454.2407,1428.9607,1480.6317,10,24,0.7194,417
+core,classification,text,TAR-L,1432.4974,1406.7338,1457.9479,10,24,0.6939,161
+core,classification,text,TILE,1383.1735,1344.9064,1420.5202,10,24,0.6342,363
+core,classification,text,LightTAR-L Legacy,1336.9846,1323.0583,1350.8783,10,24,0.5768,16
+core,classification,text,TAR-S,1222.2416,1198.7658,1245.6359,10,24,0.4362,7
+core,classification,text,Frozen-L,1193.7306,1174.5202,1214.3136,10,24,0.403,2
+core,classification,text,Frozen-S,1000.0,978.8209,1020.3974,10,24,0.2109,0
+core,classification,text,TF-IDF,760.5007,723.8001,794.1382,10,24,0.0572,0
+core,classification,image,TAR-L,1235.4693,1218.4018,1255.3388,12,24,0.656,575
+core,classification,image,LightTAR-L Legacy,1218.8686,1197.2675,1240.6588,12,24,0.6307,441
+core,classification,image,LightTAR,1216.6184,1199.1375,1234.8153,12,24,0.6272,379
+core,classification,image,Frozen-L,1112.5541,1095.1327,1129.5764,12,24,0.4616,81
+core,classification,image,TAR-S,1031.1704,1010.3366,1052.2839,12,24,0.335,149
+core,classification,image,Frozen-S,1000.0,975.1155,1020.6351,12,24,0.2896,103
+core,classification,all,TAR-L,1342.7805,1327.1264,1358.114,22,24,0.7007,1152
+core,classification,all,LightTAR,1333.73,1318.2087,1349.992,22,24,0.688,1115
+core,classification,all,LightTAR-L Legacy,1282.9675,1267.7819,1297.446,22,24,0.6141,518
+core,classification,all,Frozen-L,1160.0484,1146.7483,1173.4775,22,24,0.4271,109
+core,classification,all,TAR-S,1116.6526,1101.5639,1130.4444,22,24,0.3628,168
+core,classification,all,Frozen-S,1000.0,982.0945,1019.0034,22,24,0.2073,106
+core,regression,text,LightTAR,1292.1857,1267.6508,1315.8896,10,24,0.692,314
+core,regression,text,CASE,1289.4486,1253.4933,1326.2889,10,24,0.6885,577
+core,regression,text,TILE,1275.858,1247.2582,1308.9538,10,24,0.6706,352
+core,regression,text,LightTAR-L Legacy,1210.7861,1195.8327,1224.8884,10,24,0.5811,62
+core,regression,text,TAR-L,1207.7143,1193.9528,1221.5853,10,24,0.5767,45
+core,regression,text,TAR-S,1092.0846,1073.115,1112.0026,10,24,0.4126,56
+core,regression,text,Frozen-L,1079.9675,1065.0403,1093.2087,10,24,0.3958,10
+core,regression,text,Frozen-S,1000.0,979.9751,1018.3872,10,24,0.291,16
+core,regression,text,TF-IDF,912.305,880.5524,940.6816,10,24,0.1918,8
+core,regression,image,LightTAR-L Legacy,1352.9305,1333.1866,1374.025,8,24,0.7278,405
+core,regression,image,TAR-L,1316.1765,1294.307,1340.5645,8,24,0.6762,337
+core,regression,image,LightTAR,1198.9398,1174.7012,1223.3406,8,24,0.4979,185
+core,regression,image,Frozen-L,1198.1598,1178.536,1216.6047,8,24,0.4967,87
+core,regression,image,TAR-S,1128.0854,1104.3458,1152.4164,8,24,0.3889,117
+core,regression,image,Frozen-S,1000.0,974.14,1021.934,8,24,0.2125,21
+core,regression,all,LightTAR-L Legacy,1300.8056,1288.9941,1313.3675,18,24,0.6696,621
+core,regression,all,LightTAR,1284.7792,1266.0403,1306.6464,18,24,0.6458,1032
+core,regression,all,TAR-L,1282.6684,1269.7118,1295.725,18,24,0.6427,489
+core,regression,all,Frozen-L,1146.2777,1132.6441,1159.3065,18,24,0.4307,169
+core,regression,all,TAR-S,1118.686,1103.7161,1132.5448,18,24,0.3884,223
+core,regression,all,Frozen-S,1000.0,983.5308,1014.6555,18,24,0.2228,58
+core,all,text,CASE,1376.066,1353.534,1401.218,20,24,0.7284,1051
+core,all,text,LightTAR,1357.3528,1339.2394,1376.6131,20,24,0.7057,731
+core,all,text,TILE,1315.2842,1291.6579,1339.2972,20,24,0.6524,715
+core,all,text,TAR-L,1302.2134,1287.8652,1316.3007,20,24,0.6353,206
+core,all,text,LightTAR-L Legacy,1259.8456,1250.5063,1269.6183,20,24,0.5789,78
+core,all,text,TAR-S,1144.5297,1129.7375,1159.5808,20,24,0.4244,63
+core,all,text,Frozen-L,1125.2742,1113.7582,1137.3201,20,24,0.3994,12
+core,all,text,Frozen-S,1000.0,986.3711,1013.7648,20,24,0.2509,16
+core,all,text,TF-IDF,862.4834,835.291,885.9143,20,24,0.1245,8
+core,all,image,LightTAR-L Legacy,1268.3921,1253.442,1284.7671,20,24,0.6695,846
+core,all,image,TAR-L,1264.7552,1250.3788,1280.3658,20,24,0.6641,912
+core,all,image,LightTAR,1207.2307,1192.2828,1222.4379,20,24,0.5755,564
+core,all,image,Frozen-L,1144.5276,1131.7225,1157.8082,20,24,0.4756,168
+core,all,image,TAR-S,1068.1909,1052.3878,1082.2368,20,24,0.3565,266
+core,all,image,Frozen-S,1000.0,982.1867,1016.5317,20,24,0.2588,124
+core,all,all,TAR-L,1314.6047,1304.143,1325.5147,40,24,0.6746,1641
+core,all,all,LightTAR,1310.7747,1298.0726,1322.8324,40,24,0.669,2147
+core,all,all,LightTAR-L Legacy,1290.4404,1281.192,1299.8157,40,24,0.6391,1139
+core,all,all,Frozen-L,1153.5627,1144.1287,1162.9782,40,24,0.4287,278
+core,all,all,TAR-S,1117.4646,1106.4993,1128.3646,40,24,0.3743,391
+core,all,all,Frozen-S,1000.0,986.6874,1012.1954,40,24,0.2143,164
+extended,classification,text,CASE,1209.2751,1181.8305,1239.1655,10,24,0.7414,459
+extended,classification,text,TILE,1172.391,1141.8854,1205.4663,10,24,0.6941,552
+extended,classification,text,Frozen-L,1091.921,1078.6598,1105.3621,10,24,0.5804,49
+extended,classification,text,TAR-L,1060.6733,1042.6916,1078.8019,10,24,0.5341,79
+extended,classification,text,Frozen-S,1000.0,984.981,1014.9453,10,24,0.4426,28
+extended,classification,text,LightTAR,998.6647,974.2754,1022.5622,10,24,0.4405,126
+extended,classification,text,LightTAR-L Legacy,950.255,927.4686,972.9424,10,24,0.3694,58
+extended,classification,text,TF-IDF,942.6638,919.3404,963.3406,10,24,0.3586,40
+extended,classification,text,TAR-S,928.5765,909.2644,947.6339,10,24,0.339,48
+extended,classification,image,LightTAR-L Legacy,1189.6019,1165.0065,1215.4116,8,24,0.6382,261
+extended,classification,image,LightTAR,1171.8997,1153.2693,1191.612,8,24,0.6105,254
+extended,classification,image,TAR-L,1151.9781,1127.2586,1174.4344,8,24,0.5788,392
+extended,classification,image,Frozen-L,1137.1344,1116.4228,1156.7769,8,24,0.5549,172
+extended,classification,image,Frozen-S,1000.0,980.3125,1016.1826,8,24,0.3368,38
+extended,classification,image,TAR-S,961.5316,939.9084,982.0902,8,24,0.2807,35
+extended,classification,all,Frozen-L,1119.6144,1106.5371,1133.1893,18,24,0.6149,500
+extended,classification,all,TAR-L,1111.8287,1096.8029,1126.4274,18,24,0.6025,760
+extended,classification,all,LightTAR,1075.7976,1059.3037,1092.2339,18,24,0.5428,610
+extended,classification,all,LightTAR-L Legacy,1047.6867,1029.479,1064.5291,18,24,0.4958,414
+extended,classification,all,Frozen-S,1000.0,988.8806,1010.5227,18,24,0.4165,146
+extended,classification,all,TAR-S,944.0902,929.9631,958.1891,18,24,0.3275,161
+extended,regression,text,CASE,1135.6664,1113.1438,1161.6797,10,24,0.7089,602
+extended,regression,text,TILE,1071.4524,1050.9718,1093.3606,10,24,0.6176,320
+extended,regression,text,Frozen-L,1032.6474,1020.2477,1044.7241,10,24,0.5589,88
+extended,regression,text,Frozen-S,1000.0,987.1375,1013.1692,10,24,0.5083,65
+extended,regression,text,TAR-L,983.1889,972.5883,993.1898,10,24,0.4822,36
+extended,regression,text,LightTAR-L Legacy,965.8866,949.6486,981.2711,10,24,0.4554,70
+extended,regression,text,TAR-S,950.9543,932.0255,969.5821,10,24,0.4324,111
+extended,regression,text,LightTAR,932.8461,914.2529,952.493,10,24,0.4048,101
+extended,regression,text,TF-IDF,883.1322,865.2121,901.2107,10,24,0.3316,47
+extended,regression,image,Frozen-L,1160.6951,1146.2846,1176.5756,12,24,0.7294,477
+extended,regression,image,LightTAR-L Legacy,1139.4755,1117.9941,1160.5187,12,24,0.7002,592
+extended,regression,image,Frozen-S,1000.0,984.0295,1014.8833,12,24,0.4905,166
+extended,regression,image,LightTAR,963.55,949.9907,976.1901,12,24,0.4341,122
+extended,regression,image,TAR-L,959.3999,938.5731,982.0512,12,24,0.4278,286
+extended,regression,image,TAR-S,810.283,789.3219,831.2728,12,24,0.2179,85
+extended,regression,all,Frozen-L,1098.7382,1088.7302,1110.2972,22,24,0.6694,749
+extended,regression,all,LightTAR-L Legacy,1057.1852,1043.2845,1070.8725,22,24,0.604,836
+extended,regression,all,Frozen-S,1000.0,989.4896,1009.7387,22,24,0.51,391
+extended,regression,all,TAR-L,972.2972,960.855,984.1933,22,24,0.4641,464
+extended,regression,all,LightTAR,951.2601,938.849,963.696,22,24,0.4294,410
+extended,regression,all,TAR-S,884.254,869.7116,897.9799,22,24,0.323,318
+extended,all,text,CASE,1171.0497,1152.5881,1191.0358,20,24,0.7251,1061
+extended,all,text,TILE,1120.0807,1101.6621,1138.9159,20,24,0.6558,872
+extended,all,text,Frozen-L,1061.5179,1052.5756,1070.5241,20,24,0.5696,137
+extended,all,text,TAR-L,1021.1902,1010.0199,1032.1835,20,24,0.5082,115
+extended,all,text,Frozen-S,1000.0,990.1013,1009.6448,20,24,0.4755,93
+extended,all,text,LightTAR,965.4123,951.7159,980.4391,20,24,0.4226,227
+extended,all,text,LightTAR-L Legacy,958.5999,942.4215,972.6212,20,24,0.4124,128
+extended,all,text,TAR-S,940.5967,926.764,954.7496,20,24,0.3857,159
+extended,all,text,TF-IDF,912.8393,897.7568,926.1782,20,24,0.3451,87
+extended,all,image,LightTAR-L Legacy,1155.8945,1140.7368,1171.4956,20,24,0.6754,853
+extended,all,image,Frozen-L,1145.3609,1132.0191,1158.8606,20,24,0.6596,649
+extended,all,image,LightTAR,1047.1743,1034.9572,1057.5522,20,24,0.5047,376
+extended,all,image,TAR-L,1036.9406,1021.5052,1053.282,20,24,0.4882,678
+extended,all,image,Frozen-S,1000.0,988.3089,1010.6924,20,24,0.429,204
+extended,all,image,TAR-S,874.001,857.8537,889.8542,20,24,0.2431,120
+extended,all,all,Frozen-L,1107.0487,1098.7892,1114.7442,40,24,0.6449,1249
+extended,all,all,LightTAR-L Legacy,1052.1216,1041.9262,1063.0801,40,24,0.5553,1250
+extended,all,all,TAR-L,1034.7484,1024.9076,1044.7815,40,24,0.5263,1224
+extended,all,all,LightTAR,1007.449,997.3947,1017.5893,40,24,0.4804,1020
+extended,all,all,Frozen-S,1000.0,991.9002,1007.9323,40,24,0.468,537
+extended,all,all,TAR-S,911.7792,901.839,921.8941,40,24,0.3251,479
+all,classification,text,CASE,1309.5766,1289.7354,1330.1655,20,24,0.7549,933
+all,classification,text,TILE,1238.268,1215.6144,1263.5061,20,24,0.6641,915
+all,classification,text,TAR-L,1201.9299,1187.0407,1216.7674,20,24,0.6141,240
+all,classification,text,LightTAR,1178.066,1159.407,1196.333,20,24,0.58,543
+all,classification,text,Frozen-L,1117.1853,1106.2309,1128.5983,20,24,0.4917,51
+all,classification,text,LightTAR-L Legacy,1104.4196,1090.1736,1118.3406,20,24,0.4731,74
+all,classification,text,TAR-S,1044.5212,1029.8403,1058.9702,20,24,0.3876,55
+all,classification,text,Frozen-S,1000.0,986.4155,1014.1236,20,24,0.3267,28
+all,classification,text,TF-IDF,901.8347,880.2039,922.408,20,24,0.2078,40
+all,classification,image,LightTAR-L Legacy,1206.2958,1189.6694,1223.7417,20,24,0.6337,702
+all,classification,image,TAR-L,1200.7983,1185.6251,1216.365,20,24,0.6251,967
+all,classification,image,LightTAR,1197.839,1183.4851,1211.2173,20,24,0.6205,633
+all,classification,image,Frozen-L,1121.9011,1108.737,1135.0809,20,24,0.4989,253
+all,classification,image,TAR-S,1003.2776,987.2033,1017.8695,20,24,0.3133,184
+all,classification,image,Frozen-S,1000.0,985.0482,1016.2435,20,24,0.3085,141
+all,classification,all,TAR-L,1224.0802,1213.1969,1234.8866,40,24,0.6565,1912
+all,classification,all,LightTAR,1202.3523,1190.9962,1213.7326,40,24,0.6227,1725
+all,classification,all,LightTAR-L Legacy,1163.6902,1152.4681,1174.9698,40,24,0.5609,932
+all,classification,all,Frozen-L,1133.3975,1123.5437,1142.1994,40,24,0.5116,609
+all,classification,all,TAR-S,1030.3509,1020.6226,1040.5391,40,24,0.3469,329
+all,classification,all,Frozen-S,1000.0,988.7717,1010.97,40,24,0.3014,252
+all,regression,text,CASE,1201.1379,1180.9415,1223.7366,20,24,0.6987,1179
+all,regression,text,TILE,1162.1107,1145.5784,1179.4434,20,24,0.6441,672
+all,regression,text,LightTAR,1097.793,1081.3264,1113.9305,20,24,0.5484,415
+all,regression,text,TAR-L,1085.398,1076.4368,1094.1302,20,24,0.5295,81
+all,regression,text,LightTAR-L Legacy,1078.0552,1066.6102,1088.4763,20,24,0.5182,132
+all,regression,text,Frozen-L,1051.3759,1041.4385,1061.1943,20,24,0.4773,98
+all,regression,text,TAR-S,1015.2718,1002.37,1028.3956,20,24,0.4225,167
+all,regression,text,Frozen-S,1000.0,988.2933,1012.314,20,24,0.3997,81
+all,regression,text,TF-IDF,900.5458,884.3283,915.9535,20,24,0.2617,55
+all,regression,image,LightTAR-L Legacy,1212.1772,1198.0368,1226.5622,20,24,0.7113,997
+all,regression,image,Frozen-L,1161.667,1149.4728,1175.3422,20,24,0.6363,564
+all,regression,image,TAR-L,1092.6074,1077.7222,1108.0552,20,24,0.5272,623
+all,regression,image,LightTAR,1050.7237,1038.3008,1062.1864,20,24,0.4597,307
+all,regression,image,Frozen-S,1000.0,986.4216,1012.9427,20,24,0.3793,187
+all,regression,image,TAR-S,937.6873,920.9375,952.9768,20,24,0.2863,202
+all,regression,all,LightTAR-L Legacy,1153.0533,1143.9001,1162.0791,40,24,0.6335,1457
+all,regression,all,Frozen-L,1109.2338,1100.4295,1117.6423,40,24,0.562,918
+all,regression,all,TAR-L,1098.672,1089.978,1107.3393,40,24,0.5444,953
+all,regression,all,LightTAR,1088.1122,1077.6715,1099.7509,40,24,0.5268,1442
+all,regression,all,Frozen-S,1000.0,990.1513,1009.032,40,24,0.3808,449
+all,regression,all,TAR-S,982.2439,972.0029,992.4168,40,24,0.3525,541
+all,all,text,CASE,1252.2668,1237.8164,1266.3581,40,24,0.7268,2112
+all,all,text,TILE,1198.0426,1183.1184,1213.1384,40,24,0.6541,1587
+all,all,text,TAR-L,1140.996,1132.3958,1150.4065,40,24,0.5718,321
+all,all,text,LightTAR,1135.9415,1123.5968,1149.3428,40,24,0.5642,958
+all,all,text,LightTAR-L Legacy,1090.1437,1080.9073,1099.0457,40,24,0.4957,206
+all,all,text,Frozen-L,1082.7044,1075.4673,1090.0759,40,24,0.4845,149
+all,all,text,TAR-S,1029.0638,1019.2652,1039.0195,40,24,0.405,222
+all,all,text,Frozen-S,1000.0,990.1969,1008.8456,40,24,0.3632,109
+all,all,text,TF-IDF,901.6751,887.7082,914.3406,40,24,0.2348,95
+all,all,image,LightTAR-L Legacy,1206.2129,1195.3616,1216.3723,40,24,0.6725,1699
+all,all,image,TAR-L,1144.7166,1134.0464,1155.2728,40,24,0.5761,1590
+all,all,image,Frozen-L,1139.4315,1130.0103,1149.0718,40,24,0.5676,817
+all,all,image,LightTAR,1122.4539,1113.1518,1131.2741,40,24,0.5401,940
+all,all,image,Frozen-S,1000.0,990.5402,1009.4514,40,24,0.3439,328
+all,all,image,TAR-S,970.4174,959.7245,981.9845,40,24,0.2998,386
+all,all,all,TAR-L,1158.7827,1151.6047,1165.1754,80,24,0.6005,2865
+all,all,all,LightTAR-L Legacy,1156.7962,1149.5842,1163.8485,80,24,0.5972,2389
+all,all,all,LightTAR,1143.0329,1135.216,1151.2664,80,24,0.5747,3167
+all,all,all,Frozen-L,1120.0461,1113.8857,1126.1865,80,24,0.5368,1527
+all,all,all,TAR-S,1005.4928,998.2961,1012.2793,80,24,0.3497,870
+all,all,all,Frozen-S,1000.0,992.6743,1007.0941,80,24,0.3411,701

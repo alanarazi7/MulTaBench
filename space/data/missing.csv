@@ -1,3 +1,2 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
-TabM (LightTAR Legacy),TabM,lighttar-legacy,MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,1,TabM predicts NaN on one fold
 TabM (LightTAR-L Legacy),TabM,large-lighttar,MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,1,TabM predicts NaN on one fold
