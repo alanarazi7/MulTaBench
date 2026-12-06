@@ -25,6 +25,7 @@ from multabench.baselines.tabicl_v2 import TabICLv2
 from multabench.baselines.tabldm import XiaomiTabLDM
 from multabench.baselines.tabm import TabM
 from multabench.baselines.tabpfn import TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFNv2, TabPFNv2p5
+from multabench.baselines.tabsil import TabSil15
 from multabench.baselines.tabstar_v1p1 import TabSTARv1p1
 from multabench.baselines.xgboost import XGBoost
 from multabench.baselines.benchmarks.evaluate import evaluate_on_dataset
@@ -51,7 +52,7 @@ BASELINES = [TabSTARv1p1,
              KumoTabular, KumoTabularMedium, KumoTabularSmall,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
-             MitraV2, LimiX2,
+             MitraV2, LimiX2, TabSil15,
              *TILE_MODELS, *CASE_MODELS]
 
 SHORT2MODELS = {model.SHORT_NAME: model for model in BASELINES}
