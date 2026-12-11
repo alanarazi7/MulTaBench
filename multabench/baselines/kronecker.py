@@ -1,6 +1,6 @@
 """Kronecker-9B (OuterProduct): Qwen3.5-9B fine-tuned with LoRA as a decision model on each fold's training rows.
 
-It runs on MulTaBench's core text classification datasets. Each row is written as `column: value` lines and the model
+It runs on MulTaBench's text classification datasets (core and extended). Each row is written as `column: value` lines and the model
 is asked to pick one of the classes, listed as options; its prediction is the softmax over the options' key tokens at
 the last prompt position, trained with cross-entropy. Seeds are trained one after another on the training rows less the held-out 10%, each kept at its own
 evaluation step with the lowest held-out error (1 - AUC on binary tasks, loss otherwise), and their log-probabilities
@@ -519,8 +519,8 @@ class Kronecker9B(TabularModel):
 
     def initialize_model(self) -> None:
         info = None if self.dataset is None else dataset_info(self.dataset)
-        if info and (info.modality != Modality.TEXT or not self.is_cls or info.tier != Tier.CORE):
-            raise NotImplementedError(f"Kronecker-9B runs on MulTaBench's core text classification datasets only, "
+        if info and (info.modality != Modality.TEXT or not self.is_cls):
+            raise NotImplementedError(f"Kronecker-9B runs on MulTaBench's text classification datasets only, "
                                       f"not on {info.id.name}")
         return None
 
@@ -590,3 +590,11 @@ class Kronecker9BAdapters(Kronecker9B):
     """Kronecker-9B with the adapters its training kept, downloaded rather than trained."""
     SHORT_NAME = "kron9b-adapters"
     RECIPE = replace(Recipe(), adapters=ADAPTERS, adapters_revision=ADAPTERS_REVISION)
+
+    def initialize_model(self) -> None:
+        super().initialize_model()
+        info = None if self.dataset is None else dataset_info(self.dataset)
+        if info and info.tier != Tier.CORE:
+            raise NotImplementedError(f"Pretrained adapters at {ADAPTERS}@{ADAPTERS_REVISION[:8]} cover core text "
+                                      f"classification datasets only; run --model kron9b for {info.id.name}")
+        return None
