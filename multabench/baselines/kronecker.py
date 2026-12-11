@@ -27,13 +27,13 @@ from multabench.baselines.abstract_model import TabularModel
 from multabench.baselines.preprocessing.target import fit_preprocess_y
 from multabench.baselines.preprocessing.validation import split_to_val
 from multabench.datasets.all_datasets import Modality
-from multabench.datasets.info import Tier, dataset_info
+from multabench.datasets.info import dataset_info
 
 MODEL = "Qwen/Qwen3.5-9B"
 REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
 # Each (dataset, fold)'s kept adapters, as `kron9b` trained them: <dataset>/fold<k>/seed<s>.safetensors and seeds.json.
 ADAPTERS = "outerproduct/kronecker-9b-multabench"
-ADAPTERS_REVISION = "6bb5d7feb23e06434bbdc3923a83ade9682cc0fe"
+ADAPTERS_REVISION = "738ce9e55087b3124c49314ddbc34187a5503be5"
 SYSTEM = "Choose exactly one of the listed options. Reply with only its key."
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # transformers' warning that a layer runs its reference PyTorch code, not a fast kernel; on a GPU it is an error.
@@ -590,11 +590,3 @@ class Kronecker9BAdapters(Kronecker9B):
     """Kronecker-9B with the adapters its training kept, downloaded rather than trained."""
     SHORT_NAME = "kron9b-adapters"
     RECIPE = replace(Recipe(), adapters=ADAPTERS, adapters_revision=ADAPTERS_REVISION)
-
-    def initialize_model(self) -> None:
-        super().initialize_model()
-        info = None if self.dataset is None else dataset_info(self.dataset)
-        if info and info.tier != Tier.CORE:
-            raise NotImplementedError(f"Pretrained adapters at {ADAPTERS}@{ADAPTERS_REVISION[:8]} cover core text "
-                                      f"classification datasets only; run --model kron9b for {info.id.name}")
-        return None
