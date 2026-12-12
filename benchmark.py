@@ -12,6 +12,7 @@ from multabench.baselines.causilo import Causilo
 from multabench.baselines.causilo15 import Causilo15
 from multabench.baselines.contexttab import ConTextTab
 from multabench.baselines.exaone_tabular import EXAONETabular
+from multabench.baselines.kronecker import Kronecker9B, Kronecker9BAdapters
 from multabench.baselines.kumo_tabular import KumoTabular, KumoTabularMedium, KumoTabularSmall
 from multabench.baselines.lgbm import LightGBM
 from multabench.baselines.limix2 import LimiX2
@@ -51,7 +52,7 @@ BASELINES = [TabSTARv1p1,
              KumoTabular, KumoTabularMedium, KumoTabularSmall,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
-             MitraV2, LimiX2,
+             MitraV2, LimiX2, Kronecker9B, Kronecker9BAdapters,
              *TILE_MODELS, *CASE_MODELS]
 
 SHORT2MODELS = {model.SHORT_NAME: model for model in BASELINES}
