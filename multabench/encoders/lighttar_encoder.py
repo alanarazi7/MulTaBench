@@ -40,6 +40,10 @@ def fit_lighttar(x: DataFrame, y: Series, columns: List[str], is_cls: bool, mode
                         random_state=SEED, **model)
     image_columns = columns if image_folder else []
     if gated:
+        if str(device).startswith("cuda"):
+            import torch
+            # Loads CUDA's linalg library here: the gate's threads race to load it lazily (PyTorch 2.7).
+            torch.linalg.cholesky_ex(torch.eye(2, device=device))
         lighttar, train, gate = gate_lighttar(lighttar, x[columns], y, is_cls)
     else:
         train, gate = lighttar.fit_transform(x[columns], y.to_numpy()), {}
