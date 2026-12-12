@@ -4,7 +4,7 @@ image column (PCA of frozen DINO, neighbors, attention and PLS); it fits the two
 The -lighttar encoders run 0.2.1's GatedLightTAR, which keeps LightTAR's features or only the frozen PCA, as a small
 LightGBM prefers on inner folds of the training rows; -lighttar-020 runs 0.2.0 without the gate. Their features
 depend on the fold's training rows and target, not on the model, so they are cached per fold: the training rows'
-out-of-fold features and the test rows' from the fit on all training rows. Needs the lighttar (or lighttar-020) extra."""
+out-of-fold features and the test rows' from the fit on all training rows. Needs the lighttar or lighttar-020 extra."""
 import math
 from typing import Dict, List, Optional, Tuple
 
