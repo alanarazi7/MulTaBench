@@ -116,7 +116,7 @@ def test_tuned_jobs_cover_each_fold(tmp_path):
     assert jobs[1].command(python="python", output_dir="out") == (
         "python -m multabench.embeddings.embed --encoder dino-small-tar --dataset_name MUL_IMAGE_PETFINDER --size 10k "
         "--fold 4 --output_dir out")
-    assert len(list_jobs(encoders=list(CACHED_ENCODERS), datasets=[IMAGE_TEXT])) == 1 + 1 + 6 + 1 + 1 + 6 + 1 + 1 + 6
+    assert len(list_jobs(encoders=list(CACHED_ENCODERS), datasets=[IMAGE_TEXT])) == 1 + 1 + 6 + 1 + 1 + 6 + 1 + 1 + 6 + 6
 
 
 def test_cached_encoder():
@@ -288,6 +288,26 @@ def test_a_lighttar_encoder_checks_the_installed_version(monkeypatch):
     monkeypatch.setattr(constants, "version", lambda package: "0.2.0")
     with pytest.raises(ImportError, match=r"needs lighttar==0\.1\.0, not 0\.2\.0.*lighttar-legacy"):
         constants.require_lighttar("0.1.0", extra="lighttar-legacy")
+
+
+def test_gated_lighttar_keeps_the_chosen_arms_training_features(monkeypatch):
+    import lighttar
+
+    class FakeGate:
+        def __init__(self, estimator, gate_predictor, lighttar, random_state):
+            self.estimator_, self.transformer_, self.predictor = estimator, lighttar, gate_predictor
+
+        def fit(self, x, y):
+            self.estimator_.fit(x * 2, y)
+            self.gate_decision_, self.gate_wins_, self.gate_note_ = "frozen", 1, ""
+            self.gate_scores_, self.gate_seconds_ = np.array([[0.2, 0.3], [0.1, np.nan]]), {"fits": 1.0}
+            return self
+
+    monkeypatch.setattr(lighttar, "GatedLightTAR", FakeGate, raising=False)
+    x = DataFrame({"title": ["a", "b", "c"]})
+    chosen, train, gate = lighttar_encoder.gate_lighttar("arm", x, Series([0, 1, 0]), is_cls=True)
+    assert chosen == "arm" and train.equals(x * 2)
+    assert gate["gate_decision"] == "frozen" and gate["gate_scores"] == [[0.2, 0.3], [0.1, None]]
 
 
 def _tuned_cache(texts, columns):

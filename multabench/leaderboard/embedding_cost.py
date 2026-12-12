@@ -19,7 +19,7 @@ from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embed
 EMBEDDING_COST_CSV = os.path.join(os.path.dirname(__file__), "embedding_cost.csv")
 TAR_SUFFIX = "-tar"
 # A LightTAR encoder's frozen twin is its name without this suffix.
-LIGHTTAR_SUFFIX = r"-lighttar(-legacy)?$"
+LIGHTTAR_SUFFIX = r"-lighttar(-legacy|-gated)?$"
 SMALL_TAR_ENCODERS = (str(TextEncoder.E5_SMALL_TAR), str(ImageEncoder.DINO_SMALL_TAR))
 
 

@@ -35,6 +35,13 @@ LightTAR runs the encoder itself, and its features depend on the fold's training
 features and the test rows' from its fit on all training rows, keyed by each row's index and its text cells or image
 path. A model's validation rows are training rows, so they get out-of-fold features too.
 
+`e5-small-lighttar-gated` and `dino-small-lighttar-gated` run LightTAR
+[0.2.1](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.1)'s `GatedLightTAR` on the same columns: on five
+inner folds of the fold's training rows, a small LightGBM (100 trees of 7 leaves) scores LightTAR's features against
+the frozen arm, each column's 30 PCA components alone, and the arm that wins most folds is kept for the fold. The gate
+does not depend on the model, so its chosen features are cached per fold like LightTAR's, with its decision, per-fold
+errors and seconds in `meta.json`. They need the `lighttar-gated` extra, which replaces 0.2.0.
+
 LightTAR 0.1.0, `e5-small-lighttar-legacy` and `e5-large-lighttar-legacy`, ran on frozen E5's last and middle layers,
 the twelfth of e5-large's 24 and the sixth of e5-small's 12. The frozen E5 cache already has the last layer, so its own,
 `multabench/embeddings-e5-<size>-lighttar-legacy`, has only the middle one, keyed and pooled as E5's, and a run reads
