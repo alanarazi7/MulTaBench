@@ -1,10 +1,10 @@
-"""LightTAR 0.2.0 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600) as released, on all text columns together
+"""LightTAR 0.2 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600) as released, on all text columns together
 (each column's PCA of frozen E5 and its five default feature groups, some read from all columns at once), or on the
 image column (PCA of frozen DINO, neighbors, attention and PLS); it fits the two kinds separately (see its README).
-The gated encoders run 0.2.1's GatedLightTAR, which keeps LightTAR's features or only the frozen PCA, as a small
-LightGBM prefers on inner folds of the training rows. Their features depend on the fold's training rows and target, not
-on the model, so they are cached per fold: the training rows' out-of-fold features and the test rows' from the fit on
-all training rows. Needs the lighttar (or lighttar-gated) extra."""
+The -lighttar encoders run 0.2.1's GatedLightTAR, which keeps LightTAR's features or only the frozen PCA, as a small
+LightGBM prefers on inner folds of the training rows; -lighttar-020 runs 0.2.0 without the gate. Their features
+depend on the fold's training rows and target, not on the model, so they are cached per fold: the training rows'
+out-of-fold features and the test rows' from the fit on all training rows. Needs the lighttar (or lighttar-020) extra."""
 import math
 from typing import Dict, List, Optional, Tuple
 
@@ -31,7 +31,7 @@ def fit_lighttar(x: DataFrame, y: Series, columns: List[str], is_cls: bool, mode
                  image_folder: Optional[str] = None, gated: bool = False) -> Tuple:
     """LightTAR fitted on the training rows (columns sorted, as their order matters), their out-of-fold features, and
     the gate's decision (empty unless gated). With an image_folder the columns are image paths, else texts."""
-    require_lighttar("0.2.1", extra="lighttar-gated") if gated else require_lighttar("0.2.0", extra="lighttar")
+    require_lighttar("0.2.1", extra="lighttar") if gated else require_lighttar("0.2.0", extra="lighttar-020")
     from lighttar import LightTAR
     columns = sorted(columns)
     images = dict(image_model_name=model_name, image_folder=image_folder)

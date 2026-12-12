@@ -228,11 +228,12 @@ def test_legacy_lighttar_reads_both_dino_layers_from_its_cache(monkeypatch):
     np.testing.assert_allclose(x_test.to_numpy(), expected.transform(train_embeddings["photo"]), rtol=1e-5)
 
 
-@pytest.mark.skipif(version("lighttar") != "0.2.0", reason="needs the lighttar extra")
+@pytest.mark.skipif(version("lighttar") != "0.2.1", reason="needs the lighttar extra")
 def test_lighttar_fits_all_text_columns_together(monkeypatch):
     import lighttar
     no_encoder = partial(lighttar.LightTAR, neighbors=False, attention=False, pls=False, n_pca=0, parallel=False)
     monkeypatch.setattr(lighttar, "LightTAR", no_encoder)
+    monkeypatch.setattr(lighttar_encoder, "gate_lighttar", lambda lt, x, y, is_cls: (lt, lt.fit_transform(x, y), {}))
     rng = np.random.default_rng(0)
     x = DataFrame({"title": [f"a {i % 7} costs ${i} in {1990 + i % 30}" for i in range(80)],
                    "body": [f"word{i % 11} and word{i % 5}" for i in range(80)], "n": np.arange(80.0)})

@@ -19,7 +19,7 @@ ENCODER_CLASSES: Dict[CachedEncoder, Type[EmbeddingEncoder]] = {
     TextEncoder.E5_SMALL_LIGHTTAR_LEGACY: LegacyLightTAREncoder,
     TextEncoder.E5_LARGE_LIGHTTAR_LEGACY: LegacyLightTAREncoder,
     TextEncoder.E5_SMALL_LIGHTTAR: LightTAREncoder,
-    TextEncoder.E5_SMALL_LIGHTTAR_GATED: LightTAREncoder,
+    TextEncoder.E5_SMALL_LIGHTTAR_020: LightTAREncoder,
     ImageEncoder.DINO_SMALL: DinoEncoder,
     ImageEncoder.DINO_SMALL_TAR: DinoEncoder,
     ImageEncoder.DINO_LARGE: DinoEncoder,
@@ -27,7 +27,7 @@ ENCODER_CLASSES: Dict[CachedEncoder, Type[EmbeddingEncoder]] = {
     ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY: LegacyLightTARImageEncoder,
     ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY: LegacyLightTARImageEncoder,
     ImageEncoder.DINO_SMALL_LIGHTTAR: LightTAREncoder,
-    ImageEncoder.DINO_SMALL_LIGHTTAR_GATED: LightTAREncoder,
+    ImageEncoder.DINO_SMALL_LIGHTTAR_020: LightTAREncoder,
 }
 
 

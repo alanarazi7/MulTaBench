@@ -239,7 +239,7 @@ lightning-utilities==0.15.2
     #   lightning
     #   pytorch-lightning
     #   torchmetrics
-lighttar==0.2.0
+lighttar==0.2.1
     # via multabench (pyproject.toml)
 markdown==3.10.2
     # via
