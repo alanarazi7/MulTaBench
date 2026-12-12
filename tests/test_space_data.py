@@ -89,7 +89,8 @@ def test_every_model_has_a_developer_logo_and_link(runs):
     assert models["link"].str.startswith("https://").all()
 
 
-def test_only_tar_entries_pay_fine_tuning(runs):
+def test_only_tar_and_lighttar_entries_pay_fine_tuning(runs):
+    """LightTAR pays its fit and transform as fine-tuning, see with_tar_encode_times."""
     finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
-    tar = ["tar", "large-tar"]
+    tar = ["tar", "large-tar", "lighttar"]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()
