@@ -5,8 +5,8 @@
 To put a model on the leaderboard, open a pull request that adds it. Once it is merged, we run it on the leaderboard's
 hardware from `master` with `sweep.py --official`, commit its runs to `multabench/leaderboard/models/` and update the
 Space. Results run elsewhere are not accepted, so that every row comes from the same hardware and from code anyone can
-check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, as a single entry (see
-[protocol](protocol.md#coverage)). The pull request adds:
+check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, and with every other
+encoder once on or near the Pareto front (see [protocol](protocol.md#coverage)). The pull request adds:
 
 1. A wrapper, `multabench/baselines/<model>.py`: a `TabularModel` subclass with `MODEL_NAME` (the leaderboard's
    name), `SHORT_NAME` (for `--model`), `NEEDS_GPU`, and the `USE_*` flags that pick the shared preprocessing it gets,

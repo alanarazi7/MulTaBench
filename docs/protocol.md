@@ -28,8 +28,8 @@ Every model runs on Frozen-S, the frozen small encoders above, but only the main
 in `multabench/benchmark/maintained.py`, also run on the other encodings below and on any added later. They are the
 models that embed text and images on the board before TabSil 1.5, but Mitra-v2, left out for its cost: about 25
 minutes a run on an H100, while faster models beat it on every board. Models added since, from TabSil 1.5 on, run on
-Frozen-S only. A model outside the set keeps the results it has, and the Space lists the encodings it lacks as
-Frozen-S only.
+Frozen-S only, and join the set once their Frozen-S entry is on or near the Pareto front of Elo against time. A model
+outside the set keeps the results it has, and the Space notes it under the board instead of listing missing runs.
 
 Every model that reads embeddings also ran with fine-tuned encoders: `e5-small-tar` on text datasets and
 `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see [embeddings](embeddings.md)). Those

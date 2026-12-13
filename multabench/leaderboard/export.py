@@ -43,7 +43,7 @@ PREFIXES = {TILE: "TILE-", CASE: "CASE-"}
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
 TEXT_ONLY_ENCODINGS = [TFIDF, TILE, CASE]
 NOT_RUN = "Not run yet"
-FROZEN_ONLY = "Frozen-S only: not a maintained model"
+FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
 # or for a model outside MAINTAINED_MODELS, Frozen-S only.
 MISSING_REASONS = {
