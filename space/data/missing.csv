@@ -1,2 +1,3 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
+Mitra-v2 (LightTAR),Mitra-v2,lighttar,,,,,480,Not run yet
 TabM (LightTAR-L Legacy),TabM,large-lighttar,MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,1,TabM predicts NaN on one fold
