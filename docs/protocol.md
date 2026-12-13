@@ -24,6 +24,13 @@ output coding, and Mitra-v2 mitra-finetune's class hierarchy; TabArena leaves th
 v2.5 instead. Mitra-v2 halves its context on MUL_TEXT_MELBOURNE_AIRBNB, whose 680 features run it out of GPU memory.
 Mitra-v2, TabPFN-v2 and v2.5 failed on these datasets at 1ae2320, and were rerun from b71ecb7.
 
+Every model runs on Frozen-S, the frozen small encoders above, but only the maintained models, `MAINTAINED_MODELS`
+in `multabench/benchmark/maintained.py`, also run on the other encodings below and on any added later. They are the
+models that embed text and images on the board before TabSil 1.5, but Mitra-v2, left out for its cost: about 25
+minutes a run on an H100, while faster models beat it on every board. Models added since, from TabSil 1.5 on, run on
+Frozen-S only. A model outside the set keeps the results it has, and the Space lists the encodings it lacks as
+Frozen-S only.
+
 Every model that reads embeddings also ran with fine-tuned encoders: `e5-small-tar` on text datasets and
 `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see [embeddings](embeddings.md)). Those
 runs are in `multabench/leaderboard/models_tar/`, with the same failures. The leaderboard ranks each such model

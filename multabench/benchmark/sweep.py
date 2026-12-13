@@ -10,7 +10,8 @@ from multabench.benchmark.load import download_dataset
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
-from multabench.encoders.constants import LEGACY_LAST_LAYER, ImageEncoder, TextEncoder
+from multabench.encoders.constants import (DEFAULT_IMAGE_ENCODER, DEFAULT_TEXT_ENCODER, LEGACY_LAST_LAYER,
+                                           ImageEncoder, TextEncoder)
 from multabench.embeddings.hub import CACHED_ENCODERS, download_embeddings, is_tuned
 from multabench.result_keys import ResultKey, RunStatus
 
@@ -66,6 +67,13 @@ def csv_arg(choices=None, cast=str):
             raise argparse.ArgumentTypeError(f"unknown {unknown}; choose from {sorted(map(str, choices))}")
         return [cast(v) for v in items]
     return parse
+
+
+def unmaintained_runs(runs: List[Run], maintained: Set[str], interfaces: Set[str]) -> List[Run]:
+    """Runs off Frozen-S (another encoder or an interface) of a model outside the maintained ones, by short name."""
+    return [run for run in runs if run.model not in maintained
+            and (run.model in interfaces or run.text_encoder not in (None, DEFAULT_TEXT_ENCODER)
+                 or run.image_encoder not in (None, DEFAULT_IMAGE_ENCODER))]
 
 
 def pending_runs(runs: List[Run], output_dir: str, rerun_failed: bool = False) -> List[Run]:

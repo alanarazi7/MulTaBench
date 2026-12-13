@@ -7,6 +7,7 @@ from collections import Counter
 import pandas as pd
 from joblib import Parallel, delayed
 
+from multabench.benchmark.maintained import MAINTAINED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
@@ -42,7 +43,9 @@ PREFIXES = {TILE: "TILE-", CASE: "CASE-"}
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
 TEXT_ONLY_ENCODINGS = [TFIDF, TILE, CASE]
 NOT_RUN = "Not run yet"
-# Why an entry has no result on a dataset, by encoding, model and dataset; an entry with no result at all is not run yet.
+FROZEN_ONLY = "Frozen-S only: not a maintained model"
+# Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
+# or for a model outside MAINTAINED_MODELS, Frozen-S only.
 MISSING_REASONS = {
     (LARGE_LIGHTTAR, "TabM", "MUL_TEXT_MELBOURNE_AIRBNB"): "TabM predicts NaN on one fold",
 }
@@ -228,7 +231,8 @@ def missing(runs: pd.DataFrame) -> pd.DataFrame:
         datasets = encoding_datasets(encoding)
         lacking = Counter(d for d in datasets for f in range(SPLITS) if (model, encoding, d, f) not in done)
         if lacking.total() == len(datasets) * SPLITS:
-            rows.append((model, encoding, None, lacking.total(), NOT_RUN))
+            reason = NOT_RUN if model in MAINTAINED_MODELS or encoding == "frozen" else FROZEN_ONLY
+            rows.append((model, encoding, None, lacking.total(), reason))
         else:
             rows += [(model, encoding, d, n, MISSING_REASONS[encoding, model, d]) for d, n in sorted(lacking.items())]
     df = pd.DataFrame(rows, columns=[ResultKey.MODEL, ENCODING, ResultKey.DATASET, "folds", "reason"])

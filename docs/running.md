@@ -5,7 +5,8 @@
 To put a model on the leaderboard, open a pull request that adds it. Once it is merged, we run it on the leaderboard's
 hardware from `master` with `sweep.py --official`, commit its runs to `multabench/leaderboard/models/` and update the
 Space. Results run elsewhere are not accepted, so that every row comes from the same hardware and from code anyone can
-check out. The pull request adds:
+check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, as a single entry (see
+[protocol](protocol.md#coverage)). The pull request adds:
 
 1. A wrapper, `multabench/baselines/<model>.py`: a `TabularModel` subclass with `MODEL_NAME` (the leaderboard's
    name), `SHORT_NAME` (for `--model`), `NEEDS_GPU`, and the `USE_*` flags that pick the shared preprocessing it gets,
@@ -102,9 +103,12 @@ commands; with `--official`, a sweep that mixes them stops. Relaunching a sweep 
 with `--rerun_failed` also the runs whose result is an error, e.g. after a Hugging Face rate limit.
 
 The jobs file lists the runs model by model, in the order of `--models`. For a GPU sweep, list the cheapest models
-first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: Mitra-v2
-(`mitra2`) takes about 25 minutes a run on an H100, TabDPT (`dpt`), TabFM (`tabfm`) and LimiX-2 (`limix2`) about 2 to 4,
-and the other GPU models under a minute, so put those four last.
+first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: TabDPT
+(`dpt`), TabFM (`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models
+under a minute, so put those three last.
+
+Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
+`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops.
 
 ## Hardware
 
