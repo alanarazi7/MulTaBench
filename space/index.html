@@ -152,6 +152,7 @@ tr.front td { background: color-mix(in oklab, var(--accent) 7%, var(--surface));
 pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
 .cta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; padding: 26px 28px; background: var(--ink); color: var(--bg); border-radius: 12px; }
 .cta h2 { color: var(--bg); font-size: 24px; }
+.cta .ctanote { color: var(--bg); opacity: 0.8; font-size: 14px; margin-top: 6px; }
 .cta .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 #groupTabs .label { font: 500 11.5px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .matrix th.vert { writing-mode: vertical-rl; transform: rotate(180deg); text-transform: none; letter-spacing: 0; font: 500 12px/1.2 var(--body); color: var(--ink); padding: 10px 4px; text-align: left; cursor: pointer; }
@@ -225,7 +226,10 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
     </details>
   </section>
   <section class="cta">
-    <h2>Have a model or an encoding method that should be on the board?</h2>
+    <div>
+      <h2>Have a model or an encoding method that should be on the board?</h2>
+      <p class="ctanote">New models run on Frozen-S only; a selected set of models also runs with every other encoder.</p>
+    </div>
     <a class="btn" href="https://github.com/alanarazi7/MulTaBench/issues/new">Open an issue</a>
   </section>
   </div>
@@ -598,6 +602,10 @@ const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪁', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
+// Models outside the maintained set run on Frozen-S only, so their other encodings are not missing runs.
+const FROZEN_ONLY = 'Frozen-S only';
+const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_ONLY && encSel.includes(r.encoding))
+  .map(r => r.model))];
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
 const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR 🪶'], ['large-lighttar', 'LightTAR-L Legacy 🪁']];
@@ -942,7 +950,10 @@ function renderBoard() {
   const line = (title, field, all) => `<span class="label">${title}</span> ` + all.filter(([k]) => count(field, k))
     .map(([k, label]) => `${count(field, k)} ${label}`).join(' · ');
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
-    line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS)].join('<br>');
+    line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
+    ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
+      + 'Only the maintained models run with every encoder; a new model joins them once on or near the Pareto front. '
+      + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   const front = paretoFront(board);
   drawElo(plotRows(board, front));
   drawBoard(board, front);
@@ -953,7 +964,8 @@ function renderBoard() {
 // The missing runs of the encodings picked, on the filtered datasets; text-only ones only where the board is text only.
 function drawMissing() {
   const textOnly = sel.modality.length === 1 && sel.modality[0] === 'text';
-  const rows = D.missing.filter(r => encSel.includes(r.encoding) && (textOnly || !TEXT_ONLY.includes(r.encoding))
+  const rows = D.missing.filter(r => r.reason !== FROZEN_ONLY && encSel.includes(r.encoding)
+    && (textOnly || !TEXT_ONLY.includes(r.encoding))
     && (r.dataset == null || inFilter(r.dataset)));
   const runs = rows.reduce((n, r) => n + r.folds, 0);
   document.getElementById('missing').hidden = !rows.length;
