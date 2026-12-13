@@ -102,9 +102,13 @@ commands; with `--official`, a sweep that mixes them stops. Relaunching a sweep 
 with `--rerun_failed` also the runs whose result is an error, e.g. after a Hugging Face rate limit.
 
 The jobs file lists the runs model by model, in the order of `--models`. For a GPU sweep, list the cheapest models
-first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: Mitra-v2
-(`mitra2`) takes about 25 minutes a run on an H100, TabDPT (`dpt`), TabFM (`tabfm`) and LimiX-2 (`limix2`) about 2 to 4,
-and the other GPU models under a minute, so put those four last.
+first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: TabDPT
+(`dpt`), TabFM (`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models
+under a minute, so put those three last.
+
+Leave Mitra-v2 (`mitra2`) out of new sweeps, such as a new encoding or a rerun, unless it is asked for: it takes about
+25 minutes a run, over half of a sweep's GPU time, and models 50 to 150 times faster beat it on every board. It keeps
+the results it has; a board it never ran on shows it as not run yet.
 
 ## Hardware
 
