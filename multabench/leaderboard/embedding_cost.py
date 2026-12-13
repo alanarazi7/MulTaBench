@@ -49,8 +49,8 @@ def with_tar_encode_times(caches: pd.DataFrame) -> pd.DataFrame:
     ones on H100s, so frozen looked about twice as slow. The large caches were all timed on H100s and keep their own
     time, as does a small frozen encoder with no tuned twin on a dataset.
     LightTAR caches, timed on A100s too, take their frozen twin's time after the above, so LightTAR never looks cheaper
-    than Frozen-S; a LightTAR 0.2.0 run pays its own fit and transform on top, as fine-tuning. Once the small frozen and
-    LightTAR encoders are re-timed on an H100, this can go.
+    than Frozen-S; a LightTAR run pays its own fit, gate and transform on top, as fine-tuning. Once the small frozen
+    and LightTAR encoders are re-timed on an H100, this can go.
     """
     tuned = caches[caches["encoder"].isin(SMALL_TAR_ENCODERS)]
     tar_time = tuned.groupby([tuned["encoder"].str.removesuffix(TAR_SUFFIX), "dataset"])["encode_s_per_1k"].mean()
