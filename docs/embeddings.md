@@ -40,6 +40,10 @@ LightTAR runs the encoder itself, and its features depend on the fold's training
 features and the test rows' from its fit on all training rows, keyed by each row's index and its text cells or image
 path. A model's validation rows are training rows, so they get out-of-fold features too.
 
+`e5-large-lighttar` and `dino-large-lighttar` run the same on frozen e5-large and DINOv3-large, built with 0.2.2,
+whose attention and PLS read layers by relative depth (two thirds and half of the encoder's layers); like
+`dino-large-tar`, image datasets' text stays frozen `e5-large`.
+
 `e5-small-lighttar-020` and `dino-small-lighttar-020` are LightTAR
 [0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) without the gate, cached the same way; they need
 the `lighttar-020` extra, which replaces 0.2.2.
