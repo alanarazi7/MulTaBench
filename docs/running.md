@@ -103,9 +103,9 @@ commands; with `--official`, a sweep that mixes them stops. Relaunching a sweep 
 with `--rerun_failed` also the runs whose result is an error, e.g. after a Hugging Face rate limit.
 
 The jobs file lists the runs model by model, in the order of `--models`. For a GPU sweep, list the cheapest models
-first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: TabDPT
-(`dpt`), TabFM (`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models
-under a minute, so put those three last.
+first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: TabFM
+(`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models under a minute,
+so put those two last.
 
 Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
 `--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops.
