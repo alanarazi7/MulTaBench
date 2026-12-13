@@ -1,2 +1,10 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
 TabM (LightTAR-L Legacy),TabM,large-lighttar,MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,1,TabM predicts NaN on one fold
+TabSil 1.5 (TAR-S),TabSil 1.5,tar,,,,,480,Frozen-S only
+TabSil 1.5 (Frozen-L),TabSil 1.5,large,,,,,480,Frozen-S only
+TabSil 1.5 (TAR-L),TabSil 1.5,large-tar,,,,,480,Frozen-S only
+TabSil 1.5 (TF-IDF),TabSil 1.5,tfidf,,,,,240,Frozen-S only
+TabSil 1.5 (TILE),TabSil 1.5,tile,,,,,240,Frozen-S only
+TabSil 1.5 (CASE),TabSil 1.5,case,,,,,240,Frozen-S only
+TabSil 1.5 (LightTAR),TabSil 1.5,lighttar,,,,,480,Frozen-S only
+TabSil 1.5 (LightTAR-L Legacy),TabSil 1.5,large-lighttar,,,,,480,Frozen-S only
