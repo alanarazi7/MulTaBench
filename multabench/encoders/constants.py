@@ -68,14 +68,14 @@ IMAGE_ENCODERS = {
 }
 # DINO's frozen cache has its last layer after the final norm, so legacy LightTAR's image cache has both its layers.
 LEGACY_IMAGE_ENCODERS = (ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY)
-# LightTAR 0.2 fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.1 with its
+# LightTAR 0.2 fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.2 with its
 # gate, -lighttar-020 0.2.0 without one.
 GATED_LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR)
 LIGHTTAR_ENCODERS = (*GATED_LIGHTTAR_ENCODERS, TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020)
 
 
 def require_lighttar(expected: str, extra: str):
-    """-lighttar runs need lighttar 0.2.1 (the lighttar extra), -lighttar-020 0.2.0, -lighttar-legacy 0.1.0."""
+    """-lighttar runs need lighttar 0.2.2 (the lighttar extra), -lighttar-020 0.2.0, -lighttar-legacy 0.1.0."""
     try:
         installed = version("lighttar")
     except PackageNotFoundError:

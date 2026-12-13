@@ -95,7 +95,7 @@ kiwisolver==1.5.1
     # via matplotlib
 lightgbm==4.6.0
     # via multabench
-lighttar==0.2.1
+lighttar==0.2.2
     # via multabench (pyproject.toml)
 markdown-it-py==4.2.0
     # via rich

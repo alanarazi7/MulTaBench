@@ -124,7 +124,7 @@ kiwisolver==1.5.1
     # via matplotlib
 lightgbm==4.7.0
     # via tabpfn
-lighttar==0.2.1
+lighttar==0.2.2
     # via multabench (pyproject.toml)
 limix @ git+https://github.com/limix-ldm-ai/LimiX.git@774aa3e1a994cbe38f33758e3d663e9951855554
     # via -r requirements-limix2.in

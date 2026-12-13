@@ -74,7 +74,7 @@ kiwisolver==1.4.9
     # via matplotlib
 lightgbm==4.6.0
     # via multabench
-lighttar==0.2.1
+lighttar==0.2.2
     # via multabench (pyproject.toml)
 markupsafe==3.0.3
     # via jinja2

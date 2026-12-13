@@ -228,7 +228,7 @@ def test_legacy_lighttar_reads_both_dino_layers_from_its_cache(monkeypatch):
     np.testing.assert_allclose(x_test.to_numpy(), expected.transform(train_embeddings["photo"]), rtol=1e-5)
 
 
-@pytest.mark.skipif(version("lighttar") != "0.2.1", reason="needs the lighttar extra")
+@pytest.mark.skipif(version("lighttar") != "0.2.2", reason="needs the lighttar extra")
 def test_lighttar_fits_all_text_columns_together(monkeypatch):
     import lighttar
     no_encoder = partial(lighttar.LightTAR, neighbors=False, attention=False, pls=False, n_pca=0, parallel=False)
