@@ -45,6 +45,7 @@ CACHED_ENCODERS = (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL, TextEncoder.E5
                    TextEncoder.E5_LARGE, ImageEncoder.DINO_LARGE, TextEncoder.E5_LARGE_TAR, ImageEncoder.DINO_LARGE_TAR,
                    TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY,
                    TextEncoder.E5_LARGE_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY,
+                   TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020,
                    TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR, Interface.TILE, Interface.CASE)
 # TILE's caches add up to about 66 GB, so they are built, fetched and prefetched only when asked for, as are CASE's,
 # which are built in its own venv.

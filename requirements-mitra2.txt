@@ -182,7 +182,9 @@ kiwisolver==1.5.1
     # via matplotlib
 liac-arff==2.5.0
     # via openml
-lighttar==0.2.0
+lightgbm==4.6.0
+    # via multabench
+lighttar==0.2.2
     # via multabench (pyproject.toml)
 loguru==0.7.3
     # via
