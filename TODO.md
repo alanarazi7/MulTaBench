@@ -39,6 +39,21 @@ file as the PRs that complete them are merged.
 - [ ] Update the Space from `master` with a GitHub Action: rerun `multabench.leaderboard.export` and upload
       `space/` when `multabench/leaderboard/models/` changes. It is uploaded by hand for now.
 
+## Submission policy
+
+New models run on Frozen-S only and join `MAINTAINED_MODELS`, which run with every encoder, once on or near the Pareto
+front (see `docs/protocol.md`). Still to decide:
+
+- [ ] Make "on or near the Pareto front" concrete: on which boards, and how near, once a few new models have been
+      through it.
+- [ ] Check on the original grid how well a model's Frozen-S rank predicts its rank with the other encoders, i.e. what
+      running Frozen-S only loses.
+- [ ] New encoding methods, such as multi-view ensembles, LLM encoders or interfaces like TILE and CASE: run them on a
+      small panel of reference models instead of every model. Pick the panel on the original grid, as the fewest
+      models that keep the encodings' ranking.
+- [ ] Models that train on each dataset, such as LLMs fine-tuned per fold: a compute cap per run, or a separate tier
+      with the cost next to the Elo.
+
 ## Core package
 
 - [ ] A public model protocol, any object with `fit` and `predict`, and `evaluate(model, dataset, fold, size)` in the
