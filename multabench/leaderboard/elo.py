@@ -30,7 +30,7 @@ TFIDF_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_tfidf")
 CASE_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_case")
 # Runs with LightTAR 0.2.0's features of each text or image column, from frozen e5-small or DINOv3-small.
 LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lighttar")
-# Runs with each text or image column projected by LightTAR 0.1.0 from frozen e5-large or DINOv3-large.
+# Runs with LightTAR 0.2.2's gated features of each text or image column, from frozen e5-large or DINOv3-large.
 LARGE_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar")
 ANCHOR = "RandomForest"
 INIT = 1000

@@ -25,10 +25,9 @@ TASKS = ["classification", "regression"]
 MODALITIES = [Modality.TEXT.value, Modality.IMAGE.value]
 ENCODING, ENTRY = "encoding", "entry"
 # How a model reads text and images: small or large encoders, frozen or fine-tuned (TAR), TF-IDF, TILE's or CASE's
-# row-aware embeddings, LightTAR's target-aware features (0.2.0) or its legacy projection of frozen large layers
-# (0.1.0), or end-to-end on raw text.
+# row-aware embeddings, LightTAR's gated target-aware features on small or large encoders, or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
-             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L Legacy"}
+             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
                  "large-tar": LARGE_TAR_RESULTS_DIR, "tfidf": TFIDF_RESULTS_DIR, "tile": TILE_RESULTS_DIR,
@@ -37,7 +36,7 @@ ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_R
 END_TO_END = "end-to-end"
 # Encoders cached per fold, whose cost is looked up by the run's fold.
 PER_FOLD_ENCODERS = [str(e) for e in CACHED_ENCODERS if is_tuned(e)]
-TFIDF, TILE, CASE, LARGE_LIGHTTAR = "tfidf", "tile", "case", "large-lighttar"
+TFIDF, TILE, CASE = "tfidf", "tile", "case"
 # An interface's runs name the model it wraps after its prefix.
 PREFIXES = {TILE: "TILE-", CASE: "CASE-"}
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
@@ -46,9 +45,7 @@ NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
 # or for a model outside MAINTAINED_MODELS, Frozen-S only.
-MISSING_REASONS = {
-    (LARGE_LIGHTTAR, "TabM", "MUL_TEXT_MELBOURNE_AIRBNB"): "TabM predicts NaN on one fold",
-}
+MISSING_REASONS: dict[tuple[str, str, str], str] = {}
 
 
 def dataset_tier(dataset: str) -> str:
