@@ -70,8 +70,8 @@ The input is the row's cells as CASE reads them, every column but the target, jo
 MMView (`multabench/interfaces/mmview.py`) reads two caches per encoder. `e5-<size>-layers` and `dino-<size>-layers`
 are frozen, once per dataset: E5's last 8 hidden states, pooled and normalized as `e5-<size>`, and DINO's last 2 CLS
 tokens after its final norm, as `dino-<size>`. `e5-<size>-mmview` and `dino-<size>-mmview` are tuned per fold, on the
-datasets TAR tunes: 8 LoRA copies of the encoder, each TAR's fine-tune with seed 42 + k, trained together by packed
-cached LoRA (`multabench/finetune/packed_lora.py`), with `(inputs, 8, hidden)` embeddings and the copies in
+datasets TAR tunes: 4 LoRA copies of the encoder, each TAR's fine-tune with seed 42 + k, trained together by packed
+cached LoRA (`multabench/finetune/packed_lora.py`), with `(inputs, 4, hidden)` embeddings and the copies in
 `adapters.pt`. They are built apart from the other caches, by `multabench/interfaces/mmview_caches.py` (`--jobs_file`
 lists the missing ones), and are not on the Hub: point `MULTABENCH_MMVIEW_CACHES` at its output directory.
 

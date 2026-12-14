@@ -1,8 +1,8 @@
 """MMView's caches, built here so that the shared embedding code stays as it is.
 
 A layer cache holds a frozen encoder's last hidden states, once per dataset, (inputs, layers, hidden); an adapter cache
-8 LoRA copies of the encoder, tuned per fold on the training rows as TAR tunes one, with packed cached LoRA
-(finetune/packed_lora.py), (inputs, 8, hidden), and the copies in adapters.pt. Both are keyed as the frozen encoder's
+K = 4 LoRA copies of the encoder, tuned per fold on the training rows as TAR tunes one, with packed cached LoRA
+(finetune/packed_lora.py), (inputs, K, hidden), and the copies in adapters.pt. Both are keyed as the frozen encoder's
 own cache and laid out as the Hub's caches, under <output_dir>/embeddings-<cache>/, where MMView's runs read them.
 """
 import argparse
@@ -48,8 +48,10 @@ from multabench.utils.timing import embedding_step, pop_embedding_seconds
 from multabench.utils.warnings import suppress_channel_dimension_warning
 
 N_VIEWS = 8
+# Views read from the adapter copies; the other N_VIEWS - K read the frozen layers.
+K = 4
 # Copy k is TAR's fine-tune with seed SEED + k, so copy 0 is TAR's own.
-SEEDS = tuple(SEED + k for k in range(N_VIEWS))
+SEEDS = tuple(SEED + k for k in range(K))
 
 
 class MMViewCache(StrEnum):
@@ -83,7 +85,7 @@ def cache_path(cache: MMViewCache, dataset: MulTaBenchDatasetID, size: Optional[
 
 
 class Adapters:
-    """The 8 fine-tuned copies, as compute_embeddings uses a tuned encoder: saved, then embedding each column."""
+    """The K fine-tuned copies, as compute_embeddings uses a tuned encoder: saved, then embedding each column."""
 
     def __init__(self, model: packed.PackedEncoder, cache: packed.PrefixCache, items: Dict[str, int]):
         self.model, self.cache, self.items = model, cache, items
@@ -102,7 +104,7 @@ class Adapters:
 def finetune_mmview(encoder: TextEncoder | ImageEncoder, x_train: DataFrame, y_train: Series, x: DataFrame,
                     features: List[str], dataset: MultimodalDataset,
                     device: torch.device) -> Tuple[Adapters, None, dict]:
-    """The 8 copies tuned together on the training rows' examples, as finetune_e5 and finetune_dino build them, then
+    """The K copies tuned together on the training rows' examples, as finetune_e5 and finetune_dino build them, then
     embedding x's inputs (the fold's train and test rows). x's test rows only go through the frozen layers, in eval
     mode, in the one frozen pass done before training, so they need no second one; training and validation read the
     training rows only, and no test label reaches this function."""
@@ -157,7 +159,7 @@ def finetune_mmview(encoder: TextEncoder | ImageEncoder, x_train: DataFrame, y_t
         kind, args = packed.IMAGE, DINO_LORA
     labels = LabelEncoder().fit(lab_tr.ravel().astype(str))
     encode = lambda y: torch.tensor(labels.transform(y.ravel().astype(str)), dtype=torch.long)
-    print(f"Packed LoRA: {N_VIEWS} copies of {model_name}, {len(items_tr)} train and {len(items_val)} validation "
+    print(f"Packed LoRA: {K} copies of {model_name}, {len(items_tr)} train and {len(items_val)} validation "
           f"examples, {len(labels.classes_)} classes")
     model = packed.build_packed(tunable, kind, SEEDS, args, d_output=len(labels.classes_), device=device)
     cache = packed.PrefixCache(model, inputs, len(embed) if lengths is None else len(lengths), device, lengths)

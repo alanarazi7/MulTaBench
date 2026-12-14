@@ -1,6 +1,6 @@
 """MMView: a tabular model whose ensemble members each read their own view of the text and image columns.
 
-MMView's caches (interfaces/mmview_caches.py) hold an encoder's last frozen layers L, once per dataset, and 8 LoRA
+MMView's caches (interfaces/mmview_caches.py) hold an encoder's last frozen layers L, once per dataset, and K = 4 LoRA
 copies of it, tuned per fold on the training rows as TAR tunes one, with packed cached LoRA. In view v, the tuned
 columns (a text dataset's text columns, or an image dataset's image column, as TAR tunes them) read copy v if v < K,
 else layer L[v - K]; the others read the last layer if v < K, else L[v - K]. Each view reaches the model as its own
@@ -27,12 +27,10 @@ from multabench.datasets.all_datasets import Modality, dataset_modality
 from multabench.embeddings.hub import CachedEmbeddings, read_embeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.constants import ImageEncoder, TextEncoder
-from multabench.interfaces.mmview_caches import N_VIEWS, MMViewCache, cache_path
+from multabench.interfaces.mmview_caches import K, N_VIEWS, MMViewCache, cache_path
 
 # Runs read MMView's caches from here, in the Hub's layout: <dir>/embeddings-<cache>/<dataset>/...
 CACHE_DIR_ENV = "MULTABENCH_MMVIEW_CACHES"
-# Views read from the adapter copies; the other N_VIEWS - K read the frozen layers.
-K = 4
 # A run's frozen encoder sets MMView's: (its layer cache, its adapter cache).
 CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW),
           TextEncoder.E5_LARGE: (MMViewCache.E5_LARGE_LAYERS, MMViewCache.E5_LARGE_MMVIEW),
