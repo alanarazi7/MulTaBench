@@ -52,12 +52,12 @@ def test_every_dataset_has_every_fold_once(runs):
 
 
 def test_each_dataset_uses_the_encoders_of_its_columns(runs):
-    """Small or large, frozen, -tar, -lighttar-020 or -lighttar-legacy for the image column and a text-only dataset's text,
+    """Small or large, frozen, -tar, -lighttar or -lighttar-legacy for the image column and a text-only dataset's text,
     or TF-IDF; image datasets' text stays frozen."""
     name, df, encoding = runs
     embeds_text = MODELS[name].USE_TEXT_EMBEDDINGS
     size = "large" if encoding.startswith("large") else "small"
-    suffixes = {"lighttar": "-lighttar-020", LARGE_LIGHTTAR: "-lighttar-legacy"}
+    suffixes = {"lighttar": "-lighttar", LARGE_LIGHTTAR: "-lighttar-legacy"}
     tar = suffixes.get(encoding, "-tar" if encoding.endswith("tar") else "")
     for dataset, encoders in df.groupby(ResultKey.DATASET)[[ResultKey.TEXT_ENCODER, ResultKey.IMAGE_ENCODER]]:
         modality = dataset_modality(MulTaBenchDatasetID[dataset])

@@ -1,4 +1,5 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
+Mitra-v2 (LightTAR),Mitra-v2,lighttar,,,,,480,Frozen-S only
 TabM (LightTAR-L Legacy),TabM,large-lighttar,MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,1,TabM predicts NaN on one fold
 TabSil 1.5 (TAR-S),TabSil 1.5,tar,,,,,480,Frozen-S only
 TabSil 1.5 (Frozen-L),TabSil 1.5,large,,,,,480,Frozen-S only

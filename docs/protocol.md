@@ -64,10 +64,11 @@ On the text datasets, every model also ran wrapped by the CASE interface (see [r
 are in `multabench/leaderboard/models_case/`, as a seventh entry, e.g. `LimiX-2 (CASE)`, rated only on boards that show
 no image datasets.
 
-Every model that embeds text or images also ran with `--text_encoder e5-small-lighttar-020` on the text datasets and
-`--image_encoder dino-small-lighttar-020` on the image ones, whose text stays frozen `e5-small`, as with TAR-S:
-[LightTAR](https://arxiv.org/abs/2611.17600) 0.2.0's target-aware features of each column, fitted on each fold's
-training rows and their target (see [embeddings](embeddings.md)). Those runs are in
+Every model that embeds text or images, but Mitra-v2 (left out for its cost) and TabSil 1.5, also ran with
+`--text_encoder e5-small-lighttar` on the text datasets and `--image_encoder dino-small-lighttar` on the image ones,
+whose text stays frozen `e5-small`, as with TAR-S: [LightTAR](https://arxiv.org/abs/2611.17600) 0.2.2's target-aware
+features of each column behind its gate, fitted on each fold's training rows and their target (see
+[embeddings](embeddings.md)). Those runs are in
 `multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR)`.
 
 The same models ran with LightTAR 0.1.0 on the large encoders, `--text_encoder e5-large-lighttar-legacy` and
