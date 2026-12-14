@@ -132,6 +132,7 @@ BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabPFN-v2.5 (LightTAR-L
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,roc_auc,0.079982,0.005314,0.920018,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roc_auc,0.082222,0.002973,0.917778,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.094861,0.003855,0.905139,6,10000.0
+BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.089684,0.003701,0.910316,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.106602,0.003357,0.893398,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.10787,0.003478,0.89213,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,roc_auc,0.092534,0.003164,0.907466,6,10000.0
@@ -277,6 +278,7 @@ BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy)
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,roc_auc,0.221297,0.014143,0.778703,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roc_auc,0.239065,0.021376,0.760935,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.267191,0.014131,0.732809,6,6000.0
+BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.202859,0.00457,0.797141,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.284041,0.012142,0.715959,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.29582,0.004643,0.70418,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,roc_auc,0.252174,0.008904,0.747826,6,6000.0
@@ -422,6 +424,7 @@ BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabPFN-v2.5 (LightTAR-L Leg
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,roc_auc,0.212322,0.021473,0.787678,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roc_auc,0.212204,0.010658,0.787796,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.271239,0.00808,0.728761,6,3468.0
+BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.149403,0.011738,0.850597,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.290004,0.012794,0.709996,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.276838,0.01779,0.723162,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,roc_auc,0.281253,0.011334,0.718747,6,3468.0
@@ -567,6 +570,7 @@ BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabPFN-v2.5 (LightTAR-L
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,roc_auc,0.074053,0.019519,0.925947,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roc_auc,0.067909,0.010268,0.932091,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.107351,0.023105,0.892649,6,291.0
+BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.077223,0.00984,0.922777,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.126268,0.027469,0.873732,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.108274,0.016402,0.891726,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,roc_auc,0.101766,0.02002,0.898234,6,291.0
@@ -712,6 +716,7 @@ BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabPFN-v2.5 (LightTAR-
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,roc_auc,0.326729,0.015649,0.673271,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roc_auc,0.325161,0.019014,0.674839,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.383531,0.039842,0.616469,6,1003.0
+BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.314154,0.020632,0.685846,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.379755,0.022097,0.620245,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.377935,0.032686,0.622065,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,roc_auc,0.382449,0.018068,0.617551,6,1003.0
@@ -923,6 +928,7 @@ BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabPFN-v2.5 (TAR-S),TabP
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.006344,0.00047,0.993656,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.009264,0.000669,0.990736,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.00727,0.000654,0.99273,6,10000.0
+BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.005344,0.000507,0.994656,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.00815,0.000476,0.99185,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.007794,0.00063,0.992206,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.007972,0.000701,0.992028,6,10000.0
@@ -1140,6 +1146,7 @@ BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.075411,0.008971,0.924589,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.033817,0.005427,0.966183,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.078138,0.01459,0.921862,6,8484.0
+BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.03759,0.004187,0.96241,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.078457,0.00765,0.921543,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.098564,0.008527,0.901436,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.109753,0.005379,0.890247,6,8484.0
@@ -1357,6 +1364,7 @@ BIN_TEXT_IMDB_GENRE,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.156446,0.031924,0.843554,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.079213,0.009028,0.920787,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.192852,0.031768,0.807148,6,534.0
+BIN_TEXT_IMDB_GENRE,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.128103,0.017328,0.871897,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.083991,0.018643,0.916009,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.172833,0.021943,0.827167,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.215978,0.038709,0.784022,6,534.0
@@ -1574,6 +1582,7 @@ BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.288414,0.008379,0.711586,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.148031,0.006827,0.851969,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.056084,0.005307,0.943916,6,10000.0
+BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.146875,0.004596,0.853125,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.174005,0.005317,0.825995,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.191391,0.014482,0.808609,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.208594,0.009689,0.791406,6,10000.0
@@ -1791,6 +1800,7 @@ BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.278167,0.00557,0.721833,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.177293,0.005301,0.822707,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.250967,0.008914,0.749033,6,10000.0
+BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.237338,0.005654,0.762662,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.217827,0.006808,0.782173,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.290256,0.007174,0.709744,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.291616,0.009675,0.708384,6,10000.0
@@ -2008,6 +2018,7 @@ BIN_TEXT_OSHA_INJURY,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,roc_auc,0.395707,0.011118,0.604293,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,roc_auc,0.37896,0.01579,0.62104,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,roc_auc,0.428019,0.015536,0.571981,6,3232.0
+BIN_TEXT_OSHA_INJURY,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,roc_auc,0.383382,0.01758,0.616618,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,XGBoost (CASE),XGBoost,case,roc_auc,0.437989,0.007143,0.562011,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,roc_auc,0.459275,0.021521,0.540725,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,roc_auc,0.468559,0.017395,0.531441,6,3232.0
@@ -2159,6 +2170,7 @@ MUL_IMAGE_CBIS_DDSM,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy),Ta
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.690016,0.032065,-0.690016,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.726291,0.034067,-0.726291,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.918757,0.126755,-0.918757,6,1131.0
+MUL_IMAGE_CBIS_DDSM,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.705037,0.019207,-0.705037,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.951102,0.027693,-0.951102,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.937132,0.035563,-0.937132,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.82515,0.030138,-0.82515,6,1131.0
@@ -2304,6 +2316,7 @@ MUL_IMAGE_CHEXPERT,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy),Tab
 MUL_IMAGE_CHEXPERT,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.659618,0.003943,-0.659618,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.656197,0.006204,-0.656197,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.713469,0.01391,-0.713469,6,10000.0
+MUL_IMAGE_CHEXPERT,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.705311,0.004937,-0.705311,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.815777,0.003282,-0.815777,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.812374,0.005671,-0.812374,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.728251,0.005108,-0.728251,6,10000.0
@@ -2449,6 +2462,7 @@ MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabPFN-v2.5 (LightTAR-L Lega
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,1.401826,0.254248,-1.401826,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,1.454104,0.131706,-1.454104,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.683251,0.036228,-1.683251,6,638.0
+MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.131996,0.022495,-1.131996,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.793244,0.057707,-1.793244,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.80231,0.045521,-1.80231,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.716078,0.061774,-1.716078,6,638.0
@@ -2594,6 +2608,7 @@ MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabPFN-v2.5 (LightTAR-L Lega
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,1.414729,0.039234,-1.414729,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,1.49613,0.065539,-1.49613,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.535493,0.014678,-1.535493,6,400.0
+MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.398692,0.029903,-1.398692,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.542906,0.016308,-1.542906,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.581304,0.089229,-1.581304,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.534992,0.046896,-1.534992,6,400.0
@@ -2739,6 +2754,7 @@ MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.294997,0.022127,-0.294997,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.304966,0.008556,-0.304966,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.325593,0.006462,-0.325593,6,8300.0
+MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.278345,0.006462,-0.278345,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.340559,0.005405,-0.340559,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.347625,0.009456,-0.347625,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.300308,0.005936,-0.300308,6,8300.0
@@ -2884,6 +2900,7 @@ MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabPFN-v2.5 (LightTAR-L 
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.384969,0.031207,-0.384969,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.435909,0.050202,-0.435909,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.502945,0.011741,-0.502945,6,4980.0
+MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.419632,0.012451,-0.419632,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.55671,0.007972,-0.55671,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.575367,0.013554,-0.575367,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.441559,0.007683,-0.441559,6,4980.0
@@ -3029,6 +3046,7 @@ MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabPFN-v2.5 (LightTAR-
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,1.188544,0.08836,-1.188544,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,1.284947,0.095891,-1.284947,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.3266,0.056978,-1.3266,6,2854.0
+MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.016062,0.024427,-1.016062,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.302915,0.042471,-1.302915,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.364112,0.033634,-1.364112,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.318721,0.030431,-1.318721,6,2854.0
@@ -3174,6 +3192,7 @@ MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy),T
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.587085,0.022474,-0.587085,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.686571,0.040649,-0.686571,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.904198,0.03319,-0.904198,6,8388.0
+MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.534529,0.010886,-0.534529,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.00541,0.006764,-1.00541,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.984071,0.02095,-0.984071,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.794421,0.01644,-0.794421,6,8388.0
@@ -3319,6 +3338,7 @@ MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabPFN-v2.5 (LightTAR-L Leg
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.224918,0.011162,-0.224918,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.294661,0.024501,-0.294661,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.40438,0.015213,-0.40438,6,6880.0
+MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.294964,0.00347,-0.294964,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.350902,0.012272,-0.350902,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.412079,0.006172,-0.412079,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.330721,0.001869,-0.330721,6,6880.0
@@ -3464,6 +3484,7 @@ MUL_IMAGE_MINECRAFT,extended,classification,image,TabPFN-v2.5 (LightTAR-L Legacy
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.266264,0.041473,-0.266264,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.291198,0.025206,-0.291198,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.403506,0.033617,-0.403506,6,4060.0
+MUL_IMAGE_MINECRAFT,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.236218,0.019296,-0.236218,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.366182,0.023582,-0.366182,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.401589,0.018756,-0.401589,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.278184,0.02281,-0.278184,6,4060.0
@@ -3609,6 +3630,7 @@ MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabPFN-v2.5 (LightTAR-L 
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.480542,0.042326,-0.480542,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.518167,0.081376,-0.518167,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.7454,0.048257,-0.7454,6,1094.0
+MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.494674,0.020756,-0.494674,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.691139,0.060148,-0.691139,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.736726,0.07718,-0.736726,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.648587,0.051013,-0.648587,6,1094.0
@@ -3754,6 +3776,7 @@ MUL_IMAGE_PETFINDER,core,classification,image,TabPFN-v2.5 (LightTAR-L Legacy),Ta
 MUL_IMAGE_PETFINDER,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,1.226545,0.007141,-1.226545,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,1.33224,0.014795,-1.33224,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.360443,0.016036,-1.360443,6,9768.0
+MUL_IMAGE_PETFINDER,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.279475,0.006527,-1.279475,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.382414,0.010101,-1.382414,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.513329,0.005506,-1.513329,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.470595,0.003957,-1.470595,6,9768.0
@@ -3899,6 +3922,7 @@ MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabPFN-v2.5 (LightTAR-L L
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,1.398668,0.041291,-1.398668,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,1.446679,0.060492,-1.446679,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.511399,0.062387,-1.511399,6,718.0
+MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.240394,0.034755,-1.240394,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.767741,0.018657,-1.767741,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.776675,0.051542,-1.776675,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.774301,0.036246,-1.774301,6,718.0
@@ -4044,6 +4068,7 @@ MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabPFN-v2.5 (LightTAR-L Leg
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.711079,0.013769,-0.711079,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.801357,0.045414,-0.801357,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.072386,0.025592,-1.072386,6,3214.0
+MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.602671,0.01846,-0.602671,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,1.013437,0.014997,-1.013437,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.050102,0.019826,-1.050102,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,1.011172,0.010041,-1.011172,6,3214.0
@@ -4189,6 +4214,7 @@ MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabPFN-v2.5 (LightTAR-L 
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,log_loss,0.295988,0.031733,-0.295988,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,log_loss,0.339352,0.015014,-0.339352,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.450505,0.009616,-0.450505,6,10000.0
+MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.283525,0.014602,-0.283525,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,XGBoost (Frozen-L),XGBoost,large,log_loss,0.450571,0.021087,-0.450571,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.505179,0.025077,-0.505179,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,XGBoost (LightTAR),XGBoost,lighttar,log_loss,0.366739,0.022614,-0.366739,6,10000.0
@@ -4400,6 +4426,7 @@ MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabPFN-v2.5 (TAR-S),
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.093205,0.009518,-0.093205,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.095499,0.010368,-0.095499,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.125508,0.016305,-0.125508,6,10000.0
+MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.087335,0.006449,-0.087335,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.133362,0.006246,-0.133362,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.118709,0.005761,-0.118709,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.116484,0.007735,-0.116484,6,10000.0
@@ -4617,6 +4644,7 @@ MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.931359,0.007675,-0.931359,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.820748,0.012357,-0.820748,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.926544,0.010237,-0.926544,6,2645.0
+MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.80896,0.00654,-0.80896,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.894177,0.017643,-0.894177,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.905716,0.0145,-0.905716,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.916405,0.018727,-0.916405,6,2645.0
@@ -4834,6 +4862,7 @@ MUL_TEXT_BOX_OFFICE,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.917198,0.021096,-0.917198,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.816203,0.01608,-0.816203,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.978564,0.027302,-0.978564,6,4939.0
+MUL_TEXT_BOX_OFFICE,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.875637,0.017363,-0.875637,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,1.040284,0.021538,-1.040284,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,1.057113,0.012997,-1.057113,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.058701,0.016099,-1.058701,6,4939.0
@@ -5051,6 +5080,7 @@ MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabPFN-v2.5 (TAR-S),Tab
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.530787,0.001967,-0.530787,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.645116,0.00731,-0.645116,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.571745,0.009101,-0.571745,6,10000.0
+MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.520176,0.003799,-0.520176,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.584307,0.005263,-0.584307,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.581162,0.00466,-0.581162,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.581669,0.003492,-0.581669,6,10000.0
@@ -5268,6 +5298,7 @@ MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabPFN-v2.5 (TAR-S),TabP
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,1.191724,0.011378,-1.191724,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.073437,0.010545,-1.073437,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.196183,0.017088,-1.196183,6,10000.0
+MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.134204,0.008338,-1.134204,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,1.256127,0.011436,-1.256127,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,1.293231,0.016814,-1.293231,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.29595,0.010672,-1.29595,6,10000.0
@@ -5485,6 +5516,7 @@ MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,1.950495,0.026926,-1.950495,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.837242,0.020881,-1.837242,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,2.03719,0.038595,-2.03719,6,1098.0
+MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.884648,0.013246,-1.884648,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,2.176107,0.037613,-2.176107,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,2.216813,0.038863,-2.216813,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,2.196205,0.021129,-2.196205,6,1098.0
@@ -5702,6 +5734,7 @@ MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPF
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,1.705733,0.017185,-1.705733,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.694026,0.008853,-1.694026,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.533627,0.054317,-1.533627,6,10000.0
+MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.381218,0.009998,-1.381218,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,1.642807,0.013089,-1.642807,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,1.634396,0.009427,-1.634396,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.637759,0.008366,-1.637759,6,10000.0
@@ -5919,6 +5952,7 @@ MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabPFN-v2.5 (TAR-S),TabPF
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.581542,0.004489,-0.581542,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.555763,0.004913,-0.555763,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.608042,0.006344,-0.608042,6,10000.0
+MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.592081,0.004261,-0.592081,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.644468,0.006506,-0.644468,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.682881,0.008155,-0.682881,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.688773,0.004352,-0.688773,6,10000.0
@@ -6136,6 +6170,7 @@ MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,1.216517,0.005923,-1.216517,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.205764,0.008188,-1.205764,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,1.281091,0.016173,-1.281091,6,10000.0
+MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.158321,0.005584,-1.158321,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,XGBoost (CASE),XGBoost,case,log_loss,1.313303,0.005966,-1.313303,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,1.313781,0.008887,-1.313781,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.320492,0.00617,-1.320492,6,10000.0
@@ -6353,6 +6388,7 @@ MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.426018,0.017005,-0.426018,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.385943,0.016236,-0.385943,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.395248,0.019898,-0.395248,6,3394.0
+MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.358462,0.005927,-0.358462,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.382271,0.018009,-0.382271,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.401589,0.016476,-0.401589,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.416599,0.017842,-0.416599,6,3394.0
@@ -6570,6 +6606,7 @@ MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,2.077835,0.02575,-2.077835,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.575432,0.024797,-1.575432,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,2.094027,0.022132,-2.094027,6,10000.0
+MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,1.768719,0.015355,-1.768719,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,1.92052,0.020261,-1.92052,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,2.406685,0.022002,-2.406685,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,2.525658,0.028728,-2.525658,6,10000.0
@@ -6787,6 +6824,7 @@ MUL_TEXT_US_ACCIDENTS,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,t
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.179907,0.009661,-0.179907,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.14542,0.010566,-0.14542,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.166834,0.011613,-0.166834,6,10000.0
+MUL_TEXT_US_ACCIDENTS,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.158987,0.007395,-0.158987,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.213603,0.010376,-0.213603,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.219355,0.00885,-0.219355,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.219492,0.008748,-0.219492,6,10000.0
@@ -7004,6 +7042,7 @@ MUL_TEXT_WINE_REVIEW,core,classification,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,ta
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.984452,0.02224,-0.984452,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,1.096078,0.016095,-1.096078,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.783438,0.026942,-0.783438,6,10000.0
+MUL_TEXT_WINE_REVIEW,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.864336,0.013417,-0.864336,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.780506,0.021315,-0.780506,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,1.02755,0.016596,-1.02755,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,1.085986,0.017564,-1.085986,6,10000.0
@@ -7221,6 +7260,7 @@ MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabPFN-v2.5 (TAR-S),TabP
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,log_loss,0.737423,0.005929,-0.737423,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,log_loss,0.622287,0.006805,-0.622287,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,log_loss,0.665849,0.007953,-0.665849,6,10000.0
+MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,log_loss,0.650806,0.005357,-0.650806,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,XGBoost (CASE),XGBoost,case,log_loss,0.664296,0.012677,-0.664296,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,XGBoost (Frozen-L),XGBoost,large,log_loss,0.673281,0.005662,-0.673281,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,XGBoost (Frozen-S),XGBoost,frozen,log_loss,0.708289,0.005932,-0.708289,6,10000.0
@@ -7372,6 +7412,7 @@ REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),T
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.383383,0.00997,-0.383383,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.386432,0.010242,-0.386432,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.403994,0.009778,-0.403994,6,10000.0
+REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.374342,0.010617,-0.374342,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.43245,0.008175,-0.43245,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.434203,0.008549,-0.434203,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.430562,0.00616,-0.430562,6,10000.0
@@ -7517,6 +7558,7 @@ REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabPFN-v2.5 (LightTAR-L Legac
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.592061,0.025998,-0.592061,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.656101,0.035195,-0.656101,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.756291,0.022118,-0.756291,6,2326.0
+REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.61672,0.024427,-0.61672,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.704036,0.023711,-0.704036,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.78168,0.019887,-0.78168,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.69784,0.01533,-0.69784,6,2326.0
@@ -7662,6 +7704,7 @@ REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,2.832956,0.102638,-2.832956,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,2.925703,0.111402,-2.925703,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,3.117649,0.111426,-3.117649,6,10000.0
+REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,3.062885,0.12138,-3.062885,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,3.423888,0.119132,-3.423888,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,3.504483,0.109609,-3.504483,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,3.160657,0.109979,-3.160657,6,10000.0
@@ -7807,6 +7850,7 @@ REG_IMAGE_DVM_CAR,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),TabP
 REG_IMAGE_DVM_CAR,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,20838.381687,11730.359725,-20838.381687,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,20144.18724,11724.249369,-20144.18724,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,19921.856443,13884.967816,-19921.856443,6,10000.0
+REG_IMAGE_DVM_CAR,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,25871.442905,9691.88235,-25871.442905,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,21391.140537,13109.874911,-21391.140537,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,22335.420369,13862.769346,-22335.420369,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,22183.456001,14268.02249,-22183.456001,6,10000.0
@@ -7952,6 +7996,7 @@ REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legac
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.100807,0.002267,-0.100807,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.106076,0.00695,-0.106076,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.102125,0.001726,-0.102125,6,10000.0
+REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.08356,0.001187,-0.08356,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.10203,0.001349,-0.10203,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.104095,0.001357,-0.104095,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.106995,0.002399,-0.106995,6,10000.0
@@ -8097,6 +8142,7 @@ REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy)
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.151752,0.012099,-0.151752,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.163448,0.012558,-0.163448,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.176201,0.003765,-0.176201,6,6554.0
+REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.117743,0.003504,-0.117743,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.166352,0.00378,-0.166352,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.169346,0.004234,-0.169346,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.175872,0.004866,-0.175872,6,6554.0
@@ -8242,6 +8288,7 @@ REG_IMAGE_HNM_FASHION,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),TabP
 REG_IMAGE_HNM_FASHION,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,4.373516,0.101048,-4.373516,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,4.411542,0.090563,-4.411542,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,4.488391,0.086748,-4.488391,6,10000.0
+REG_IMAGE_HNM_FASHION,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,4.307448,0.095011,-4.307448,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,4.60733,0.099089,-4.60733,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,4.638099,0.064906,-4.638099,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,4.596969,0.08394,-4.596969,6,10000.0
@@ -8387,6 +8434,7 @@ REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.501168,0.011488,-0.501168,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.504975,0.01478,-0.504975,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.536049,0.017559,-0.536049,6,1092.0
+REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.492367,0.008797,-0.492367,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.556774,0.02039,-0.556774,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.555548,0.015976,-0.555548,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.558168,0.024588,-0.558168,6,1092.0
@@ -8532,6 +8580,7 @@ REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),T
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,3347.784281,2107.591118,-3347.784281,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,2652.212211,914.128306,-2652.212211,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,3214.724297,986.474179,-3214.724297,6,267.0
+REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,1987.395074,549.830845,-1987.395074,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,3539.275616,1040.9423,-3539.275616,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,4068.917432,844.236691,-4068.917432,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,3516.909263,1264.246385,-3516.909263,6,267.0
@@ -8677,6 +8726,7 @@ REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabPFN-v2.5 (LightTAR-L Lega
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,432.021566,39.168251,-432.021566,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,430.43832,41.907339,-430.43832,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,472.309965,36.42385,-472.309965,6,646.0
+REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,423.406275,39.019687,-423.406275,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,479.486081,43.221249,-479.486081,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,513.552631,34.002056,-513.552631,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,505.262741,59.885307,-505.262741,6,646.0
@@ -8822,6 +8872,7 @@ REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.314543,0.001897,-0.314543,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.319433,0.004493,-0.319433,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.333449,0.002356,-0.333449,6,8376.0
+REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.313831,0.00368,-0.313831,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.345442,0.00313,-0.345442,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.347929,0.003992,-0.347929,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.344012,0.003187,-0.344012,6,8376.0
@@ -8967,6 +9018,7 @@ REG_IMAGE_MANGO_MASS,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),TabPF
 REG_IMAGE_MANGO_MASS,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.055739,0.00398,-0.055739,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.048166,0.000996,-0.048166,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.065922,0.011928,-0.065922,6,364.0
+REG_IMAGE_MANGO_MASS,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.053088,0.003413,-0.053088,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.072239,0.004952,-0.072239,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.068796,0.003703,-0.068796,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.058136,0.003732,-0.058136,6,364.0
@@ -9112,6 +9164,7 @@ REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),Tab
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.096842,0.001361,-0.096842,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.099366,0.001751,-0.099366,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.105189,0.001816,-0.105189,6,9166.0
+REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.090068,0.001386,-0.090068,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.105125,0.001587,-0.105125,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.107204,0.001239,-0.107204,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.096241,0.001118,-0.096241,6,9166.0
@@ -9257,6 +9310,7 @@ REG_IMAGE_PAINTING_PRICE,core,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),T
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,3240.147426,457.377838,-3240.147426,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,3255.845166,409.928121,-3255.845166,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,3543.613785,397.322589,-3543.613785,6,8246.0
+REG_IMAGE_PAINTING_PRICE,core,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,3192.566196,334.035013,-3192.566196,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,3660.917014,378.037588,-3660.917014,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,3674.825473,322.995701,-3674.825473,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,3573.220484,373.264192,-3573.220484,6,8246.0
@@ -9402,6 +9456,7 @@ REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.623633,0.018377,-0.623633,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.669316,0.011864,-0.669316,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.685816,0.013302,-0.685816,6,10000.0
+REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.583063,0.008416,-0.583063,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.680058,0.003772,-0.680058,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.730609,0.010242,-0.730609,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.68543,0.006815,-0.68543,6,10000.0
@@ -9547,6 +9602,7 @@ REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabPFN-v2.5 (LightTAR-L Leg
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.344516,0.027985,-0.344516,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.334555,0.023444,-0.334555,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.361505,0.028448,-0.361505,6,10000.0
+REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.317347,0.025884,-0.317347,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.380145,0.022475,-0.380145,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.382255,0.025899,-0.382255,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.384491,0.022147,-0.384491,6,10000.0
@@ -9692,6 +9748,7 @@ REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy)
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,163591.735568,4964.111132,-163591.735568,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,171604.371566,6331.628303,-171604.371566,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,183651.883876,4607.484289,-183651.883876,6,10000.0
+REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,154886.674807,4728.310121,-154886.674807,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,192679.212079,3143.61167,-192679.212079,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,197787.009576,1599.461037,-197787.009576,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,200309.660746,973.987634,-200309.660746,6,10000.0
@@ -9837,6 +9894,7 @@ REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabPFN-v2.5 (LightTAR-L Leg
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.872637,0.054867,-0.872637,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.932936,0.033494,-0.932936,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,1.068391,0.034625,-1.068391,6,798.0
+REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.856515,0.046962,-0.856515,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,1.031471,0.058782,-1.031471,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,1.084463,0.037566,-1.084463,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,1.060025,0.024285,-1.060025,6,798.0
@@ -9982,6 +10040,7 @@ REG_IMAGE_WATCH_TIER,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),T
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.358741,0.058566,-0.358741,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.354618,0.043853,-0.354618,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.384152,0.049459,-0.384152,6,840.0
+REG_IMAGE_WATCH_TIER,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.28812,0.069952,-0.28812,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.424588,0.061087,-0.424588,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.409008,0.071845,-0.409008,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.413932,0.055891,-0.413932,6,840.0
@@ -10127,6 +10186,7 @@ REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabPFN-v2.5 (LightTAR-L Legacy),
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabPFN-v2.5 (TAR-L),TabPFN-v2.5,large-tar,root_mean_squared_error,0.499814,0.018088,-0.499814,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,root_mean_squared_error,0.52134,0.028078,-0.52134,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.553072,0.020688,-0.553072,6,8897.0
+REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.432801,0.006554,-0.432801,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.540308,0.007412,-0.540308,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.558182,0.007617,-0.558182,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,XGBoost (LightTAR),XGBoost,lighttar,root_mean_squared_error,0.549379,0.009128,-0.549379,6,8897.0
@@ -10338,6 +10398,7 @@ REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,50.711596,4.872308,-50.711596,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,50.128698,5.354201,-50.128698,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,54.830475,5.603783,-54.830475,6,2546.0
+REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,49.414752,5.846491,-49.414752,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,57.908523,4.76976,-57.908523,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,59.895821,5.094113,-59.895821,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,60.469591,5.207703,-60.469591,6,2546.0
@@ -10555,6 +10616,7 @@ REG_TEXT_ANIME_PLANET,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,t
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.42975,0.007353,-0.42975,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.405969,0.005633,-0.405969,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.449516,0.003777,-0.449516,6,9594.0
+REG_TEXT_ANIME_PLANET,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.400636,0.007148,-0.400636,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.462094,0.006842,-0.462094,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.483757,0.007473,-0.483757,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.485568,0.005783,-0.485568,6,9594.0
@@ -10772,6 +10834,7 @@ REG_TEXT_BABIES_PRICES,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,
 REG_TEXT_BABIES_PRICES,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,16.90808,3.144895,-16.90808,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,16.280355,3.319714,-16.280355,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,17.676912,2.789686,-17.676912,6,3390.0
+REG_TEXT_BABIES_PRICES,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,17.476955,3.960505,-17.476955,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,18.896447,2.732158,-18.896447,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,21.925146,2.809036,-21.925146,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,22.280612,2.715195,-22.280612,6,3390.0
@@ -10989,6 +11052,7 @@ REG_TEXT_BOOK_PRICE,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,tar,roo
 REG_TEXT_BOOK_PRICE,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.227025,0.007926,-0.227025,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.192803,0.006703,-0.192803,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.239866,0.006566,-0.239866,6,3326.0
+REG_TEXT_BOOK_PRICE,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.206569,0.00724,-0.206569,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.220876,0.010109,-0.220876,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.241119,0.008057,-0.241119,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.247424,0.008056,-0.247424,6,3326.0
@@ -11206,6 +11270,7 @@ REG_TEXT_BOOK_READABILITY,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,t
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.785099,0.021098,-0.785099,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.789128,0.021214,-0.789128,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.773624,0.043879,-0.773624,6,3150.0
+REG_TEXT_BOOK_READABILITY,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.774941,0.03134,-0.774941,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.92062,0.026745,-0.92062,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.898814,0.015643,-0.898814,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.917575,0.026377,-0.917575,6,3150.0
@@ -11423,6 +11488,7 @@ REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabPFN-v2.5 (TAR-S),TabP
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.421387,0.005204,-0.421387,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.411464,0.008329,-0.411464,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.44532,0.012989,-0.44532,6,1197.0
+REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.406455,0.012188,-0.406455,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.444715,0.018733,-0.444715,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.446966,0.015321,-0.446966,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.443815,0.014021,-0.443815,6,1197.0
@@ -11640,6 +11706,7 @@ REG_TEXT_FIFA22_WAGES,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,t
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,8933.576451,346.633243,-8933.576451,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,8947.362686,444.223577,-8947.362686,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,9255.665512,343.913768,-9255.665512,6,10000.0
+REG_TEXT_FIFA22_WAGES,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,10240.979631,295.54922,-10240.979631,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,9740.172644,430.472821,-9740.172644,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,9580.447496,393.43863,-9580.447496,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,9619.031467,392.396606,-9619.031467,6,10000.0
@@ -11857,6 +11924,7 @@ REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.565198,0.01553,-0.565198,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.516818,0.01251,-0.516818,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.555985,0.013695,-0.555985,6,10000.0
+REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.53208,0.013877,-0.53208,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.51201,0.014631,-0.51201,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.591581,0.015938,-0.591581,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.598398,0.008935,-0.598398,6,10000.0
@@ -12074,6 +12142,7 @@ REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,3454.2694,417.125366,-3454.2694,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,3358.752033,524.308463,-3358.752033,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,4158.847894,364.142626,-4158.847894,6,6152.0
+REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,3141.117654,189.9384,-3141.117654,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,4898.886807,631.889225,-4898.886807,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,4830.286898,491.358649,-4830.286898,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,4840.015143,442.950592,-4840.015143,6,6152.0
@@ -12291,6 +12360,7 @@ REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.935417,0.022077,-0.935417,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.923258,0.024743,-0.923258,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.967523,0.032221,-0.967523,6,2737.0
+REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.915824,0.024384,-0.915824,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.979106,0.019816,-0.979106,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.982432,0.026987,-0.982432,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.986805,0.027809,-0.986805,6,2737.0
@@ -12508,6 +12578,7 @@ REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,ta
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.806527,0.012012,-0.806527,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.630063,0.017127,-0.630063,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.777221,0.012569,-0.777221,6,4772.0
+REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.735322,0.013999,-0.735322,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.707042,0.015571,-0.707042,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.862325,0.016478,-0.862325,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.8796,0.017889,-0.8796,6,4772.0
@@ -12725,6 +12796,7 @@ REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,t
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,20.695355,2.608264,-20.695355,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,17.246661,2.033505,-17.246661,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,21.225711,1.957783,-21.225711,6,10000.0
+REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,27.051477,4.402152,-27.051477,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,24.425689,3.33866,-24.425689,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,25.023896,2.868039,-25.023896,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,25.30811,2.781142,-25.30811,6,10000.0
@@ -12942,6 +13014,7 @@ REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,1160231.289723,285774.266573,-1160231.289723,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,1161037.520898,237725.664744,-1161037.520898,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,921713.660327,162359.632639,-921713.660327,6,10000.0
+REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,2211974.149071,423616.277632,-2211974.149071,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,1011882.957031,221900.225422,-1011882.957031,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,1043708.715702,244472.058598,-1043708.715702,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,988020.165185,249702.029775,-988020.165185,6,10000.0
@@ -13159,6 +13232,7 @@ REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,26448.127957,3013.343253,-26448.127957,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,21548.554821,1799.529785,-21548.554821,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,25620.526575,2963.136549,-25620.526575,6,5357.0
+REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,29500.399841,3122.873024,-29500.399841,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,26493.838595,2224.214536,-26493.838595,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,28485.808286,3313.628487,-28485.808286,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,28267.838111,3174.238653,-28267.838111,6,5357.0
@@ -13376,6 +13450,7 @@ REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,12873.329974,593.633462,-12873.329974,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,12285.702368,644.835051,-12285.702368,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,12640.651513,486.448111,-12640.651513,6,10000.0
+REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,12933.951792,1249.859069,-12933.951792,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,13579.333861,799.2233,-13579.333861,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,14064.412131,627.385892,-14064.412131,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,14134.029498,546.708458,-14134.029498,6,10000.0
@@ -13593,6 +13668,7 @@ REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5,
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,1.304695,0.22977,-1.304695,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,1.011499,0.22232,-1.011499,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,1.223291,0.228803,-1.223291,6,10000.0
+REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,1.236102,0.213215,-1.236102,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,1.019737,0.20378,-1.019737,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,1.484328,0.230127,-1.484328,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,1.405188,0.20539,-1.405188,6,10000.0
@@ -13810,6 +13886,7 @@ REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,794.898664,138.090455,-794.898664,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,743.595676,141.463873,-743.595676,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,782.841236,127.036231,-782.841236,6,8380.0
+REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,831.790205,70.782472,-831.790205,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,826.458748,124.12044,-826.458748,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,829.123653,133.690269,-829.123653,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,846.993647,153.41738,-846.993647,6,8380.0
@@ -14027,6 +14104,7 @@ REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,261.335348,79.851232,-261.335348,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,264.229355,88.597829,-264.229355,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,299.517526,61.341986,-299.517526,6,1498.0
+REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,271.185842,47.904754,-271.185842,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,286.361843,72.717508,-286.361843,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,307.800036,63.150612,-307.800036,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,305.960132,70.640127,-305.960132,6,1498.0
@@ -14244,6 +14322,7 @@ REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.088935,0.002623,-0.088935,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.088258,0.002149,-0.088258,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.089518,0.00279,-0.089518,6,5767.0
+REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.087267,0.002198,-0.087267,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.099648,0.009288,-0.099648,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.093716,0.002054,-0.093716,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.093712,0.002982,-0.093712,6,5767.0
@@ -14461,6 +14540,7 @@ REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabPFN-v2.5 (TAR-S),TabPFN-v2.5
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabPFN-v2.5 (TF-IDF),TabPFN-v2.5,tfidf,root_mean_squared_error,0.157457,0.005558,-0.157457,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabPFN-v2.5 (TILE),TabPFN-v2.5,tile,root_mean_squared_error,0.157283,0.018066,-0.157283,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabSTAR-v1.1,TabSTAR-v1.1,end-to-end,root_mean_squared_error,0.191784,0.007608,-0.191784,6,10000.0
+REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,root_mean_squared_error,0.146742,0.004751,-0.146742,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,XGBoost (CASE),XGBoost,case,root_mean_squared_error,0.196007,0.003768,-0.196007,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,XGBoost (Frozen-L),XGBoost,large,root_mean_squared_error,0.184725,0.004978,-0.184725,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,XGBoost (Frozen-S),XGBoost,frozen,root_mean_squared_error,0.191371,0.004063,-0.191371,6,10000.0
