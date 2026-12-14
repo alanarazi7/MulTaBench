@@ -8,25 +8,20 @@ embeddings do, reduced by PCA per column. The run's --text_encoder and --image_e
 e5-large and dino-large) set the encoders' size.
 
 The models keep their default ensembles, member m reading view m mod 8. Kumo-Tabular takes a table per member, through
-its own estimator here, so the baseline is unchanged. TabPFN-3.5 fits once per view, each fit building TabPFN's whole
-default ensemble (estimator count, configurations, seeds, feature subsets) and keeping the estimators of its view, then
-averages all estimators' predictions, as TabPFN does.
+its own estimator in mmview_models.py, so the baseline is unchanged. TabPFN-3.5 fits once per view, each fit building
+TabPFN's whole default ensemble (estimator count, configurations, seeds, feature subsets) and keeping the estimators of
+its view, then averages all estimators' predictions, as TabPFN does.
 """
 import copy
 import os
-from contextlib import contextmanager
 from os.path import join
 from typing import Dict, List, Optional, Tuple
-from unittest.mock import patch
 
-import numpy as np
 import torch
 from pandas import DataFrame, Series
 
 from multabench.baselines.abstract_model import TabularModel
-from multabench.baselines.kumo_tabular import TARGET, KumoEstimator, KumoTabular
 from multabench.baselines.preprocessing.target import transform_preprocess_y
-from multabench.baselines.tabpfn import TabPFN3p5
 from multabench.baselines.training.metrics import calculate_metric
 from multabench.datasets.all_datasets import Modality, dataset_modality
 from multabench.embeddings.hub import CachedEmbeddings, read_embeddings
@@ -36,6 +31,8 @@ from multabench.interfaces.mmview_caches import N_VIEWS, MMViewCache, cache_path
 
 # Runs read MMView's caches from here, in the Hub's layout: <dir>/embeddings-<cache>/<dataset>/...
 CACHE_DIR_ENV = "MULTABENCH_MMVIEW_CACHES"
+# Views read from the adapter copies; the other N_VIEWS - K read the frozen layers.
+K = 4
 # A run's frozen encoder sets MMView's: (its layer cache, its adapter cache).
 CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW),
           TextEncoder.E5_LARGE: (MMViewCache.E5_LARGE_LAYERS, MMViewCache.E5_LARGE_MMVIEW),
@@ -68,15 +65,14 @@ class MMView(TabularModel):
     """TABULAR_MODEL with K adapter views."""
 
     TABULAR_MODEL: type
-    K: int
     USE_VAL_SPLIT = USE_MEDIAN_FILLING = USE_CATEGORICAL_ENCODING = USE_TARGET_ENCODER = False
     USE_TEXT_EMBEDDINGS = True
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
-        if hasattr(cls, "K"):
+        if hasattr(cls, "TABULAR_MODEL"):
             model = cls.TABULAR_MODEL
-            cls.MODEL_NAME, cls.SHORT_NAME = f"MMView{cls.K}-{model.MODEL_NAME}", f"mmview{cls.K}{model.SHORT_NAME}"
+            cls.MODEL_NAME, cls.SHORT_NAME = f"MMView-{model.MODEL_NAME}", f"mmview{model.SHORT_NAME}"
             cls.NEEDS_GPU, cls.ENV, cls.REQUIRED_ENV = model.NEEDS_GPU, model.ENV, (*model.REQUIRED_ENV, CACHE_DIR_ENV)
 
     @classmethod
@@ -116,11 +112,11 @@ class MMView(TabularModel):
                 raise ValueError(f"MMView runs with e5-small and dino-small, or e5-large and dino-large; got {encoder}")
             tuned = (kind == "text") == (modality == Modality.TEXT)
             layers = self._read(CACHES[encoder][0])
-            adapters = self._read(CACHES[encoder][1], per_fold=True) if tuned and self.K > 0 else None
+            adapters = self._read(CACHES[encoder][1], per_fold=True) if tuned else None
             if adapters is not None:
                 tuned_columns[kind] = adapters.meta["features"]
             for v, view in enumerate(views):
-                is_adapter, slot = view_slot(v, self.K, tuned, n_layers=layers.embeddings.shape[1])
+                is_adapter, slot = view_slot(v, K, tuned, n_layers=layers.embeddings.shape[1])
                 cache = copy.copy(adapters if is_adapter else layers)  # shares the input index
                 cache.embeddings = cache.embeddings[:, slot]
                 view[kind] = {col: cache for col in (adapters or layers).meta["features"]}
@@ -135,127 +131,3 @@ class MMView(TabularModel):
             raise ValueError(f"Set {CACHE_DIR_ENV} to the directory of MMView's caches")
         split = dict(size=self.size, fold=self.fold) if per_fold else {}
         return read_embeddings(join(data_dir, cache_path(cache, self.dataset, **split)))
-
-
-@contextmanager
-def default_estimators(view: int, n_views: int):
-    """Inside, a TabPFN fit builds its default ensemble, all configurations, seeds and feature subsets drawn as for the
-    whole ensemble, and keeps estimators view, view + n_views, ..."""
-    from tabpfn.preprocessing.ensemble import TabPFNEnsemblePreprocessor
-    init = TabPFNEnsemblePreprocessor.__init__
-
-    def keep_view(self, *args, **kwargs):
-        init(self, *args, **kwargs)
-        keep = list(range(view, len(self.configs), n_views))
-        self.configs, self.pipeline_seeds = [self.configs[i] for i in keep], self.pipeline_seeds[keep]
-        self.pipelines = [self.pipelines[i] for i in keep]
-        self.subsample_feature_indices = [self.subsample_feature_indices[i] for i in keep]
-        if isinstance(self.subsample_row_indices, list):
-            self.subsample_row_indices = [self.subsample_row_indices[i] for i in keep]
-
-    TabPFNEnsemblePreprocessor.__init__ = keep_view
-    try:
-        yield
-    finally:
-        TabPFNEnsemblePreprocessor.__init__ = init
-
-
-class MMViewTabPFN(MMView):
-    TABULAR_MODEL = TabPFN3p5
-
-    def fit_views(self, x: DataFrame, y: Series):
-        self.estimators = []
-        for v, model in enumerate(self.views):
-            with default_estimators(v, N_VIEWS):
-                model.fit(x.copy(), y.copy())
-            self.estimators.append(len(model.model_.ensemble_preprocessor_.configs))
-            if not self.estimators[-1]:
-                raise ValueError(f"TabPFN's default ensemble has fewer than {N_VIEWS} estimators: view {v} got none")
-
-    def predict(self, x: DataFrame) -> np.ndarray:
-        """TabPFN averages its estimators' probabilities and regression means, so each view weighs as many."""
-        return np.average([model.predict(x.copy()) for model in self.views], axis=0, weights=self.estimators)
-
-
-class ViewsKumoEstimator(KumoEstimator):
-    """KumoEstimator on one frame per view, ensemble member m reading frame m mod the views."""
-
-    def _table(self, frames: List[DataFrame]):
-        import sdm
-        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=self.stypes, device=self.device) for frame in frames]
-        return sdm.EnsembleTable.from_tables(tables, member_table_ids=[m % len(frames)
-                                                                       for m in range(self.num_estimators)])
-
-    def fit(self, frames: List[DataFrame], y: Series):
-        import sdm
-        from sdm.cache import Cache
-        self.model = sdm.models.KumoTabular(task=self.task, size=self.size, device=self.device)
-        self.stypes = sdm.infer_stypes(frames[0], _low_cardinality="infer")
-        x_context = self._table(frames)
-        target_stype = "numerical" if self.task == "regression" else "categorical"
-        y_context = sdm.TableTensor.from_pandas(df=y.rename(TARGET).to_frame(), stypes={TARGET: target_stype},
-                                                device=self.device)
-        rows, cols = frames[0].shape
-        self.batch_size = 1 if rows > 2_000 or rows * cols >= 50_000 else self.num_estimators
-        self.context = None
-        try:
-            with torch.inference_mode(), self._inference(), patch.object(Cache, "_apply_tensor", lambda c, fn: c):
-                self.model.fit(x=x_context, y=y_context, num_estimators=self.num_estimators,
-                               estimator_batch_size=self.batch_size, generator=self._generator())
-        except torch.OutOfMemoryError:
-            self.context = (x_context, y_context)
-        if self.context is not None:
-            self.model.clear()
-            torch.cuda.empty_cache()
-        return self
-
-    def _forward(self, frames: List[DataFrame]):
-        x_query = self._table(frames)
-        with torch.inference_mode(), self._inference():
-            if self.context is None:
-                return self.model.predict(x_query)
-            return self.model(*self.context, x_query, num_estimators=self.num_estimators,
-                              estimator_batch_size=self.batch_size, generator=self._generator())
-
-    def predict_proba(self, frames: List[DataFrame]) -> np.ndarray:
-        import sdm
-        out = self._forward(frames)
-        probs = np.zeros((len(frames[0]), self.n_classes), dtype=np.float32)
-        probs[:, [int(label) for label in out.columns[sdm.Stype.numerical]]] = out.numerical.float().cpu().numpy()
-        return probs
-
-
-class MMViewKumo(MMView):
-    TABULAR_MODEL = KumoTabular
-
-    def fit_views(self, x: DataFrame, y: Series):
-        frames = []
-        for model in self.views:
-            model.fit_preprocessor(x_train=x.copy(), y_train=y.copy())
-            frame, y_train = model.transform_preprocessor(x=x.copy(), y=y.copy(),
-                                                          train_embeddings=model._train_embeddings)
-            model._train_embeddings = {}
-            frames.append(frame)
-        inner = self.views[0]
-        self.estimator = ViewsKumoEstimator(task="classification" if self.is_cls else "regression", size=inner.SIZE,
-                                       num_estimators=inner.NUM_ESTIMATORS, n_classes=inner.d_output,
-                                       device=self.device)
-        self.estimator.fit(frames, y_train)
-
-    def predict(self, x: DataFrame) -> np.ndarray:
-        frames = [model.transform_preprocessor(x=x.copy(), y=None)[0] for model in self.views]
-        if not self.is_cls:
-            return self.estimator.predict(frames)
-        probs = self.estimator.predict_proba(frames)
-        return probs[:, 1] if self.views[0].d_output == 2 else probs
-
-
-class MMView4TabPFN3p5(MMViewTabPFN):
-    K = 4
-
-
-class MMView4KumoTabular(MMViewKumo):
-    K = 4
-
-
-MMVIEW_MODELS = [MMView4TabPFN3p5, MMView4KumoTabular]

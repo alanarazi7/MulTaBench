@@ -9,7 +9,8 @@ from multabench.embeddings.hub import CACHED_ENCODERS, encoder_inputs, is_tuned
 from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
-from multabench.interfaces.mmview import CACHE_DIR_ENV, MMVIEW_MODELS, MMView4KumoTabular, view_slot
+from multabench.interfaces.mmview import CACHE_DIR_ENV, view_slot
+from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular
 from multabench.interfaces.mmview_caches import ENCODERS, LAYERS, SEEDS, MMViewCache, list_mmview_jobs
 
 TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
@@ -17,7 +18,7 @@ CPU = torch.device("cpu")
 
 
 def test_systems_and_caches():
-    assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmview4tabpfn3p5"] == "MMView4-TabPFN-3.5"
+    assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmviewtabpfn3p5"] == "MMView-TabPFN-3.5"
     assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 2 and SEEDS[0] == 42
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
     jobs = {(job.encoder, job.dataset, job.fold) for job in list_mmview_jobs(datasets=[TEXT_DATASET, IMAGE_TEXT])}
@@ -38,7 +39,7 @@ def test_views_take_k_adapters_then_layers(k):
 
 def test_runs_need_the_cache_directory(monkeypatch):
     monkeypatch.delenv(CACHE_DIR_ENV, raising=False)
-    assert CACHE_DIR_ENV in MMView4KumoTabular.env_error()
+    assert CACHE_DIR_ENV in MMViewKumoTabular.env_error()
 
 
 def _packed(kind):

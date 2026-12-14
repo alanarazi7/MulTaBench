@@ -36,7 +36,7 @@ from multabench.encoders.constants import (DEFAULT_IMAGE_ENCODER, DEFAULT_TEXT_E
                                            TEXT_ENCODERS, TextEncoder)
 from multabench.embeddings.hub import reads_cache
 from multabench.interfaces.case.models import CASE_MODELS
-from multabench.interfaces.mmview import MMVIEW_MODELS
+from multabench.interfaces.mmview_models import MMVIEW_MODELS
 from multabench.interfaces.tile.models import TILE_MODELS
 from multabench.result_keys import ResultKey, RunStatus
 from multabench.utils.hardware import CPU_RUN_HARDWARE, assert_hardware, run_hardware
