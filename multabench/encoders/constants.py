@@ -24,6 +24,7 @@ class TextEncoder(StrEnum):
     E5_LARGE_LIGHTTAR_LEGACY = "e5-large-lighttar-legacy"
     E5_SMALL_LIGHTTAR_020 = "e5-small-lighttar-020"
     E5_SMALL_LIGHTTAR = "e5-small-lighttar"
+    E5_LARGE_LIGHTTAR = "e5-large-lighttar"
 
 
 class ImageEncoder(StrEnum):
@@ -35,6 +36,7 @@ class ImageEncoder(StrEnum):
     DINO_LARGE_LIGHTTAR_LEGACY = "dino-large-lighttar-legacy"
     DINO_SMALL_LIGHTTAR_020 = "dino-small-lighttar-020"
     DINO_SMALL_LIGHTTAR = "dino-small-lighttar"
+    DINO_LARGE_LIGHTTAR = "dino-large-lighttar"
 
 
 DEFAULT_TEXT_ENCODER = TextEncoder.E5_SMALL
@@ -51,6 +53,7 @@ TEXT_ENCODERS = {
     # Not fine-tuned, but cached per fold like the tuned encoders, as LightTAR fits the fold's training rows and target.
     TextEncoder.E5_SMALL_LIGHTTAR_020: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_SMALL_LIGHTTAR: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
+    TextEncoder.E5_LARGE_LIGHTTAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
 }
 # Legacy LightTAR reads the last layer from its frozen encoder's cache; its own cache has only the middle layer.
 LEGACY_LAST_LAYER = {TextEncoder.E5_SMALL_LIGHTTAR_LEGACY: TextEncoder.E5_SMALL,
@@ -65,12 +68,14 @@ IMAGE_ENCODERS = {
     ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=False),
     ImageEncoder.DINO_SMALL_LIGHTTAR_020: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_SMALL_LIGHTTAR: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
+    ImageEncoder.DINO_LARGE_LIGHTTAR: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
 }
 # DINO's frozen cache has its last layer after the final norm, so legacy LightTAR's image cache has both its layers.
 LEGACY_IMAGE_ENCODERS = (ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY)
 # LightTAR 0.2 fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.2 with its
-# gate, -lighttar-020 0.2.0 without one.
-GATED_LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR)
+# gate, on the small or the large encoders (it reads layers by relative depth), -lighttar-020 0.2.0 without one.
+GATED_LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
+                           TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR)
 LIGHTTAR_ENCODERS = (*GATED_LIGHTTAR_ENCODERS, TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020)
 
 
