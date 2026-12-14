@@ -8,8 +8,9 @@ and the hardware it ran on. A run looks its own inputs up, so a cached embedding
 or image, and a changed dataset raises instead. The TILE interface embeds a string cell in the context of its row, so
 its input is the serialized row, and its embedding all the row's string cells, (features, hidden) in float16. The CASE
 interface embeds whole rows after a context of the fold's training rows, so it is cached per fold, keyed by the row's
-cells, in float16. LightTAR's text cache has only E5's middle layer, as its frozen E5's cache already has the last;
-its image cache has DINO's last and middle layers' CLS tokens, (inputs, 2, hidden), before DINO's final norm.
+cells, in float16. LightTAR's caches are per fold too, keyed by each row's index and text cells or image path, with its
+features. Legacy LightTAR's text cache has only E5's middle layer, as its frozen E5's cache already has the last; its
+image cache has DINO's last and middle layers' CLS tokens, (inputs, 2, hidden), before DINO's final norm.
 """
 import json
 import os
@@ -27,10 +28,10 @@ from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.hub import HF_ORG, local_repo_dir
 from multabench.datasets.revisions import revision
-from multabench.encoders.constants import (Encoder, IMAGE_ENCODERS, ImageEncoder, LIGHTTAR_LAST_LAYER, TEXT_ENCODERS,
+from multabench.encoders.constants import (Encoder, IMAGE_ENCODERS, ImageEncoder, LEGACY_LAST_LAYER, TEXT_ENCODERS,
                                           TextEncoder)
 from multabench.encoders.e5.constants import format_e5_passage
-from multabench.interfaces.constants import INTERFACES, MMVIEW_CACHES, MMVIEW_TEXT, Interface, MMViewCache
+from multabench.interfaces.constants import INTERFACES, Interface
 
 EMBEDDINGS_NPZ = "embeddings.npz"
 META_JSON = "meta.json"
@@ -39,14 +40,17 @@ INPUTS_UTF8 = "inputs_utf8"
 INPUTS_OFFSETS = "inputs_offsets"
 EMBEDDINGS = "embeddings"
 
-CachedEncoder = TextEncoder | ImageEncoder | Interface | MMViewCache
+CachedEncoder = TextEncoder | ImageEncoder | Interface
 CACHED_ENCODERS = (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL, TextEncoder.E5_SMALL_TAR, ImageEncoder.DINO_SMALL_TAR,
                    TextEncoder.E5_LARGE, ImageEncoder.DINO_LARGE, TextEncoder.E5_LARGE_TAR, ImageEncoder.DINO_LARGE_TAR,
-                   TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR, TextEncoder.E5_LARGE_LIGHTTAR,
-                   ImageEncoder.DINO_LARGE_LIGHTTAR, Interface.TILE, Interface.CASE, *MMViewCache)
+                   TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY,
+                   TextEncoder.E5_LARGE_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY,
+                   TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020,
+                   TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
+                   TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR, Interface.TILE, Interface.CASE)
 # TILE's caches add up to about 66 GB, so they are built, fetched and prefetched only when asked for, as are CASE's,
-# which are built in its own venv, and MMView's, which are not on the Hub yet: its runs read them from a local dir.
-DEFAULT_ENCODERS = tuple(e for e in CACHED_ENCODERS if e not in (Interface.TILE, Interface.CASE, *MMViewCache))
+# which are built in its own venv.
+DEFAULT_ENCODERS = tuple(e for e in CACHED_ENCODERS if e not in (Interface.TILE, Interface.CASE))
 
 
 def parse_encoder(encoder: str) -> CachedEncoder:
@@ -59,8 +63,6 @@ def parse_encoder(encoder: str) -> CachedEncoder:
 def encoder_spec(encoder: CachedEncoder) -> Encoder:
     if isinstance(encoder, Interface):
         return INTERFACES[encoder]
-    if isinstance(encoder, MMViewCache):
-        return MMVIEW_CACHES[encoder]
     return TEXT_ENCODERS[encoder] if isinstance(encoder, TextEncoder) else IMAGE_ENCODERS[encoder]
 
 
@@ -87,19 +89,11 @@ def embeds_dataset(encoder: CachedEncoder, dataset_id: MulTaBenchDatasetID) -> b
     """Whether the benchmark's runs use the encoder on the dataset; a tuned text encoder, LightTAR and an interface only
     run on text datasets."""
     modality = dataset_modality(dataset_id)
-    if isinstance(encoder, Interface) or encoder in LIGHTTAR_LAST_LAYER:
+    if isinstance(encoder, Interface) or encoder in LEGACY_LAST_LAYER:
         return modality == Modality.TEXT
-    if not embeds_text(encoder):
+    if isinstance(encoder, ImageEncoder):
         return modality.has_images
     return modality == Modality.TEXT if is_tuned(encoder) else modality.has_text
-
-
-def embeds_text(encoder: CachedEncoder) -> bool:
-    return isinstance(encoder, TextEncoder) or encoder in MMVIEW_TEXT
-
-
-def on_hub(encoder: CachedEncoder) -> bool:
-    return not isinstance(encoder, MMViewCache)
 
 
 def embeddings_dir(dataset_id: MulTaBenchDatasetID, size: Optional[Size] = None, fold: Optional[int] = None) -> str:
@@ -140,14 +134,14 @@ def tile_cells(cache: CachedEmbeddings, texts: Sequence[str], columns: List[str]
 
 def input_values(x: DataFrame, encoder: CachedEncoder, col: str) -> List[str]:
     """A feature's value per row as the encoder gets it: text after a run's missing-text fill, or the image file name."""
-    if embeds_text(encoder):
+    if isinstance(encoder, TextEncoder):
         return transform_feature_types(x[[col]], numerical_features=set(), image_features=set())[col].tolist()
     return x[col].astype(str).tolist()
 
 
 def encoder_inputs(encoder: CachedEncoder, col: str, values: Sequence[str]) -> List[str]:
     """The cache's keys: e5's "passage: <column>: <value>", or the image file name."""
-    if embeds_text(encoder):
+    if isinstance(encoder, TextEncoder):
         return e5_passages(col, values)
     return list(values)
 

@@ -24,6 +24,15 @@ output coding, and Mitra-v2 mitra-finetune's class hierarchy; TabArena leaves th
 v2.5 instead. Mitra-v2 halves its context on MUL_TEXT_MELBOURNE_AIRBNB, whose 680 features run it out of GPU memory.
 Mitra-v2, TabPFN-v2 and v2.5 failed on these datasets at 1ae2320, and were rerun from b71ecb7.
 
+Every model runs on Frozen-S, the frozen small encoders above, but only the maintained models, `MAINTAINED_MODELS`
+in `multabench/benchmark/maintained.py`, also run on the other encodings below and on any added later. They are the
+models that embed text and images on the board before TabSil 1.5, but two left out, which keep the results they have:
+Mitra-v2, by far the most expensive model (about 25 minutes a run on an H100, 146 s per 1K rows), and TabDPT, far
+more expensive than TabDPT-1.3 and worse than it (28.5 against 0.5 s per 1K rows; 1162 against 1373 Elo on the
+overall Frozen-S board). Models added since, from TabSil 1.5 on, run on Frozen-S only, and join the set only if
+worthwhile: once their Frozen-S entry is on or near the Pareto front of Elo against time. The Space notes the models
+outside the set under the board instead of listing missing runs.
+
 Every model that reads embeddings also ran with fine-tuned encoders: `e5-small-tar` on text datasets and
 `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see [embeddings](embeddings.md)). Those
 runs are in `multabench/leaderboard/models_tar/`, with the same failures. The leaderboard ranks each such model
@@ -55,17 +64,16 @@ On the text datasets, every model also ran wrapped by the CASE interface (see [r
 are in `multabench/leaderboard/models_case/`, as a seventh entry, e.g. `LimiX-2 (CASE)`, rated only on boards that show
 no image datasets.
 
-Every model that embeds text or images also ran with `--text_encoder e5-small-lighttar` on the text datasets and
-`--image_encoder dino-small-lighttar` on the image ones, whose text stays frozen `e5-small`, as with TAR-S:
-[LightTAR](https://arxiv.org/abs/2611.17600)'s closed-form projection of the frozen encoder's last and middle layers,
-fitted on each fold's training rows and their target, to 30 PCA and 5 supervised dimensions per column (see
-[embeddings](embeddings.md)). Those runs are in `multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g.
-`LimiX-2 (LightTAR-S)`. LightTAR-S TabM lacks one fold of Melbourne Airbnb, where it predicts NaN.
+Every model that embeds text or images, but Mitra-v2 (left out for its cost) and TabSil 1.5, also ran with
+`--text_encoder e5-small-lighttar` on the text datasets and `--image_encoder dino-small-lighttar` on the image ones,
+whose text stays frozen `e5-small`, as with TAR-S: [LightTAR](https://arxiv.org/abs/2611.17600) 0.2.2's target-aware
+features of each column behind its gate, fitted on each fold's training rows and their target (see
+[embeddings](embeddings.md)). Those runs are in
+`multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR)`.
 
-The same models also ran with LightTAR on the large encoders, `--text_encoder e5-large-lighttar` and
-`--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those runs are in
-`multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`. LightTAR-L TabM lacks
-the same Melbourne Airbnb fold as LightTAR-S.
+The 22 maintained models also ran the same gated LightTAR 0.2.2 on the large encoders, with
+`--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
+runs are in `multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`.
 
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.

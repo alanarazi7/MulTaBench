@@ -12,18 +12,19 @@ from multabench.baselines.preprocessing.feature_types import detect_feature_type
 from multabench.benchmark.load import split_dataset
 from multabench.benchmark.splits import Size
 from multabench.datasets.objects import MultimodalDataset
-from multabench.encoders.constants import LIGHTTAR_IMAGE_ENCODERS, LIGHTTAR_LAST_LAYER, ImageEncoder, TextEncoder
+from multabench.encoders.constants import (GATED_LIGHTTAR_ENCODERS, LIGHTTAR_ENCODERS, LEGACY_IMAGE_ENCODERS,
+                                         LEGACY_LAST_LAYER, ImageEncoder, TextEncoder)
 from multabench.encoders.dino.constants import DINO_LORA
 from multabench.encoders.dino.dino_encoder import get_image_encoder, image_urls_to_embeddings
 from multabench.encoders.dino.dino_finetune import finetune_dino
 from multabench.encoders.e5.constants import E5_LORA
 from multabench.encoders.e5.e5_finetune import encode_texts_with_e5, finetune_e5, get_vanilla_e5
-from multabench.encoders.lighttar_encoder import middle_layer
-from multabench.embeddings.hub import (CachedEncoder, embeds_text, encoder_inputs, encoder_spec, input_values, is_tuned,
+from multabench.encoders.lighttar_encoder import fit_lighttar, lighttar_row_keys, transform_lighttar
+from multabench.encoders.lighttar_legacy import middle_layer
+from multabench.embeddings.hub import (CachedEncoder, encoder_inputs, encoder_spec, input_values, is_tuned,
                                        write_embeddings)
 from multabench.interfaces.case.rows import case_row_keys, embed_case_rows, load_case
-from multabench.interfaces.constants import MMVIEW_LAYERS, Interface, MMViewCache
-from multabench.interfaces.mmview import Adapters, finetune_mmview
+from multabench.interfaces.constants import Interface
 from multabench.interfaces.tile.rows import TileRows, get_tile_llm, tile_string_columns
 from multabench.utils.hardware import EMBEDDING_HARDWARE, get_hardware_dict, hardware_mismatches
 from multabench.utils.logging import get_current_commit_hash
@@ -37,7 +38,7 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
                        size: Optional[Size] = None, fold: Optional[int] = None):
     """A frozen encoder embeds every row of the dataset. A tuned one is fine-tuned on the fold's training rows, as a run
     would, then embeds the fold's train and test rows; its LoRA adapter is saved next to the embeddings. CASE takes the
-    fold's training rows as its context instead. MMView's copies are saved as adapters.pt."""
+    fold's training rows as its context instead, and LightTAR 0.2 (or its gate) is fitted on them and their target."""
     meta: Dict[str, Any] = {"dataset": dataset.dataset_id.name, "encoder": str(encoder),
                             "model": encoder_spec(encoder).encoder_name}
     if is_tuned(encoder):
@@ -56,10 +57,17 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
     model, processor = None, None
     if features and encoder == Interface.CASE:
         model = load_case(split.x_train, split.y_train)
+    elif features and encoder in LIGHTTAR_ENCODERS:
+        image_folder = dataset.image_folder if isinstance(encoder, ImageEncoder) else None
+        model, train, gate = fit_lighttar(_lighttar_inputs(split.x_train, features, encoder), split.y_train, features,
+                                          is_cls=dataset.is_cls, model_name=encoder_spec(encoder).encoder_name,
+                                          device=device, image_folder=image_folder,
+                                          gated=encoder in GATED_LIGHTTAR_ENCODERS)
+        meta.update(names=[str(name) for name in model.get_feature_names_out()], **gate)
     elif features and is_tuned(encoder):
-        model, processor, stats = _finetune(encoder, split.x_train, split.y_train, features, dataset, device, x)
+        model, processor, stats = _finetune(encoder, split.x_train, split.y_train, features, dataset, device)
         model.save_pretrained(path)
-        meta.update(lora=(E5_LORA if embeds_text(encoder) else DINO_LORA).to_dict(), **stats)
+        meta.update(lora=(E5_LORA if isinstance(encoder, TextEncoder) else DINO_LORA).to_dict(), **stats)
     elif features:
         model, processor = _load_frozen(encoder, device)
     load_seconds = pop_embedding_seconds()
@@ -68,6 +76,8 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
         inputs, embeddings, seconds = _encode_rows(x, dataset.image_column, features, device)
     elif encoder == Interface.CASE:
         inputs, embeddings, seconds = _encode_case_rows(x, model)
+    elif encoder in LIGHTTAR_ENCODERS:
+        inputs, embeddings, seconds = _lighttar_rows(split, features, encoder, model, train)
     else:
         inputs, embeddings, seconds = _encode(x, dataset.image_folder, encoder, features, model, processor, device)
     total_seconds = load_seconds + sum(seconds.values())
@@ -86,7 +96,7 @@ def _features(x: DataFrame, dataset: MultimodalDataset, encoder: CachedEncoder) 
         return sorted(tile_string_columns(x, image_column=dataset.image_column))
     if encoder == Interface.CASE:
         return list(x.columns)
-    if embeds_text(encoder):
+    if isinstance(encoder, TextEncoder):
         return sorted(detect_feature_types(x, image_column=dataset.image_column).text_features)
     return [dataset.image_column] if dataset.image_column in x.columns else []
 
@@ -95,51 +105,61 @@ def _load_frozen(encoder: CachedEncoder, device: torch.device) -> Tuple[Any, Any
     model_name = encoder_spec(encoder).encoder_name
     if encoder == Interface.TILE:
         return get_tile_llm(device)
-    if embeds_text(encoder):
+    if isinstance(encoder, TextEncoder):
         return get_vanilla_e5(device, model_name=model_name)
     model, processor = get_image_encoder(model_name=model_name)
     return model.to(device), processor
 
 
 def _finetune(encoder: CachedEncoder, x_train: DataFrame, y_train: Series, features: List[str],
-              dataset: MultimodalDataset, device: torch.device, x: DataFrame) -> Tuple[Any, Any, dict]:
-    """The encoder fine-tuned as a run fine-tunes it: on the training rows, texts after the missing-text fill. MMView's
-    copies then embed x's inputs from the same frozen pass."""
-    if isinstance(encoder, MMViewCache):
-        return finetune_mmview(encoder, x_train, y_train, x, features, dataset, device)
+              dataset: MultimodalDataset, device: torch.device) -> Tuple[Any, Any, dict]:
+    """The encoder fine-tuned as a run fine-tunes it: on the training rows, texts after the missing-text fill."""
     model_name = encoder_spec(encoder).encoder_name
     if isinstance(encoder, TextEncoder):
-        texts = transform_feature_types(x_train[features], numerical_features=set(), image_features=set())
-        return finetune_e5(texts, y_train, features, is_cls=dataset.is_cls, device=device, model_name=model_name)
+        return finetune_e5(_texts(x_train, features), y_train, features, is_cls=dataset.is_cls, device=device,
+                           model_name=model_name)
     return finetune_dino(x_train[features[0]], y_train, is_cls=dataset.is_cls, image_folder=dataset.image_folder,
                          device=device, model_name=model_name)
 
 
+def _texts(x: DataFrame, features: List[str]) -> DataFrame:
+    """The text columns as a run's encoder gets them: after the missing-text fill."""
+    return transform_feature_types(x[features], numerical_features=set(), image_features=set())
+
+
+def _lighttar_inputs(x: DataFrame, features: List[str], encoder: CachedEncoder) -> DataFrame:
+    """Texts after the missing-text fill, image paths as they are, as a run passes them."""
+    return _texts(x, features) if isinstance(encoder, TextEncoder) else x[features]
+
+
+def _lighttar_rows(split, features: List[str], encoder: CachedEncoder, lighttar: Any,
+                   train: np.ndarray) -> Tuple[List[str], np.ndarray, Dict[str, float]]:
+    """LightTAR 0.2: the training rows' out-of-fold features, from its fit, and the test rows' from its transform."""
+    x_train, x_test = (_lighttar_inputs(x, features, encoder) for x in (split.x_train, split.x_test))
+    test = transform_lighttar(lighttar, x_test, features)
+    seconds = {"rows": pop_embedding_seconds()}
+    print(f"LightTAR's {train.shape[1]} features of {len(x_train)} train and {len(x_test)} test rows")
+    keys = lighttar_row_keys(x_train, features) + lighttar_row_keys(x_test, features)
+    return keys, np.concatenate([train, test]), seconds
+
+
 def _encode(x: DataFrame, image_folder: str, encoder: CachedEncoder, features: List[str], model: Any, processor: Any,
             device: torch.device) -> Tuple[List[str], np.ndarray, Dict[str, float]]:
-    """Each feature's distinct values embedded once, keyed by the input the encoder got; LightTAR's and MMView's
-    layers."""
+    """Each feature's distinct values embedded once, keyed by the input the encoder got; LightTAR's layers."""
     inputs, embeddings, seconds = [], [], {}
-    layers = MMVIEW_LAYERS.get(encoder)
     for col in features:
         values = list(dict.fromkeys(input_values(x, encoder, col)))
-        if isinstance(model, Adapters):
-            embedded = model.embed(encoder_inputs(encoder, col, values))
-        elif encoder in LIGHTTAR_LAST_LAYER:
+        if encoder in LEGACY_LAST_LAYER:
             layer = middle_layer(model.config.num_hidden_layers)
             embedded = encode_texts_with_e5(texts=values, col_name=str(col), model=model, tokenizer=processor,
                                             device=device, layers=[layer])[:, 0]
-        elif embeds_text(encoder):
+        elif isinstance(encoder, TextEncoder):
             embedded = encode_texts_with_e5(texts=values, col_name=str(col), model=model, tokenizer=processor,
-                                            device=device, **(dict(batch_size=128, layers=layers) if layers else {}))
-        elif isinstance(encoder, ImageEncoder) or layers:
-            if encoder in LIGHTTAR_IMAGE_ENCODERS:
-                layers = [-1, middle_layer(model.config.num_hidden_layers)]
+                                            device=device)
+        elif isinstance(encoder, ImageEncoder):
+            layers = [-1, middle_layer(model.config.num_hidden_layers)] if encoder in LEGACY_IMAGE_ENCODERS else None
             embedded = _embed_images_in_chunks(Series(values), image_folder=image_folder, model=model,
                                                processor=processor, layers=layers)
-            if encoder in MMVIEW_LAYERS:  # after DINO's final norm, as its frozen cache
-                with torch.no_grad():
-                    embedded = model.norm(torch.from_numpy(embedded).to(device)).cpu().numpy()
         else:
             raise TypeError(f"Unknown encoder {encoder!r}")
         seconds[col] = pop_embedding_seconds()

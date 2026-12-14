@@ -19,11 +19,12 @@ import pandas as pd
 from huggingface_hub import snapshot_download
 
 from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS, Size, get_split
+from multabench.baselines.preprocessing.feature_types import transform_feature_types
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.hub import DATA_PARQUET, IMAGES_DIR, extract_images, hf_repo_id, local_repo_dir
 from multabench.datasets.revisions import revision
 from multabench.datasets.objects import DatasetSplit, MultimodalDataset, SupervisedTask
-from multabench.encoders.constants import DEFAULT_TEXT_ENCODER
+from multabench.encoders.constants import DEFAULT_TEXT_ENCODER, LIGHTTAR_ENCODERS, ImageEncoder
 from multabench.interfaces.constants import Interface
 from multabench.embeddings.hub import (DEFAULT_ENCODERS, EMBEDDINGS_NPZ, META_JSON, CachedEmbeddings, CachedEncoder,
                                        download_embeddings, embeddings_dir, embeds_dataset, encoder_inputs,
@@ -150,6 +151,8 @@ def load_embeddings(dataset: str | MulTaBenchDatasetID, fold: int, size: Size = 
         return SplitEmbeddings(train={"rows": case_rows(cache, x.iloc[train_idx])},
                                test={"rows": case_rows(cache, x.iloc[test_idx])}, meta=cache.meta)
     x = _load_columns(dataset, columns=cache.meta["features"], data_dir=data_dir)
+    if encoder in LIGHTTAR_ENCODERS:
+        return SplitEmbeddings(**_lookup_lighttar(cache, x, encoder, train_idx, test_idx), meta=cache.meta)
     return SplitEmbeddings(train=_lookup(cache, x.iloc[train_idx], encoder), test=_lookup(cache, x.iloc[test_idx], encoder),
                            meta=cache.meta)
 
@@ -157,6 +160,17 @@ def load_embeddings(dataset: str | MulTaBenchDatasetID, fold: int, size: Size = 
 def _lookup(cache: CachedEmbeddings, x: pd.DataFrame, encoder: CachedEncoder) -> Dict[str, np.ndarray]:
     return {col: cache.lookup(encoder_inputs(encoder, col, input_values(x, encoder, col)), feature=col)
             for col in cache.meta["features"]}
+
+
+def _lookup_lighttar(cache: CachedEmbeddings, x: pd.DataFrame, encoder: CachedEncoder, train_idx: np.ndarray,
+                     test_idx: np.ndarray) -> Dict[str, Dict[str, np.ndarray]]:
+    """LightTAR 0.2.0's features of each row, keyed by its index and cells (texts after the missing-text fill)."""
+    from multabench.encoders.lighttar_encoder import lighttar_row_keys
+    features = cache.meta["features"]
+    images = set(features) if isinstance(encoder, ImageEncoder) else set()
+    x = transform_feature_types(x, numerical_features=set(), image_features=images)
+    return {part: {"rows": cache.lookup(lighttar_row_keys(x.iloc[idx], features), feature="rows").astype(np.float32)}
+            for part, idx in (("train", train_idx), ("test", test_idx))}
 
 
 def _lookup_tile(cache: CachedEmbeddings, dataset: MulTaBenchDatasetID, train_idx: np.ndarray, test_idx: np.ndarray,

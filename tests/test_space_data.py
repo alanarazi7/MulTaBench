@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from multabench.leaderboard.export import (ENCODINGS, ENTRY, NOT_RUN, SPACE_DATA_DIR, cost, encoding_leaderboards,
-                                           leaderboards, load_entries, missing, per_dataset)
+from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, SPACE_DATA_DIR, cost,
+                                           encoding_leaderboards, leaderboards, load_entries, missing, per_dataset)
 from multabench.result_keys import ResultKey
 
 
@@ -40,7 +40,7 @@ def test_each_model_reading_embeddings_has_an_entry_per_encoding(runs):
     encodings = runs.groupby(ResultKey.MODEL)["encoding"].unique().map(sorted)
     assert set(encodings[["ConTextTab", "TabSTAR-v1.1"]].map(tuple)) == {("end-to-end",)}
     encodings = encodings.drop(["ConTextTab", "TabSTAR-v1.1"])
-    not_run = missing(runs).query("reason == @NOT_RUN").groupby(ResultKey.MODEL)["encoding"].unique()
+    not_run = missing(runs).query("reason in [@NOT_RUN, @FROZEN_ONLY]").groupby(ResultKey.MODEL)["encoding"].unique()
     for model, found in encodings.items():
         assert sorted([*found, *not_run.get(model, [])]) == sorted(ENCODINGS), model
 
@@ -89,7 +89,8 @@ def test_every_model_has_a_developer_logo_and_link(runs):
     assert models["link"].str.startswith("https://").all()
 
 
-def test_only_tar_entries_pay_fine_tuning(runs):
+def test_only_tar_and_lighttar_entries_pay_fine_tuning(runs):
+    """LightTAR pays its fit and transform as fine-tuning, see with_tar_encode_times."""
     finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
-    tar = ["tar", "large-tar"]
+    tar = ["tar", "large-tar", "lighttar", "large-lighttar"]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()

@@ -10,7 +10,8 @@ from multabench.benchmark.load import download_dataset
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
-from multabench.encoders.constants import LIGHTTAR_LAST_LAYER, ImageEncoder, TextEncoder
+from multabench.encoders.constants import (DEFAULT_IMAGE_ENCODER, DEFAULT_TEXT_ENCODER, LEGACY_LAST_LAYER,
+                                           ImageEncoder, TextEncoder)
 from multabench.embeddings.hub import CACHED_ENCODERS, download_embeddings, is_tuned
 from multabench.result_keys import ResultKey, RunStatus
 
@@ -22,7 +23,10 @@ IMAGE_TEXT_TEXT_ENCODERS = {ImageEncoder.DINO_SMALL: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_SMALL_TAR: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_LARGE: TextEncoder.E5_LARGE,
                             ImageEncoder.DINO_LARGE_TAR: TextEncoder.E5_LARGE,
+                            ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY: TextEncoder.E5_SMALL,
+                            ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY: TextEncoder.E5_LARGE,
                             ImageEncoder.DINO_SMALL_LIGHTTAR: TextEncoder.E5_SMALL,
+                            ImageEncoder.DINO_SMALL_LIGHTTAR_020: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_LARGE_LIGHTTAR: TextEncoder.E5_LARGE}
 
 
@@ -66,6 +70,13 @@ def csv_arg(choices=None, cast=str):
     return parse
 
 
+def unmaintained_runs(runs: List[Run], maintained: Set[str], interfaces: Set[str]) -> List[Run]:
+    """Runs off Frozen-S (another encoder or an interface) of a model outside the maintained ones, by short name."""
+    return [run for run in runs if run.model not in maintained
+            and (run.model in interfaces or run.text_encoder not in (None, DEFAULT_TEXT_ENCODER)
+                 or run.image_encoder not in (None, DEFAULT_IMAGE_ENCODER))]
+
+
 def pending_runs(runs: List[Run], output_dir: str, rerun_failed: bool = False) -> List[Run]:
     """Runs without a result JSON, and with rerun_failed also those whose result is an error."""
     return [run for run in runs if not keeps_result(os.path.join(output_dir, f"{run.name}.json"), rerun_failed)]
@@ -86,7 +97,7 @@ def prefetch(runs: List[Run]):
     for dataset in sorted({run.dataset for run in runs}):
         download_dataset(MulTaBenchDatasetID[dataset])
     caches = {(encoder, run.dataset, *((run.size, run.fold) if is_tuned(encoder) else (None, None)))
-              for run in runs for encoder in (run.text_encoder, LIGHTTAR_LAST_LAYER.get(run.text_encoder),
+              for run in runs for encoder in (run.text_encoder, LEGACY_LAST_LAYER.get(run.text_encoder),
                                               run.image_encoder) if encoder in CACHED_ENCODERS}
     for encoder, dataset, size, fold in sorted(caches, key=str):
         download_embeddings(encoder, MulTaBenchDatasetID[dataset], size=size, fold=fold)

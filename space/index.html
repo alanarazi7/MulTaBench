@@ -152,6 +152,7 @@ tr.front td { background: color-mix(in oklab, var(--accent) 7%, var(--surface));
 pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
 .cta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; padding: 26px 28px; background: var(--ink); color: var(--bg); border-radius: 12px; }
 .cta h2 { color: var(--bg); font-size: 24px; }
+.cta .ctanote { color: var(--bg); opacity: 0.8; font-size: 14px; margin-top: 6px; }
 .cta .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 #groupTabs .label { font: 500 11.5px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .matrix th.vert { writing-mode: vertical-rl; transform: rotate(180deg); text-transform: none; letter-spacing: 0; font: 500 12px/1.2 var(--body); color: var(--ink); padding: 10px 4px; text-align: left; cursor: pointer; }
@@ -200,8 +201,8 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
           <li><b class="enc tfidf">TF-IDF</b> 🔤 embeds each text column with TF-IDF, reduced to 30 dimensions with SVD (<a href="https://skrub-data.org/stable/reference/generated/skrub.StringEncoder.html">skrub's StringEncoder</a>), fitted on each fold's training rows, on text datasets only.</li>
           <li><b class="enc tile">TILE</b> 📝 (<a href="https://github.com/soda-inria/tile">Lefebvre et al., 2026</a>) embeds each string cell in the context of its row with Llama-3.1-8B, on text datasets only. We run it with TILE's defaults for every model, untuned, so its performance is likely underestimated.</li>
           <li><b class="enc case">CASE</b> 💼 (<a href="https://github.com/SAP-samples/case">Schindler et al., 2026</a>) embeds each row with SAP's <a href="https://huggingface.co/SAP/CASE">CASE</a> (Gemma-3-12B), given 128 training rows and their targets as context, and appends 32 PCA components of these embeddings to the model's Frozen-S input, on text datasets only. We run it with CASE's defaults for every model.</li>
-          <li><b class="enc lighttar">LightTAR-S</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>) projects each column's last and middle layers of frozen e5-small (text) or DINOv3-small (images), in closed form on each fold's training rows and their target, to 30 PCA and 5 supervised dimensions, in place of Frozen-S's 30 PCA. As with TAR-S, the text of image datasets stays frozen.</li>
-          <li><b class="enc large-lighttar">LightTAR-L</b> 🪁 does the same with frozen e5-large and DINOv3-large, whose middle layer is the twelfth of 24, in place of Frozen-L's 30 PCA.</li>
+          <li><b class="enc lighttar">LightTAR</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>) gives each column <a href="https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.2">LightTAR 0.2.2</a>'s features in place of Frozen-S's 30 PCA: frozen e5-small's (text) or DINOv3-small's (images) 30 PCA with target-aware feature groups (neighbors, attention and PLS, plus lexical and numeracy for text), fitted on each fold's training rows and their target. Its gate keeps them only where they beat the 30 PCA in 5-fold cross-validation on the training rows, scored by a small LightGBM. As with TAR-S, the text of image datasets stays frozen.</li>
+          <li><b class="enc large-lighttar">LightTAR-L</b> 🪽 is the same LightTAR 0.2.2, with its gate, on frozen e5-large and DINOv3-large, in place of Frozen-L's 30 PCA.</li>
         </ul>
       </div>
     </div>
@@ -225,7 +226,10 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
     </details>
   </section>
   <section class="cta">
-    <h2>Have a model or an encoding method that should be on the board?</h2>
+    <div>
+      <h2>Have a model or an encoding method that should be on the board?</h2>
+      <p class="ctanote">New models run on Frozen-S only; a selected set of models also runs with every other encoder.</p>
+    </div>
     <a class="btn" href="https://github.com/alanarazi7/MulTaBench/issues/new">Open an issue</a>
   </section>
   </div>
@@ -244,6 +248,7 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
       <div class="group tabs" id="encTabs" role="group" aria-label="Chart options"></div>
     </div>
     <p class="muted">Each entry's Elo, under the filters above, against its median train + predict time per 1,000 rows (log scale), with TAR's fine-tuning and an estimate of the encoders' time on those rows. The times come from runs and caches on different machines, so the comparison is an approximation, but where encoding counts it dominates the cost. <span class="star">★</span> marks the Pareto front: no other model is both faster and stronger.</p>
+    <p class="muted"><span class="flag">⚠️ Disclaimer:</span> the encoding times are estimates. LightTAR embeds with its own pipeline, which is faster than our frozen caches', but its times were measured on an A100 and the frozen and TAR ones on H100s; it is charged Frozen-S's or Frozen-L's encoding time plus its own fit and transform, so its cost is likely overstated, never understated.</p>
     <div class="panel chart pareto" id="paretoChart"></div>
   </section>
 
@@ -590,16 +595,20 @@ load().then(start).catch(err => {
 function start(D) {
 
 const modelName = m => { const i = D.info[m]; return i ? `<img class="mlogo" src="assets/logos/${i.logo}" alt="" title="${i.developer}"><a href="${i.link}" title="${i.developer}: paper or report">${m}</a>` : m; };
-const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR-S', 'large-lighttar': 'LightTAR-L', 'end-to-end': 'E2E' };
-const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-tuned on each fold', large: 'Frozen large encoders', 'large-tar': 'Large encoders fine-tuned on each fold', tfidf: 'TF-IDF and SVD fitted on each fold, on text datasets', tile: 'Each string cell embedded in the context of its row, on text datasets', case: 'Each row embedded with training rows as context, on text datasets', lighttar: 'Frozen small layers projected with the training target', 'large-lighttar': 'Frozen large layers projected with the training target', 'end-to-end': 'Reads raw text itself' };
+const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR', 'large-lighttar': 'LightTAR-L', 'end-to-end': 'E2E' };
+const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-tuned on each fold', large: 'Frozen large encoders', 'large-tar': 'Large encoders fine-tuned on each fold', tfidf: 'TF-IDF and SVD fitted on each fold, on text datasets', tile: 'Each string cell embedded in the context of its row, on text datasets', case: 'Each row embedded with training rows as context, on text datasets', lighttar: 'Frozen small encoders with target-aware features of the training rows', 'large-lighttar': 'Frozen large encoders with target-aware features of the training rows', 'end-to-end': 'Reads raw text itself' };
 const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 // A short mark for the encoding, in place of the "(Frozen-S)" or "(TAR-S)" of an entry's name.
-const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪁', 'end-to-end': '🔚' };
+const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
+// Models outside the maintained set run on Frozen-S only, so their other encodings are not missing runs.
+const FROZEN_ONLY = 'Frozen-S only';
+const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_ONLY && encSel.includes(r.encoding))
+  .map(r => r.model))];
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
-const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪁']];
+const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR 🪶'], ['large-lighttar', 'LightTAR-L 🪽']];
 // The encodings run on text datasets only.
 const TEXT_ONLY = ['tfidf', 'tile', 'case'];
 const encoderCells = (e5, dino) => `<td class="model"><a href="https://huggingface.co/intfloat/${e5}-v2">${e5}</a></td>`
@@ -671,7 +680,7 @@ function drawEncTabs() {
     showNames = !showNames; store.set('pareto_names', showNames ? '1' : '0'); drawEncTabs(); render();
   } }, 'Show names');
   n.setAttribute('aria-pressed', showNames);
-  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR-S, 🪁 for LightTAR-L and 🔚 for E2E, as the points', onclick: () => {
+  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR, 🪽 for LightTAR-L and 🔚 for E2E, as the points', onclick: () => {
     withEmojis = !withEmojis; store.set('pareto_emojis', withEmojis ? '1' : '0'); drawEncTabs(); render();
   } }, 'With emojis');
   m.setAttribute('aria-pressed', withEmojis);
@@ -941,7 +950,10 @@ function renderBoard() {
   const line = (title, field, all) => `<span class="label">${title}</span> ` + all.filter(([k]) => count(field, k))
     .map(([k, label]) => `${count(field, k)} ${label}`).join(' · ');
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
-    line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS)].join('<br>');
+    line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
+    ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
+      + 'Only the maintained models run with every encoder; a new model joins them once on or near the Pareto front. '
+      + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   const front = paretoFront(board);
   drawElo(plotRows(board, front));
   drawBoard(board, front);
@@ -952,7 +964,8 @@ function renderBoard() {
 // The missing runs of the encodings picked, on the filtered datasets; text-only ones only where the board is text only.
 function drawMissing() {
   const textOnly = sel.modality.length === 1 && sel.modality[0] === 'text';
-  const rows = D.missing.filter(r => encSel.includes(r.encoding) && (textOnly || !TEXT_ONLY.includes(r.encoding))
+  const rows = D.missing.filter(r => r.reason !== FROZEN_ONLY && encSel.includes(r.encoding)
+    && (textOnly || !TEXT_ONLY.includes(r.encoding))
     && (r.dataset == null || inFilter(r.dataset)));
   const runs = rows.reduce((n, r) => n + r.folds, 0);
   document.getElementById('missing').hidden = !rows.length;

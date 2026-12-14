@@ -6,7 +6,7 @@ from multabench.benchmark.splits import Size
 from multabench.benchmark import sweep
 from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENCODERS,
                                         encoder_pairs, list_runs, pending_runs, prefetch, sbatch_commands,
-                                        select_datasets, venv_python, write_jobs_file)
+                                        select_datasets, unmaintained_runs, venv_python, write_jobs_file)
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 
@@ -135,3 +135,19 @@ def test_every_model_venv_has_a_lock():
     envs = {m.ENV for m in BASELINES if m.ENV}
     missing = [env for env in envs if not os.path.exists(os.path.join(repo, f"requirements-{env}.txt"))]
     assert not missing
+
+
+def test_only_maintained_models_run_off_frozen_s():
+    runs = list_runs(["light", "tabsil15", "tile_tabsil15"], [TEXT, IMAGE_TEXT], DEFAULT_TEXT_ENCODERS,
+                     DEFAULT_IMAGE_ENCODERS, folds=[0], size=Size.TEN_K)
+    off = unmaintained_runs(runs, maintained={"light"}, interfaces={"tile_tabsil15"})
+    frozen_s = [r for r in runs if r.model == "tabsil15" and r not in off]
+    assert {(r.text_encoder, r.image_encoder) for r in frozen_s} == {(TextEncoder.E5_SMALL, None),
+                                                                      (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL)}
+    assert {r.model for r in off} == {"tabsil15", "tile_tabsil15"}
+
+
+def test_every_maintained_model_is_a_baseline():
+    from benchmark import BASELINES
+    from multabench.benchmark.maintained import MAINTAINED_MODELS
+    assert MAINTAINED_MODELS <= {m.MODEL_NAME for m in BASELINES}

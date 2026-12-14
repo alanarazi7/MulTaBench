@@ -5,7 +5,8 @@
 To put a model on the leaderboard, open a pull request that adds it. Once it is merged, we run it on the leaderboard's
 hardware from `master` with `sweep.py --official`, commit its runs to `multabench/leaderboard/models/` and update the
 Space. Results run elsewhere are not accepted, so that every row comes from the same hardware and from code anyone can
-check out. The pull request adds:
+check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, and with every other
+encoder once on or near the Pareto front (see [protocol](protocol.md#coverage)). The pull request adds:
 
 1. A wrapper, `multabench/baselines/<model>.py`: a `TabularModel` subclass with `MODEL_NAME` (the leaderboard's
    name), `SHORT_NAME` (for `--model`), `NEEDS_GPU`, and the `USE_*` flags that pick the shared preprocessing it gets,
@@ -34,6 +35,8 @@ three. A model whose requirements conflict with that lock declares its own venv 
 `requirements-<ENV>.txt` and set up with `source init.sh <ENV>`: Causilo, which needs a newer torch, runs in
 `.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, and LimiX-2 in `.venv-limix2`, on the
 Python 3.12 its lock names. `sweep.py` writes each model's venv python into its jobs, so one sweep covers every model.
+Every lock has LightTAR 0.2.0, the `lighttar` extra, for the `-lighttar` encoders; the `-lighttar-legacy` runs used
+0.1.0, the `lighttar-legacy` extra: `pip install lighttar==0.1.0` in a venv to rerun them.
 
 ## One run
 
@@ -98,6 +101,14 @@ download the same files at once into a shared Hugging Face cache (e.g. on NFS) c
 the same `--sbatch`, so sweep the runs that need a GPU apart from those that don't (see below), as in the last two
 commands; with `--official`, a sweep that mixes them stops. Relaunching a sweep runs only what is still missing, and
 with `--rerun_failed` also the runs whose result is an error, e.g. after a Hugging Face rate limit.
+
+The jobs file lists the runs model by model, in the order of `--models`. For a GPU sweep, list the cheapest models
+first, so most models have results early and a sweep stopped to save budget has skipped only the costliest: TabFM
+(`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models under a minute,
+so put those two last.
+
+Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
+`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops.
 
 ## Hardware
 

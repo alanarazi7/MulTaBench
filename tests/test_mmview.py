@@ -5,12 +5,12 @@ import pytest
 import torch
 
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
-from multabench.embeddings.hub import CACHED_ENCODERS, DEFAULT_ENCODERS, embeds_dataset, encoder_inputs, is_tuned
+from multabench.embeddings.hub import CACHED_ENCODERS, encoder_inputs, is_tuned
 from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
-from multabench.interfaces.constants import MMVIEW_LAYERS, MMViewCache
-from multabench.interfaces.mmview import CACHE_DIR_ENV, MMVIEW_MODELS, SEEDS, MMView4KumoTabular, view_slot
+from multabench.interfaces.mmview import CACHE_DIR_ENV, MMVIEW_MODELS, MMView4KumoTabular, view_slot
+from multabench.interfaces.mmview_caches import ENCODERS, LAYERS, SEEDS, MMViewCache, list_mmview_jobs
 
 TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
 CPU = torch.device("cpu")
@@ -19,14 +19,13 @@ CPU = torch.device("cpu")
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmview4tabpfn3p5"] == "MMView4-TabPFN-3.5"
     assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 6 and SEEDS[0] == 42
-    assert all(c in CACHED_ENCODERS and c not in DEFAULT_ENCODERS and is_tuned(c) == c.endswith("-mmview")
-               for c in MMViewCache)
-    assert embeds_dataset(MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET)
-    assert not embeds_dataset(MMViewCache.E5_SMALL_MMVIEW, IMAGE_TEXT)
-    assert embeds_dataset(MMViewCache.E5_LARGE_LAYERS, IMAGE_TEXT) and embeds_dataset(MMViewCache.DINO_SMALL_MMVIEW,
-                                                                                     IMAGE_TEXT)
-    assert encoder_inputs(MMViewCache.E5_SMALL_LAYERS, "title", ["a"]) == ["passage: title: a"]
-    assert MMVIEW_LAYERS[MMViewCache.E5_LARGE_LAYERS] == tuple(range(24, 16, -1))
+    assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
+    jobs = {(job.encoder, job.dataset, job.fold) for job in list_mmview_jobs(datasets=[TEXT_DATASET, IMAGE_TEXT])}
+    assert (MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET, 0) in jobs
+    assert not any(c == MMViewCache.E5_SMALL_MMVIEW and d == IMAGE_TEXT for c, d, _ in jobs)
+    assert {(MMViewCache.E5_LARGE_LAYERS, IMAGE_TEXT, None), (MMViewCache.DINO_SMALL_MMVIEW, IMAGE_TEXT, 4)} <= jobs
+    assert encoder_inputs(ENCODERS[MMViewCache.E5_SMALL_LAYERS], "title", ["a"]) == ["passage: title: a"]
+    assert LAYERS[MMViewCache.E5_LARGE_LAYERS] == tuple(range(24, 16, -1))
 
 
 @pytest.mark.parametrize("k", [0, 4, 8])

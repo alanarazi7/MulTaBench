@@ -24,16 +24,37 @@ read these embeddings rather than fine-tuning live, so a tuned encoder needs the
 training rows it was tuned on, so their embeddings fit the target better than the test rows' do, and the model
 fitted on them sees a cleaner signal than it gets at test time. This is kept as is, so all runs share it.
 
-[LightTAR](https://arxiv.org/abs/2611.17600) ([code](https://github.com/eilamshapira/LightTAR)), `e5-small-lighttar`
-and `e5-large-lighttar`, runs on frozen E5's last and middle layers, the twelfth of e5-large's 24 and the sixth of
-e5-small's 12. The frozen E5 cache already has the last layer, so LightTAR's own,
-`multabench/embeddings-e5-<size>-lighttar`, has only the middle one, keyed and pooled as E5's, and a run reads both.
-LightTAR projects each column on the training rows and their target to its
-default 30 PCA and 5 supervised features. Like `e5-small-tar`, it runs on the text datasets only.
-`dino-small-lighttar` does the same with DINO's CLS token on the image datasets. The frozen DINO cache has the last
-layer after DINO's final norm, while LightTAR reads it before, so `multabench/embeddings-dino-small-lighttar` has both
-the last and the middle layer, the sixth of 12; `dino-large-lighttar`'s, the twelfth of 24. Like `dino-small-tar`, their
-runs embed the text columns with frozen E5 of the same size.
+`e5-small-lighttar` runs [LightTAR](https://arxiv.org/abs/2611.17600)
+[0.2.2](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.2) as released, with its defaults and its gate, on
+all the text columns together: each column's 30 PCA components of frozen e5-small and its five feature groups, lexical,
+neighbors, numeracy, attention and PLS, some fitted on all columns at once. It runs on the text datasets only.
+`dino-small-lighttar` runs it on the image column of the image datasets: PCA of frozen DINO, neighbors, attention and
+PLS; LightTAR fits text and image columns separately, and like `dino-small-tar` their text stays frozen `e5-small`.
+The gate (`GatedLightTAR`) keeps these features or only the frozen arm, each column's 30 PCA components: on five inner
+folds of the fold's training rows, a small LightGBM (100 trees of 7 leaves) scores both, and the arm that wins most
+folds is kept. The gate does not depend on the model, so the chosen features are cached once per fold, with its
+decision, per-fold errors and seconds in `meta.json`.
+The caches were built with 0.2.1, whose features 0.2.2 keeps: 0.2.2 only fixes a thread race on the GPU.
+LightTAR runs the encoder itself, and its features depend on the fold's training rows and target, so its caches,
+`multabench/embeddings-<encoder>-lighttar`, are per fold, like a tuned encoder's: the training rows' out-of-fold
+features and the test rows' from its fit on all training rows, keyed by each row's index and its text cells or image
+path. A model's validation rows are training rows, so they get out-of-fold features too.
+
+`e5-large-lighttar` and `dino-large-lighttar` run the same on frozen e5-large and DINOv3-large, built with 0.2.2,
+whose attention and PLS read layers by relative depth (two thirds and half of the encoder's layers); like
+`dino-large-tar`, image datasets' text stays frozen `e5-large`.
+
+`e5-small-lighttar-020` and `dino-small-lighttar-020` are LightTAR
+[0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) without the gate, cached the same way; they need
+the `lighttar-020` extra, which replaces 0.2.2.
+
+LightTAR 0.1.0, `e5-small-lighttar-legacy` and `e5-large-lighttar-legacy`, ran on frozen E5's last and middle layers,
+the twelfth of e5-large's 24 and the sixth of e5-small's 12. The frozen E5 cache already has the last layer, so its own,
+`multabench/embeddings-e5-<size>-lighttar-legacy`, has only the middle one, keyed and pooled as E5's, and a run reads
+both. It projects each column on the training rows and their target to its default 30 PCA and 5 supervised features,
+on the text datasets only. `dino-<size>-lighttar-legacy` does the same with DINO's CLS token on the image datasets. The
+frozen DINO cache has the last layer after DINO's final norm, while LightTAR reads it before, so its caches have both
+the last and the middle layer. These runs need LightTAR 0.1.0 (`lighttar-legacy`).
 
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but
@@ -51,8 +72,8 @@ are frozen, once per dataset: E5's last 8 hidden states, pooled and normalized a
 tokens after its final norm, as `dino-<size>`. `e5-<size>-mmview` and `dino-<size>-mmview` are tuned per fold, on the
 datasets TAR tunes: 8 LoRA copies of the encoder, each TAR's fine-tune with seed 42 + k, trained together by packed
 cached LoRA (`multabench/finetune/packed_lora.py`), with `(inputs, 8, hidden)` embeddings and the copies in
-`adapters.pt`. They are not on the Hub: build them with `embed_sweep --encoders e5-small-layers,...` and point
-`MULTABENCH_MMVIEW_CACHES` at the output directory, which the runs read.
+`adapters.pt`. They are built apart from the other caches, by `multabench/interfaces/mmview_caches.py` (`--jobs_file`
+lists the missing ones), and are not on the Hub: point `MULTABENCH_MMVIEW_CACHES` at its output directory.
 
 `load_embeddings` returns the embeddings aligned with `load_split`'s rows:
 

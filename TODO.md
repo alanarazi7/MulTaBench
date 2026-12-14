@@ -7,6 +7,10 @@ file as the PRs that complete them are merged.
 
 - [ ] Re-time the frozen encoders on an H100, as the tuned ones were. Until then, `with_tar_encode_times` in
       `multabench/leaderboard/embedding_cost.py` charges frozen runs the tuned caches' encoding time.
+- [ ] LightTAR embeds with its own, faster pipeline: DINO-small on Hateful Memes takes it 72 s for 9K rows, with its
+      fit, against about 260 s for our frozen cache, both on A100s. The board charges LightTAR Frozen-S's encoding
+      time plus its own fit and transform, so it never looks cheaper than Frozen-S. Optimize the frozen encoders'
+      embedding (batching, image loading), re-time it on an H100 and charge LightTAR its own time.
 
 ## Runs
 
@@ -14,8 +18,8 @@ file as the PRs that complete them are merged.
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR-S and LightTAR-L: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss`
-      fails. Same fold for both, other encodings are fine: find which LightTAR features blow up TabM's training.
+- [ ] LightTAR-L Legacy: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss` fails.
+      Other encodings are fine: find which LightTAR features blow up TabM's training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
@@ -34,6 +38,21 @@ file as the PRs that complete them are merged.
 - [ ] Improve the Pareto plot and the cost reporting, as the Elo plot now joins each encoder's dots across the models.
 - [ ] Update the Space from `master` with a GitHub Action: rerun `multabench.leaderboard.export` and upload
       `space/` when `multabench/leaderboard/models/` changes. It is uploaded by hand for now.
+
+## Submission policy
+
+New models run on Frozen-S only and join `MAINTAINED_MODELS`, which run with every encoder, once on or near the Pareto
+front (see `docs/protocol.md`). Still to decide:
+
+- [ ] Make "on or near the Pareto front" concrete: on which boards, and how near, once a few new models have been
+      through it.
+- [ ] Check on the original grid how well a model's Frozen-S rank predicts its rank with the other encoders, i.e. what
+      running Frozen-S only loses.
+- [ ] New encoding methods, such as multi-view ensembles, LLM encoders or interfaces like TILE and CASE: run them on a
+      small panel of reference models instead of every model. Pick the panel on the original grid, as the fewest
+      models that keep the encodings' ranking.
+- [ ] Models that train on each dataset, such as LLMs fine-tuned per fold: a compute cap per run, or a separate tier
+      with the cost next to the Elo.
 
 ## Core package
 
