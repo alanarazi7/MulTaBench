@@ -18,7 +18,7 @@ CPU = torch.device("cpu")
 
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmview4tabpfn3p5"] == "MMView4-TabPFN-3.5"
-    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 6 and SEEDS[0] == 42
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 2 and SEEDS[0] == 42
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
     jobs = {(job.encoder, job.dataset, job.fold) for job in list_mmview_jobs(datasets=[TEXT_DATASET, IMAGE_TEXT])}
     assert (MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET, 0) in jobs

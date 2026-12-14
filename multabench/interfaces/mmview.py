@@ -250,29 +250,12 @@ class MMViewKumo(MMView):
         return probs[:, 1] if self.views[0].d_output == 2 else probs
 
 
-class MMView0TabPFN3p5(MMViewTabPFN):
-    K = 0
-
-
 class MMView4TabPFN3p5(MMViewTabPFN):
     K = 4
-
-
-class MMView8TabPFN3p5(MMViewTabPFN):
-    K = 8
-
-
-class MMView0KumoTabular(MMViewKumo):
-    K = 0
 
 
 class MMView4KumoTabular(MMViewKumo):
     K = 4
 
 
-class MMView8KumoTabular(MMViewKumo):
-    K = 8
-
-
-MMVIEW_MODELS = [MMView0TabPFN3p5, MMView4TabPFN3p5, MMView8TabPFN3p5,
-                 MMView0KumoTabular, MMView4KumoTabular, MMView8KumoTabular]
+MMVIEW_MODELS = [MMView4TabPFN3p5, MMView4KumoTabular]
