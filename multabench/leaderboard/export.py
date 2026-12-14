@@ -178,11 +178,12 @@ def per_dataset(runs: pd.DataFrame) -> pd.DataFrame:
 
 
 def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd.DataFrame:
-    """Per board, over its datasets: median train and predict time per 1K rows, which leave out reading the cached
-    embeddings; the mean time a TAR run's encoders took to fine-tune per 1K training rows; and the mean time its
-    encoders would take to embed 1K rows live, from the caches' own encoding time, the tuned caches' for both; TF-IDF,
-    fitted in the run, from the run's own; CASE adds its per-fold cache's to the model's own text encoder's; LightTAR
-    pays its frozen twin's encoding, and its own fit and transform as fine-tuning."""
+    """Per board, the median over its runs of: train and predict time per 1K rows, which leave out reading the cached
+    embeddings; the time a TAR run's encoders took to fine-tune per 1K training rows; the time its encoders would take
+    to embed 1K rows live, and the run's total, which counts encoding for the training and the predicted rows.
+    Encoding comes from the caches' own encoding time, the tuned caches' for both; TF-IDF, fitted in the run, from the
+    run's own; CASE adds its per-fold cache's to the model's own text encoder's; LightTAR pays its frozen twin's
+    encoding, and its own fit and transform as fine-tuning."""
     ok = _by_entry(runs[runs[ResultKey.STATUS] == RunStatus.OK])
     ok[ResultKey.TEXT_ENCODER] = ok[ResultKey.TEXT_ENCODER].mask(ok[ENCODING] == TILE, TILE)
     tfidf_encode = (ok[ResultKey.TRAIN_EMBEDDING_TIME_PER_1K] * ok[ResultKey.N_TRAIN]
@@ -204,12 +205,15 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
                    image_encode=per_run(ResultKey.IMAGE_ENCODER, "encode_s_per_1k"),
                    finetune=per_run(ResultKey.TEXT_ENCODER, "finetune_s_per_1k")
                    + per_run(ResultKey.IMAGE_ENCODER, "finetune_s_per_1k"))
+    ok = ok.assign(total=ok[ResultKey.TRAIN_TIME_PER_1K] + ok["finetune"] + ok[ResultKey.INFERENCE_TIME_PER_1K]
+                   + 2 * (ok["text_encode"] + ok["image_encode"]))
     boards = []
     for keys, sub in _filters(ok):
         board = sub.groupby(ResultKey.MODEL).agg(
             train_s_per_1k=(ResultKey.TRAIN_TIME_PER_1K, "median"),
-            inference_s_per_1k=(ResultKey.INFERENCE_TIME_PER_1K, "median"), finetune_s_per_1k=("finetune", "mean"),
-            text_encode_s_per_1k=("text_encode", "mean"), image_encode_s_per_1k=("image_encode", "mean"),
+            inference_s_per_1k=(ResultKey.INFERENCE_TIME_PER_1K, "median"), finetune_s_per_1k=("finetune", "median"),
+            text_encode_s_per_1k=("text_encode", "median"), image_encode_s_per_1k=("image_encode", "median"),
+            total_s_per_1k=("total", "median"),
             gpu=(ResultKey.GPU_TYPE, "first"), cpu=(ResultKey.CPU_NAME, "first")).reset_index()
         board = _with_model_and_encoding(board.sort_values("train_s_per_1k", ignore_index=True), runs, at=0)
         for i, (k, v) in enumerate(keys.items()):

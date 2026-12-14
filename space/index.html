@@ -247,14 +247,14 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
       <h2>Pareto Frontier</h2>
       <div class="group tabs" id="encTabs" role="group" aria-label="Chart options"></div>
     </div>
-    <p class="muted">Each entry's Elo, under the filters above, against its median train + predict time per 1,000 rows (log scale), with TAR's fine-tuning and an estimate of the encoders' time on those rows. The times come from runs and caches on different machines, so the comparison is an approximation, but where encoding counts it dominates the cost. <span class="star">★</span> marks the Pareto front: no other model is both faster and stronger.</p>
+    <p class="muted">Each entry's Elo, under the filters above, against the median over its runs of train + predict time per 1,000 rows (log scale), with TAR's fine-tuning and an estimate of the encoders' time on those rows. The times come from runs and caches on different machines, so the comparison is an approximation, but where encoding counts it dominates the cost. <span class="star">★</span> marks the Pareto front: no other model is both faster and stronger.</p>
     <p class="muted"><span class="flag">⚠️ Disclaimer:</span> the encoding times are estimates. LightTAR embeds with its own pipeline, which is faster than our frozen caches', but its times were measured on an A100 and the frozen and TAR ones on H100s; it is charged Frozen-S's or Frozen-L's encoding time plus its own fit and transform, so its cost is likely overstated, never understated.</p>
     <div class="panel chart pareto" id="paretoChart"></div>
   </section>
 
   <section>
     <h2>Cost</h2>
-    <p class="muted">Median time per 1,000 rows on the datasets of the filters above, as a ballpark: models run on different hardware, so their times are not directly comparable, and some encoders were timed on different GPUs, which we plan to fix. Most of the cost is encoding the text and images, which could be optimized.</p>
+    <p class="muted">Median time per 1,000 rows over the runs on the datasets of the filters above, each part's median apart, so the parts need not add up to the total; as a ballpark: models run on different hardware, so their times are not directly comparable, and some encoders were timed on different GPUs, which we plan to fix. Most of the cost is encoding the text and images, which could be optimized.</p>
     <div class="panel scroll"><table id="costTable"></table></div>
   </section>
   </div>
@@ -667,12 +667,10 @@ showTab();
   };
 });
 
-// Encoding counts twice: on the 1K training rows and on the 1K predicted rows.
-const encodeOf = r => 2 * (r.text_encode_s_per_1k + r.image_encode_s_per_1k);
-let timeOf = {};
-// TAR's fine-tuning is part of training, and encoding the rows counts as for frozen encoders.
+// Each entry's median run: train, fine-tuning, predict, and encoding counted on the 1K training and 1K predicted rows.
 // Each board has its own costs, over its datasets only, so a text board charges no image encoding.
-const computeTime = () => { timeOf = Object.fromEntries(D.cost[filterKey()].map(r => [r.entry, r.train_s_per_1k + r.finetune_s_per_1k + r.inference_s_per_1k + encodeOf(r)])); };
+let timeOf = {};
+const computeTime = () => { timeOf = Object.fromEntries(D.cost[filterKey()].map(r => [r.entry, r.total_s_per_1k])); };
 let showNames = store.get('pareto_names') === '1', withEmojis = store.get('pareto_emojis') === '1';
 function drawEncTabs() {
   const box = document.getElementById('encTabs');
