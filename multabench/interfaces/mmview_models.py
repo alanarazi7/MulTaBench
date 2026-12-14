@@ -1,0 +1,130 @@
+"""MMView's models (interfaces/mmview.py): TabPFN-3.5 and Kumo-Tabular, each member of their default ensembles reading
+its own view, and their baselines unchanged."""
+from contextlib import contextmanager
+from typing import List
+from unittest.mock import patch
+
+import numpy as np
+import torch
+from pandas import DataFrame, Series
+
+from multabench.baselines.kumo_tabular import TARGET, KumoEstimator, KumoTabular
+from multabench.baselines.tabpfn import TabPFN3p5
+from multabench.interfaces.mmview import MMView
+from multabench.interfaces.mmview_caches import N_VIEWS
+
+
+@contextmanager
+def default_estimators(view: int, n_views: int):
+    """Inside, a TabPFN fit builds its default ensemble, all configurations, seeds and feature subsets drawn as for the
+    whole ensemble, and keeps estimators view, view + n_views, ..."""
+    from tabpfn.preprocessing.ensemble import TabPFNEnsemblePreprocessor
+    init = TabPFNEnsemblePreprocessor.__init__
+
+    def keep_view(self, *args, **kwargs):
+        init(self, *args, **kwargs)
+        keep = list(range(view, len(self.configs), n_views))
+        self.configs, self.pipeline_seeds = [self.configs[i] for i in keep], self.pipeline_seeds[keep]
+        self.pipelines = [self.pipelines[i] for i in keep]
+        self.subsample_feature_indices = [self.subsample_feature_indices[i] for i in keep]
+        if isinstance(self.subsample_row_indices, list):
+            self.subsample_row_indices = [self.subsample_row_indices[i] for i in keep]
+
+    TabPFNEnsemblePreprocessor.__init__ = keep_view
+    try:
+        yield
+    finally:
+        TabPFNEnsemblePreprocessor.__init__ = init
+
+
+class MMViewTabPFN3p5(MMView):
+    TABULAR_MODEL = TabPFN3p5
+
+    def fit_views(self, x: DataFrame, y: Series):
+        self.estimators = []
+        for v, model in enumerate(self.views):
+            with default_estimators(v, N_VIEWS):
+                model.fit(x.copy(), y.copy())
+            self.estimators.append(len(model.model_.ensemble_preprocessor_.configs))
+            if not self.estimators[-1]:
+                raise ValueError(f"TabPFN's default ensemble has fewer than {N_VIEWS} estimators: view {v} got none")
+
+    def predict(self, x: DataFrame) -> np.ndarray:
+        """TabPFN averages its estimators' probabilities and regression means, so each view weighs as many."""
+        return np.average([model.predict(x.copy()) for model in self.views], axis=0, weights=self.estimators)
+
+
+class ViewsKumoEstimator(KumoEstimator):
+    """KumoEstimator on one frame per view, ensemble member m reading frame m mod the views."""
+
+    def _table(self, frames: List[DataFrame]):
+        import sdm
+        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=self.stypes, device=self.device) for frame in frames]
+        return sdm.EnsembleTable.from_tables(tables, member_table_ids=[m % len(frames)
+                                                                       for m in range(self.num_estimators)])
+
+    def fit(self, frames: List[DataFrame], y: Series):
+        import sdm
+        from sdm.cache import Cache
+        self.model = sdm.models.KumoTabular(task=self.task, size=self.size, device=self.device)
+        self.stypes = sdm.infer_stypes(frames[0], _low_cardinality="infer")
+        x_context = self._table(frames)
+        target_stype = "numerical" if self.task == "regression" else "categorical"
+        y_context = sdm.TableTensor.from_pandas(df=y.rename(TARGET).to_frame(), stypes={TARGET: target_stype},
+                                                device=self.device)
+        rows, cols = frames[0].shape
+        self.batch_size = 1 if rows > 2_000 or rows * cols >= 50_000 else self.num_estimators
+        self.context = None
+        try:
+            with torch.inference_mode(), self._inference(), patch.object(Cache, "_apply_tensor", lambda c, fn: c):
+                self.model.fit(x=x_context, y=y_context, num_estimators=self.num_estimators,
+                               estimator_batch_size=self.batch_size, generator=self._generator())
+        except torch.OutOfMemoryError:
+            self.context = (x_context, y_context)
+        if self.context is not None:
+            self.model.clear()
+            torch.cuda.empty_cache()
+        return self
+
+    def _forward(self, frames: List[DataFrame]):
+        x_query = self._table(frames)
+        with torch.inference_mode(), self._inference():
+            if self.context is None:
+                return self.model.predict(x_query)
+            return self.model(*self.context, x_query, num_estimators=self.num_estimators,
+                              estimator_batch_size=self.batch_size, generator=self._generator())
+
+    def predict_proba(self, frames: List[DataFrame]) -> np.ndarray:
+        import sdm
+        out = self._forward(frames)
+        probs = np.zeros((len(frames[0]), self.n_classes), dtype=np.float32)
+        probs[:, [int(label) for label in out.columns[sdm.Stype.numerical]]] = out.numerical.float().cpu().numpy()
+        return probs
+
+
+class MMViewKumoTabular(MMView):
+    TABULAR_MODEL = KumoTabular
+
+    def fit_views(self, x: DataFrame, y: Series):
+        frames = []
+        for model in self.views:
+            model.fit_preprocessor(x_train=x.copy(), y_train=y.copy())
+            frame, y_train = model.transform_preprocessor(x=x.copy(), y=y.copy(),
+                                                          train_embeddings=model._train_embeddings)
+            model._train_embeddings = {}
+            frames.append(frame)
+        inner = self.views[0]
+        self.estimator = ViewsKumoEstimator(task="classification" if self.is_cls else "regression", size=inner.SIZE,
+                                       num_estimators=inner.NUM_ESTIMATORS, n_classes=inner.d_output,
+                                       device=self.device)
+        self.estimator.fit(frames, y_train)
+
+    def predict(self, x: DataFrame) -> np.ndarray:
+        frames = [model.transform_preprocessor(x=x.copy(), y=None)[0] for model in self.views]
+        if not self.is_cls:
+            return self.estimator.predict(frames)
+        probs = self.estimator.predict_proba(frames)
+        return probs[:, 1] if self.views[0].d_output == 2 else probs
+
+
+MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular]
