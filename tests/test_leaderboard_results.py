@@ -11,8 +11,7 @@ from multabench.benchmark.collect import RESULT_COLUMNS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.leaderboard.elo import RESULTS_DIR
-from multabench.leaderboard.export import (ENCODING_DIRS, LARGE_LIGHTTAR_LEGACY, MISSING_REASONS, PREFIXES, TFIDF,
-                                           encoding_datasets)
+from multabench.leaderboard.export import (ENCODING_DIRS, MISSING_REASONS, PREFIXES, TFIDF, encoding_datasets)
 from multabench.result_keys import RUN_KEY, ResultKey, RunStatus
 from multabench.utils.hardware import CPU_RUN_HARDWARE, GPU_RUN_HARDWARE
 
@@ -52,13 +51,12 @@ def test_every_dataset_has_every_fold_once(runs):
 
 
 def test_each_dataset_uses_the_encoders_of_its_columns(runs):
-    """Small or large, frozen, -tar, -lighttar or -lighttar-legacy for the image column and a text-only dataset's text,
+    """Small or large, frozen, -tar, or -lighttar for the image column and a text-only dataset's text,
     or TF-IDF; image datasets' text stays frozen."""
     name, df, encoding = runs
     embeds_text = MODELS[name].USE_TEXT_EMBEDDINGS
     size = "large" if encoding.startswith("large") else "small"
-    suffixes = {"lighttar": "-lighttar", "large-lighttar": "-lighttar", LARGE_LIGHTTAR_LEGACY: "-lighttar-legacy"}
-    tar = suffixes.get(encoding, "-tar" if encoding.endswith("tar") else "")
+    tar = "-lighttar" if encoding.endswith("lighttar") else "-tar" if encoding.endswith("tar") else ""
     for dataset, encoders in df.groupby(ResultKey.DATASET)[[ResultKey.TEXT_ENCODER, ResultKey.IMAGE_ENCODER]]:
         modality = dataset_modality(MulTaBenchDatasetID[dataset])
         text_tar = tar if modality == Modality.TEXT else ""

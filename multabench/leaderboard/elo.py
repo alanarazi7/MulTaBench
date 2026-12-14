@@ -32,8 +32,6 @@ CASE_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_case")
 LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lighttar")
 # Runs with LightTAR 0.2.2's gated features of each text or image column, from frozen e5-large or DINOv3-large.
 LARGE_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar")
-# Runs with each text or image column projected by LightTAR 0.1.0 from frozen e5-large or DINOv3-large.
-LARGE_LIGHTTAR_LEGACY_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar_legacy")
 ANCHOR = "RandomForest"
 INIT = 1000
 
