@@ -13,8 +13,6 @@ TabPFN's whole default ensemble (estimator count, configurations, seeds, feature
 its view, then averages all estimators' predictions, as TabPFN does.
 """
 import copy
-import os
-from os.path import join
 from typing import Dict, List, Optional, Tuple
 
 import torch
@@ -27,10 +25,8 @@ from multabench.datasets.all_datasets import Modality, dataset_modality
 from multabench.embeddings.hub import CachedEmbeddings, read_embeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.constants import ImageEncoder, TextEncoder
-from multabench.interfaces.mmview_caches import K, N_VIEWS, MMViewCache, cache_path
+from multabench.interfaces.mmview_caches import K, N_VIEWS, MMViewCache, download_mmview_cache
 
-# Runs read MMView's caches from here, in the Hub's layout: <dir>/embeddings-<cache>/<dataset>/...
-CACHE_DIR_ENV = "MULTABENCH_MMVIEW_CACHES"
 # A run's frozen encoder sets MMView's: (its layer cache, its adapter cache).
 CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW),
           TextEncoder.E5_LARGE: (MMViewCache.E5_LARGE_LAYERS, MMViewCache.E5_LARGE_MMVIEW),
@@ -71,7 +67,7 @@ class MMView(TabularModel):
         if hasattr(cls, "TABULAR_MODEL"):
             model = cls.TABULAR_MODEL
             cls.MODEL_NAME, cls.SHORT_NAME = f"MMView-{model.MODEL_NAME}", f"mmview{model.SHORT_NAME}"
-            cls.NEEDS_GPU, cls.ENV, cls.REQUIRED_ENV = model.NEEDS_GPU, model.ENV, (*model.REQUIRED_ENV, CACHE_DIR_ENV)
+            cls.NEEDS_GPU, cls.ENV, cls.REQUIRED_ENV = model.NEEDS_GPU, model.ENV, model.REQUIRED_ENV
 
     @classmethod
     def env_error(cls) -> Optional[str]:
@@ -125,7 +121,5 @@ class MMView(TabularModel):
         return models
 
     def _read(self, cache: MMViewCache, per_fold: bool = False) -> CachedEmbeddings:
-        if (data_dir := os.environ.get(CACHE_DIR_ENV)) is None:
-            raise ValueError(f"Set {CACHE_DIR_ENV} to the directory of MMView's caches")
         split = dict(size=self.size, fold=self.fold) if per_fold else {}
-        return read_embeddings(join(data_dir, cache_path(cache, self.dataset, **split)))
+        return read_embeddings(download_mmview_cache(cache, self.dataset, **split))

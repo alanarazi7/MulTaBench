@@ -3,7 +3,7 @@
 A layer cache holds a frozen encoder's last hidden states, once per dataset, (inputs, layers, hidden); an adapter cache
 K = 4 LoRA copies of the encoder, tuned per fold on the training rows as TAR tunes one, with packed cached LoRA
 (finetune/packed_lora.py), (inputs, K, hidden), and the copies in adapters.pt. Both are keyed as the frozen encoder's
-own cache and laid out as the Hub's caches, under <output_dir>/embeddings-<cache>/, where MMView's runs read them.
+own cache, under <output_dir>/embeddings-<cache>/, and uploaded to the Hub as the other caches, where runs read them.
 """
 import argparse
 import os
@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 import torch
+from huggingface_hub import snapshot_download
 from pandas import DataFrame, Series
 from sklearn.preprocessing import LabelEncoder
 from transformers import AutoImageProcessor, AutoTokenizer
@@ -29,9 +30,11 @@ from multabench.benchmark.sweep import write_jobs_file
 from multabench.constants import SEED
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
 from multabench.datasets.objects import MultimodalDataset
+from multabench.datasets.revisions import revision
 from multabench.embeddings.compute import _embed_images_in_chunks, _features, _load_frozen
-from multabench.embeddings.hub import (META_JSON, embeddings_dir, embeds_dataset, encoder_inputs, encoder_spec,
-                                       input_values, is_tuned, write_embeddings)
+from multabench.embeddings.hub import (EMBEDDINGS_NPZ, META_JSON, embeddings_dir, embeddings_repo_id, embeds_dataset,
+                                       encoder_inputs, encoder_spec, input_values, is_tuned, repo_name,
+                                       write_embeddings)
 from multabench.embeddings.jobs import EmbeddingJob
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 from multabench.encoders.dino.constants import DINO_LORA, LORA_IMAGE_TARGET_MODULES
@@ -48,6 +51,8 @@ from multabench.utils.timing import embedding_step, pop_embedding_seconds
 from multabench.utils.warnings import suppress_channel_dimension_warning
 
 N_VIEWS = 8
+# If set, runs read the caches from this directory, in --output_dir's layout, instead of the Hub.
+CACHE_DIR_ENV = "MULTABENCH_MMVIEW_CACHES"
 # Views read from the adapter copies; the other N_VIEWS - K read the frozen layers.
 K = 4
 # Copy k is TAR's fine-tune with seed SEED + k, so copy 0 is TAR's own.
@@ -81,7 +86,18 @@ LAYERS = {MMViewCache.E5_SMALL_LAYERS: tuple(range(12, 4, -1)), MMViewCache.E5_L
 
 def cache_path(cache: MMViewCache, dataset: MulTaBenchDatasetID, size: Optional[Size] = None,
                fold: Optional[int] = None) -> str:
-    return join(f"embeddings-{cache}", embeddings_dir(dataset, size=size, fold=fold))
+    return join(repo_name(cache), embeddings_dir(dataset, size=size, fold=fold))
+
+
+def download_mmview_cache(cache: MMViewCache, dataset: MulTaBenchDatasetID, size: Optional[Size] = None,
+                          fold: Optional[int] = None, files: Tuple[str, ...] = (EMBEDDINGS_NPZ, META_JSON)) -> str:
+    """The directory of one cache: under CACHE_DIR_ENV if set, else from the Hub at its pinned revision."""
+    if (local := os.environ.get(CACHE_DIR_ENV)) is not None:
+        return join(local, cache_path(cache, dataset, size=size, fold=fold))
+    path_in_repo, repo_id = embeddings_dir(dataset, size=size, fold=fold), embeddings_repo_id(cache)
+    root = snapshot_download(repo_id=repo_id, repo_type="dataset", revision=revision(repo_id),
+                             allow_patterns=[f"{path_in_repo}/{f}" for f in files])
+    return join(root, path_in_repo)
 
 
 class Adapters:
@@ -244,7 +260,7 @@ def list_mmview_jobs(caches=tuple(MMViewCache), datasets=tuple(MulTaBenchDataset
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build one MMView cache, or with --jobs_file, list the missing ones.")
+    parser = argparse.ArgumentParser(description="Build one MMView cache, list the missing ones, or upload them.")
     parser.add_argument('--cache', type=MMViewCache, choices=list(MMViewCache))
     parser.add_argument('--dataset_name', type=str, choices=[d.name for d in MulTaBenchDatasetID])
     parser.add_argument('--fold', type=int, default=None, choices=range(SPLITS), help="for an adapter cache")
@@ -252,9 +268,15 @@ if __name__ == "__main__":
     parser.add_argument('--output_dir', type=str, default='mmview_caches')
     parser.add_argument('--jobs_file', type=str, default=None, help="write every missing cache's command here")
     parser.add_argument('--device', type=str, default=None)
+    parser.add_argument('--upload', action='store_true', default=False,
+                        help="upload --output_dir to one Hugging Face dataset repo per cache, instead of computing")
     args = parser.parse_args()
 
     output_dir = os.path.abspath(args.output_dir)
+    if args.upload:
+        from multabench.embeddings.embed_sweep import upload
+        upload(output_dir, list(MMViewCache))
+        sys.exit(0)
     if args.jobs_file:
         jobs = [j for j in list_mmview_jobs(size=args.size) if not os.path.exists(join(output_dir, j.path, META_JSON))]
         write_jobs_file(jobs, path=args.jobs_file, python=sys.executable, output_dir=output_dir)
