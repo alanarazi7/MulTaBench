@@ -73,7 +73,8 @@ tokens after its final norm, as `dino-<size>`. `e5-<size>-mmview` and `dino-<siz
 datasets TAR tunes: 4 LoRA copies of the encoder, each TAR's fine-tune with seed 42 + k, trained together by packed
 cached LoRA (`multabench/finetune/packed_lora.py`), with `(inputs, 4, hidden)` embeddings and the copies in
 `adapters.pt`. They are built apart from the other caches, by `multabench/interfaces/mmview_caches.py` (`--jobs_file`
-lists the missing ones), and are not on the Hub: point `MULTABENCH_MMVIEW_CACHES` at its output directory.
+lists the missing ones, `--upload` uploads them), and runs read them from the Hub, or from the directory
+`MULTABENCH_MMVIEW_CACHES` names.
 
 `load_embeddings` returns the embeddings aligned with `load_split`'s rows:
 

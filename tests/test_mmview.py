@@ -9,9 +9,10 @@ from multabench.embeddings.hub import CACHED_ENCODERS, encoder_inputs, is_tuned
 from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
-from multabench.interfaces.mmview import CACHE_DIR_ENV, view_slot
+from multabench.interfaces.mmview import view_slot
 from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular
-from multabench.interfaces.mmview_caches import ENCODERS, LAYERS, SEEDS, MMViewCache, list_mmview_jobs
+from multabench.interfaces.mmview_caches import (CACHE_DIR_ENV, ENCODERS, LAYERS, SEEDS, MMViewCache,
+                                                 download_mmview_cache, list_mmview_jobs)
 
 TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
 CPU = torch.device("cpu")
@@ -37,9 +38,11 @@ def test_views_take_k_adapters_then_layers(k):
     assert [view_slot(v, k, False, 8) for v in range(8)][:k] == [(False, 0)] * k
 
 
-def test_runs_need_the_cache_directory(monkeypatch):
-    monkeypatch.delenv(CACHE_DIR_ENV, raising=False)
-    assert CACHE_DIR_ENV in MMViewKumoTabular.env_error()
+def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):
+    monkeypatch.setenv(CACHE_DIR_ENV, str(tmp_path))
+    path = download_mmview_cache(MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET, size="10k", fold=2)
+    assert path == str(tmp_path / "embeddings-e5-small-mmview" / TEXT_DATASET.value / "10k" / "fold_2")
+    assert CACHE_DIR_ENV not in MMViewKumoTabular.REQUIRED_ENV
 
 
 def _packed(kind):
