@@ -11,7 +11,8 @@ from multabench.benchmark.maintained import MAINTAINED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
-from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR, LARGE_RESULTS_DIR,
+from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_LEGACY_RESULTS_DIR,
+                                        LARGE_LIGHTTAR_RESULTS_DIR, LARGE_RESULTS_DIR,
                                         LARGE_TAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR,
                                         TFIDF_RESULTS_DIR, TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
@@ -25,19 +26,21 @@ TASKS = ["classification", "regression"]
 MODALITIES = [Modality.TEXT.value, Modality.IMAGE.value]
 ENCODING, ENTRY = "encoding", "entry"
 # How a model reads text and images: small or large encoders, frozen or fine-tuned (TAR), TF-IDF, TILE's or CASE's
-# row-aware embeddings, LightTAR's target-aware features (0.2.0) or its legacy projection of frozen large layers
-# (0.1.0), or end-to-end on raw text.
+# row-aware embeddings, LightTAR's gated target-aware features (0.2.2) on small or large encoders, its legacy
+# projection of frozen large layers (0.1.0), or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
-             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L Legacy"}
+             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L",
+             "large-lighttar-legacy": "LightTAR-L Legacy"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
                  "large-tar": LARGE_TAR_RESULTS_DIR, "tfidf": TFIDF_RESULTS_DIR, "tile": TILE_RESULTS_DIR,
                  "case": CASE_RESULTS_DIR, "lighttar": LIGHTTAR_RESULTS_DIR,
-                 "large-lighttar": LARGE_LIGHTTAR_RESULTS_DIR}
+                 "large-lighttar": LARGE_LIGHTTAR_RESULTS_DIR,
+                 "large-lighttar-legacy": LARGE_LIGHTTAR_LEGACY_RESULTS_DIR}
 END_TO_END = "end-to-end"
 # Encoders cached per fold, whose cost is looked up by the run's fold.
 PER_FOLD_ENCODERS = [str(e) for e in CACHED_ENCODERS if is_tuned(e)]
-TFIDF, TILE, CASE, LARGE_LIGHTTAR = "tfidf", "tile", "case", "large-lighttar"
+TFIDF, TILE, CASE, LARGE_LIGHTTAR_LEGACY = "tfidf", "tile", "case", "large-lighttar-legacy"
 # An interface's runs name the model it wraps after its prefix.
 PREFIXES = {TILE: "TILE-", CASE: "CASE-"}
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
@@ -47,7 +50,7 @@ FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
 # or for a model outside MAINTAINED_MODELS, Frozen-S only.
 MISSING_REASONS = {
-    (LARGE_LIGHTTAR, "TabM", "MUL_TEXT_MELBOURNE_AIRBNB"): "TabM predicts NaN on one fold",
+    (LARGE_LIGHTTAR_LEGACY, "TabM", "MUL_TEXT_MELBOURNE_AIRBNB"): "TabM predicts NaN on one fold",
 }
 
 
@@ -264,10 +267,12 @@ if __name__ == "__main__":
     parser.add_argument('--case_results_dir', type=str, default=CASE_RESULTS_DIR)
     parser.add_argument('--lighttar_results_dir', type=str, default=LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--large_lighttar_results_dir', type=str, default=LARGE_LIGHTTAR_RESULTS_DIR)
+    parser.add_argument('--large_lighttar_legacy_results_dir', type=str, default=LARGE_LIGHTTAR_LEGACY_RESULTS_DIR)
     parser.add_argument('--n_jobs', type=int, default=-1, help="processes computing the boards; -1 for every CPU")
     args = parser.parse_args()
     export(args.out_dir, {"frozen": args.results_dir, "tar": args.tar_results_dir, "large": args.large_results_dir,
                           "large-tar": args.large_tar_results_dir, "tfidf": args.tfidf_results_dir,
                           "tile": args.tile_results_dir, "case": args.case_results_dir,
                           "lighttar": args.lighttar_results_dir,
-                          "large-lighttar": args.large_lighttar_results_dir}, n_jobs=args.n_jobs)
+                          "large-lighttar": args.large_lighttar_results_dir,
+                          "large-lighttar-legacy": args.large_lighttar_legacy_results_dir}, n_jobs=args.n_jobs)
