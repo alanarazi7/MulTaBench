@@ -15,6 +15,7 @@ BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (Frozen-L),
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.088775,0.003829,0.911225,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.083359,0.003475,0.916641,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.079297,0.004471,0.920703,6,10000.0
+BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.0821,0.003741,0.9179,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.079892,0.005294,0.920108,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.081525,0.003117,0.918475,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,ConTextTab,ConTextTab,end-to-end,roc_auc,0.094719,0.003129,0.905281,6,10000.0
@@ -162,6 +163,7 @@ BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (Frozen-L),Causilo 
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.193885,0.005956,0.806115,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.159003,0.005193,0.840997,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.152998,0.003404,0.847002,6,6000.0
+BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.193158,0.005437,0.806842,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.192321,0.013182,0.807679,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.207641,0.019786,0.792359,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,ConTextTab,ConTextTab,end-to-end,roc_auc,0.25616,0.009628,0.74384,6,6000.0
@@ -309,6 +311,7 @@ BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (Frozen-L),Caus
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.123469,0.009955,0.876531,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.124199,0.013667,0.875801,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.140982,0.015105,0.859018,6,3468.0
+BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.126847,0.018741,0.873153,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.16658,0.036058,0.83342,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.173252,0.020511,0.826748,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,ConTextTab,ConTextTab,end-to-end,roc_auc,0.238045,0.012386,0.761955,6,3468.0
@@ -456,6 +459,7 @@ BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (Frozen-L),
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.076881,0.008699,0.923119,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.070935,0.007349,0.929065,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.069057,0.01428,0.930943,6,291.0
+BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.073821,0.008872,0.926179,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.074695,0.023587,0.925305,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.06972,0.011632,0.93028,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,ConTextTab,ConTextTab,end-to-end,roc_auc,0.086042,0.010494,0.913958,6,291.0
@@ -603,6 +607,7 @@ BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (Frozen-L)
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.314567,0.018669,0.685433,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.315305,0.014859,0.684695,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.309695,0.02624,0.690305,6,1003.0
+BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.315232,0.015431,0.684768,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.313391,0.022446,0.686609,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.325274,0.023518,0.674726,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,ConTextTab,ConTextTab,end-to-end,roc_auc,0.321502,0.019702,0.678498,6,1003.0
@@ -757,6 +762,7 @@ BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (Frozen-L),C
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.005171,0.000497,0.994829,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.004639,0.000455,0.995361,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.00467,0.000375,0.99533,6,10000.0
+BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.004926,0.000341,0.995074,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.005944,0.000225,0.994056,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.005689,0.00042,0.994311,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.005046,0.000519,0.994954,6,10000.0
@@ -976,6 +982,7 @@ BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (Frozen-L),Causil
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.030762,0.004269,0.969238,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.027435,0.003927,0.972565,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.027042,0.004131,0.972958,6,8484.0
+BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.028038,0.003111,0.971962,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.043865,0.011217,0.956135,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.045148,0.008344,0.954852,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.046193,0.006482,0.953807,6,8484.0
@@ -1195,6 +1202,7 @@ BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (Frozen-L),Causilo 
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.123786,0.021677,0.876214,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.11947,0.010249,0.88053,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.106133,0.008303,0.893867,6,534.0
+BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.124677,0.015808,0.875323,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.113434,0.010988,0.886566,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.135226,0.013329,0.864774,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.138851,0.028072,0.861149,6,534.0
@@ -1414,6 +1422,7 @@ BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (Frozen-L),Causilo
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.144758,0.004733,0.855242,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.045241,0.005252,0.954759,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.03929,0.003545,0.96071,6,10000.0
+BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.068486,0.005105,0.931514,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.059401,0.006292,0.940599,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.059047,0.005022,0.940953,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.27558,0.009339,0.72442,6,10000.0
@@ -1633,6 +1642,7 @@ BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (Frozen-L),Cau
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.233124,0.004578,0.766876,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.217203,0.005586,0.782797,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.205375,0.005422,0.794625,6,10000.0
+BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.224237,0.005442,0.775763,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.216781,0.005136,0.783219,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.234513,0.007204,0.765487,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.268458,0.00565,0.731542,6,10000.0
@@ -1852,6 +1862,7 @@ BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (Frozen-L),Causilo
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,roc_auc,0.377496,0.016382,0.622504,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,roc_auc,0.379552,0.025276,0.620448,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,roc_auc,0.381632,0.029477,0.618368,6,3232.0
+BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,roc_auc,0.370797,0.017816,0.629203,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,roc_auc,0.376683,0.015408,0.623317,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,roc_auc,0.383405,0.015532,0.616595,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,roc_auc,0.374618,0.011048,0.625382,6,3232.0
@@ -2064,6 +2075,7 @@ MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (Frozen-L),Causilo 1.5
 MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.697835,0.018305,-0.697835,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.670844,0.017437,-0.670844,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.621886,0.017518,-0.621886,6,1131.0
+MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.640557,0.018675,-0.640557,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.6394,0.040177,-0.6394,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.659622,0.031697,-0.659622,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.787193,0.024966,-0.787193,6,1131.0
@@ -2211,6 +2223,7 @@ MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (Frozen-L),Causilo 1.5,
 MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.683701,0.006334,-0.683701,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.628413,0.00399,-0.628413,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.629185,0.002878,-0.629185,6,10000.0
+MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.635798,0.005387,-0.635798,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.640717,0.001403,-0.640717,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.63371,0.006157,-0.63371,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.707598,0.005789,-0.707598,6,10000.0
@@ -2358,6 +2371,7 @@ MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (Frozen-L),Causi
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.073519,0.034319,-1.073519,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.117066,0.042954,-1.117066,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.100644,0.028117,-1.100644,6,638.0
+MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.144847,0.046397,-1.144847,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.282087,0.29638,-1.282087,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.355069,0.175486,-1.355069,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,1.384185,0.056038,-1.384185,6,638.0
@@ -2505,6 +2519,7 @@ MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (Frozen-L),Causi
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.39702,0.028917,-1.39702,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.404632,0.02506,-1.404632,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.408386,0.03381,-1.408386,6,400.0
+MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.403647,0.030655,-1.403647,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.412553,0.03373,-1.412553,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.474482,0.064484,-1.474482,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,1.445897,0.064996,-1.445897,6,400.0
@@ -2652,6 +2667,7 @@ MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (Frozen-L),Causilo
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.271025,0.00697,-0.271025,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.258112,0.005707,-0.258112,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.250137,0.007006,-0.250137,6,8300.0
+MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.259323,0.005924,-0.259323,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.276003,0.020951,-0.276003,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.290633,0.011273,-0.290633,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.318434,0.007887,-0.318434,6,8300.0
@@ -2799,6 +2815,7 @@ MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (Frozen-L),C
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.410119,0.014151,-0.410119,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.357444,0.014869,-0.357444,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.304084,0.014239,-0.304084,6,4980.0
+MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.35883,0.011777,-0.35883,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.366738,0.031589,-0.366738,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.412708,0.045249,-0.412708,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.482928,0.012995,-0.482928,6,4980.0
@@ -2946,6 +2963,7 @@ MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (Frozen-L)
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.907116,0.030102,-0.907116,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.880352,0.020009,-0.880352,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.834779,0.020945,-0.834779,6,2854.0
+MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.945723,0.028827,-0.945723,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.034327,0.120792,-1.034327,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.115212,0.115494,-1.115212,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,1.220128,0.032302,-1.220128,6,2854.0
@@ -3093,6 +3111,7 @@ MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (Frozen-L),Causilo 1.
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.456258,0.005921,-0.456258,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.410111,0.029309,-0.410111,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.283683,0.008271,-0.283683,6,8388.0
+MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.428904,0.006721,-0.428904,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.473282,0.033325,-0.473282,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.59593,0.057104,-0.59593,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.843348,0.006487,-0.843348,6,8388.0
@@ -3240,6 +3259,7 @@ MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (Frozen-L),Caus
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.288345,0.003146,-0.288345,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.24138,0.006622,-0.24138,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.187547,0.004743,-0.187547,6,6880.0
+MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.231621,0.001796,-0.231621,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.191371,0.011995,-0.191371,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.257709,0.018509,-0.257709,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.383313,0.005567,-0.383313,6,6880.0
@@ -3387,6 +3407,7 @@ MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (Frozen-L),Causilo
 MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.227605,0.019977,-0.227605,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.213205,0.019795,-0.213205,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.201027,0.018384,-0.201027,6,4060.0
+MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.219271,0.018865,-0.219271,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.25356,0.042167,-0.25356,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.282707,0.025059,-0.282707,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.291921,0.021297,-0.291921,6,4060.0
@@ -3534,6 +3555,7 @@ MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (Frozen-L),C
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.492332,0.017645,-0.492332,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.485553,0.02337,-0.485553,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.470983,0.02956,-0.470983,6,1094.0
+MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.475927,0.031122,-0.475927,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.468772,0.041499,-0.468772,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.506565,0.063859,-0.506565,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.532177,0.027625,-0.532177,6,1094.0
@@ -3681,6 +3703,7 @@ MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (Frozen-L),Causilo 1.5
 MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.220046,0.004012,-1.220046,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.202354,0.007041,-1.202354,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.125177,0.007115,-1.125177,6,9768.0
+MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.195205,0.004628,-1.195205,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.110213,0.007446,-1.110213,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.205924,0.012213,-1.205924,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,1.413453,0.014389,-1.413453,6,9768.0
@@ -3828,6 +3851,7 @@ MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (Frozen-L),Ca
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.24314,0.034768,-1.24314,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.242922,0.03258,-1.242922,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.251175,0.028036,-1.251175,6,718.0
+MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.249172,0.036488,-1.249172,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.282436,0.03168,-1.282436,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.307715,0.044784,-1.307715,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,1.444188,0.054791,-1.444188,6,718.0
@@ -3975,6 +3999,7 @@ MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (Frozen-L),Caus
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.586064,0.019325,-0.586064,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.562008,0.019298,-0.562008,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.521587,0.017359,-0.521587,6,3214.0
+MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.560396,0.020119,-0.560396,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.495155,0.017788,-0.495155,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.580339,0.032661,-0.580339,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.849195,0.029627,-0.849195,6,3214.0
@@ -4122,6 +4147,7 @@ MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (Frozen-L),C
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.267716,0.014395,-0.267716,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.253888,0.016544,-0.253888,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.218983,0.014577,-0.218983,6,10000.0
+MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.246252,0.014258,-0.246252,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.271909,0.028457,-0.271909,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.307631,0.020141,-0.307631,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,ConTextTab,ConTextTab,end-to-end,log_loss,0.424028,0.012478,-0.424028,6,10000.0
@@ -4276,6 +4302,7 @@ MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (Frozen-
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.082375,0.007833,-0.082375,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.083663,0.007282,-0.083663,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.083822,0.008508,-0.083822,6,10000.0
+MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.082796,0.007469,-0.082796,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.083957,0.008164,-0.083957,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.084017,0.008449,-0.084017,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.081811,0.008515,-0.081811,6,10000.0
@@ -4495,6 +4522,7 @@ MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (Frozen-L),Cau
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.805798,0.008899,-0.805798,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.809539,0.01065,-0.809539,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.809414,0.007802,-0.809414,6,2645.0
+MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.803748,0.009485,-0.803748,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.803056,0.011154,-0.803056,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.813019,0.015923,-0.813019,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.814171,0.009662,-0.814171,6,2645.0
@@ -4714,6 +4742,7 @@ MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (Frozen-L),Causilo 
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.871774,0.018769,-0.871774,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.874083,0.01848,-0.874083,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.866475,0.018844,-0.866475,6,4939.0
+MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.87334,0.020115,-0.87334,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.861282,0.017812,-0.861282,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.879339,0.020015,-0.879339,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.885282,0.020665,-0.885282,6,4939.0
@@ -4933,6 +4962,7 @@ MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (Frozen-L),
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.514685,0.004037,-0.514685,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.519862,0.004169,-0.519862,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.520727,0.004739,-0.520727,6,10000.0
+MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.514449,0.004275,-0.514449,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.516098,0.004658,-0.516098,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.518877,0.004195,-0.518877,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.516378,0.003253,-0.516378,6,10000.0
@@ -5152,6 +5182,7 @@ MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (Frozen-L),C
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.117973,0.009455,-1.117973,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.049015,0.009577,-1.049015,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.045996,0.005825,-1.045996,6,10000.0
+MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.107241,0.011378,-1.107241,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.111378,0.01133,-1.111378,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.121779,0.013698,-1.121779,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,1.135337,0.009935,-1.135337,6,10000.0
@@ -5371,6 +5402,7 @@ MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (Frozen-L),Causil
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.882278,0.017719,-1.882278,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.877567,0.01218,-1.877567,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.87629,0.015131,-1.87629,6,1098.0
+MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.876958,0.015796,-1.876958,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.8807,0.024648,-1.8807,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.905701,0.03932,-1.905701,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,1.898382,0.01601,-1.898382,6,1098.0
@@ -5590,6 +5622,7 @@ MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (Frozen-L),Ca
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.363038,0.00871,-1.363038,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.368733,0.009731,-1.368733,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.365323,0.009947,-1.365323,6,10000.0
+MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.356623,0.009609,-1.356623,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.370301,0.016264,-1.370301,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.37645,0.012366,-1.37645,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,1.364713,0.008609,-1.364713,6,10000.0
@@ -5809,6 +5842,7 @@ MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (Frozen-L),Ca
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.587569,0.004188,-0.587569,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.535439,0.004673,-0.535439,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.53055,0.004882,-0.53055,6,10000.0
+MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.546342,0.004037,-0.546342,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.549526,0.00751,-0.549526,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.563655,0.004568,-0.563655,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.567036,0.003733,-0.567036,6,10000.0
@@ -6028,6 +6062,7 @@ MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (Frozen-L),Causil
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.144018,0.004081,-1.144018,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.132925,0.004908,-1.132925,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.127735,0.004921,-1.127735,6,10000.0
+MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.145333,0.003744,-1.145333,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.133924,0.004594,-1.133924,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.141335,0.004709,-1.141335,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,1.17069,0.006307,-1.17069,6,10000.0
@@ -6247,6 +6282,7 @@ MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (Frozen-L),Causi
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.35772,0.007197,-0.35772,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.347387,0.011314,-0.347387,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.340837,0.01228,-0.340837,6,3394.0
+MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.345666,0.009998,-0.345666,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.334966,0.010696,-0.334966,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.352592,0.011894,-0.352592,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.405564,0.015261,-0.405564,6,3394.0
@@ -6466,6 +6502,7 @@ MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (Frozen-L),Causilo 
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,1.404046,0.011668,-1.404046,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,1.396576,0.015108,-1.396576,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,1.326738,0.020145,-1.326738,6,10000.0
+MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,1.328563,0.018975,-1.328563,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,1.302989,0.02407,-1.302989,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,1.38463,0.016732,-1.38463,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,1.568965,0.018391,-1.568965,6,10000.0
@@ -6685,6 +6722,7 @@ MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (Frozen-L),Causilo 1.
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.154139,0.009166,-0.154139,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.146675,0.007498,-0.146675,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.145892,0.007776,-0.145892,6,10000.0
+MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.147007,0.007976,-0.147007,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.146766,0.010776,-0.146766,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.149165,0.007566,-0.149165,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.159434,0.008368,-0.159434,6,10000.0
@@ -6904,6 +6942,7 @@ MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (Frozen-L),Causilo 1.5
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.750848,0.017453,-0.750848,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.648958,0.01406,-0.648958,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.636902,0.013994,-0.636902,6,10000.0
+MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.705784,0.012845,-0.705784,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.651169,0.011654,-0.651169,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.679757,0.01086,-0.679757,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.914078,0.021298,-0.914078,6,10000.0
@@ -7123,6 +7162,7 @@ MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (Frozen-L),C
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,log_loss,0.648998,0.006187,-0.648998,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,log_loss,0.632642,0.005854,-0.632642,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,log_loss,0.616728,0.008824,-0.616728,6,10000.0
+MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,log_loss,0.632009,0.006829,-0.632009,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,log_loss,0.613879,0.009879,-0.613879,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,log_loss,0.636597,0.006982,-0.636597,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,log_loss,0.722276,0.006054,-0.722276,6,10000.0
@@ -7335,6 +7375,7 @@ REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.369952,0.010658,-0.369952,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.369483,0.010863,-0.369483,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.366401,0.011024,-0.366401,6,10000.0
+REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.369441,0.010818,-0.369441,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.366724,0.011437,-0.366724,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.369649,0.010933,-0.369649,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.395656,0.010805,-0.395656,6,10000.0
@@ -7482,6 +7523,7 @@ REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (Frozen-L),Causil
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.608671,0.023684,-0.608671,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.60898,0.022049,-0.60898,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.563212,0.019979,-0.563212,6,2326.0
+REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.588838,0.024662,-0.588838,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.565149,0.023916,-0.565149,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.610188,0.044977,-0.610188,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.672908,0.027067,-0.672908,6,2326.0
@@ -7629,6 +7671,7 @@ REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,3.000381,0.11224,-3.000381,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,2.824242,0.118671,-2.824242,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,2.681656,0.102154,-2.681656,6,10000.0
+REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,2.810208,0.113226,-2.810208,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,2.761365,0.099827,-2.761365,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,2.840928,0.116311,-2.840928,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,3.305507,0.11791,-3.305507,6,10000.0
@@ -7776,6 +7819,7 @@ REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.5,l
 REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,19009.040066,13872.557829,-19009.040066,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,19330.798077,14062.377197,-19330.798077,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,19254.778035,13922.681888,-19254.778035,6,10000.0
+REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,19307.460786,13760.679805,-19307.460786,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,18969.437744,14018.347057,-18969.437744,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,19007.616009,14154.359262,-19007.616009,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,23391.493165,13074.967727,-23391.493165,6,10000.0
@@ -7923,6 +7967,7 @@ REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (Frozen-L),Causil
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.081003,0.001414,-0.081003,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.082741,0.001496,-0.082741,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.082017,0.001843,-0.082017,6,10000.0
+REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.081751,0.001704,-0.081751,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.088183,0.00177,-0.088183,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.090323,0.003871,-0.090323,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.08938,0.001543,-0.08938,6,10000.0
@@ -8070,6 +8115,7 @@ REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.116835,0.003307,-0.116835,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.122247,0.002787,-0.122247,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.117344,0.003135,-0.117344,6,6554.0
+REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.12141,0.002724,-0.12141,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.138769,0.011995,-0.138769,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.148106,0.010009,-0.148106,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.153438,0.003147,-0.153438,6,6554.0
@@ -8217,6 +8263,7 @@ REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.5,l
 REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,4.27197,0.091572,-4.27197,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,4.27226,0.091932,-4.27226,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,4.276506,0.098248,-4.276506,6,10000.0
+REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,4.265016,0.094428,-4.265016,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,4.292626,0.110835,-4.292626,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,4.303193,0.092274,-4.303193,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,4.418822,0.087353,-4.418822,6,10000.0
@@ -8364,6 +8411,7 @@ REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.490775,0.0083,-0.490775,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.491714,0.008633,-0.491714,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.490559,0.007055,-0.490559,6,1092.0
+REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.492024,0.008578,-0.492024,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.491844,0.010762,-0.491844,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.49722,0.01057,-0.49722,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.500828,0.010006,-0.500828,6,1092.0
@@ -8511,6 +8559,7 @@ REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,1855.163843,464.904711,-1855.163843,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,2114.883555,751.175606,-2114.883555,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,2031.732564,391.929671,-2031.732564,6,267.0
+REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,1887.170405,524.535882,-1887.170405,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,1891.468868,603.71498,-1891.468868,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,1932.791548,538.502159,-1932.791548,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,2126.507724,383.261055,-2126.507724,6,267.0
@@ -8658,6 +8707,7 @@ REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (Frozen-L),Causi
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,416.705587,36.706329,-416.705587,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,416.517639,42.024624,-416.517639,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,420.340743,38.393011,-420.340743,6,646.0
+REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,413.655182,37.689194,-413.655182,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,420.562036,33.956961,-420.562036,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,417.64287,38.171811,-417.64287,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,446.421652,47.837633,-446.421652,6,646.0
@@ -8805,6 +8855,7 @@ REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (Frozen-L),Causilo
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.311914,0.002973,-0.311914,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.310548,0.003056,-0.310548,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.306636,0.003175,-0.306636,6,8376.0
+REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.308994,0.002984,-0.308994,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.306919,0.001894,-0.306919,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.311205,0.00394,-0.311205,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.327809,0.002952,-0.327809,6,8376.0
@@ -8952,6 +9003,7 @@ REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.5,la
 REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.052726,0.00382,-0.052726,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.047736,0.003904,-0.047736,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.048418,0.004132,-0.048418,6,364.0
+REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.043249,0.002776,-0.043249,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.053565,0.003451,-0.053565,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.046623,0.001219,-0.046623,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.054429,0.00312,-0.054429,6,364.0
@@ -9099,6 +9151,7 @@ REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.5,
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.087751,0.001692,-0.087751,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.088374,0.001347,-0.088374,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.086264,0.001659,-0.086264,6,9166.0
+REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.086419,0.001491,-0.086419,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.084937,0.002047,-0.084937,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.087421,0.001966,-0.087421,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.100498,0.001321,-0.100498,6,9166.0
@@ -9246,6 +9299,7 @@ REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,3021.670768,420.195779,-3021.670768,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,3074.512207,420.344156,-3074.512207,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,3062.042536,534.840055,-3062.042536,6,8246.0
+REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,3074.285658,458.77994,-3074.285658,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,3031.2239,454.582198,-3031.2239,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,3084.862068,431.794593,-3084.862068,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,3400.396765,400.99163,-3400.396765,6,8246.0
@@ -9393,6 +9447,7 @@ REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.575468,0.008882,-0.575468,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.581933,0.010438,-0.581933,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.567276,0.01066,-0.567276,6,10000.0
+REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.569168,0.006704,-0.569168,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.596653,0.020364,-0.596653,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.610537,0.009355,-0.610537,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.637971,0.009022,-0.637971,6,10000.0
@@ -9540,6 +9595,7 @@ REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-L),Caus
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.309732,0.027748,-0.309732,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.309581,0.028732,-0.309581,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.306434,0.02601,-0.306434,6,10000.0
+REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.308913,0.028798,-0.308913,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.317493,0.027557,-0.317493,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.312433,0.025819,-0.312433,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.348198,0.025104,-0.348198,6,10000.0
@@ -9687,6 +9743,7 @@ REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,151137.221838,5553.009197,-151137.221838,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,152175.68343,4552.750275,-152175.68343,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,147043.685394,3811.787634,-147043.685394,6,10000.0
+REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,150789.840272,5316.726412,-150789.840272,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,149609.77685,4922.277961,-149609.77685,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,158381.377558,7162.968788,-158381.377558,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,166649.223066,3803.54615,-166649.223066,6,10000.0
@@ -9834,6 +9891,7 @@ REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (Frozen-L),Caus
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.845396,0.042381,-0.845396,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.839759,0.039064,-0.839759,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.821201,0.045093,-0.821201,6,798.0
+REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.839096,0.040915,-0.839096,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.814726,0.052698,-0.814726,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.860686,0.042615,-0.860686,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.925544,0.033472,-0.925544,6,798.0
@@ -9981,6 +10039,7 @@ REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.281659,0.071421,-0.281659,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.282714,0.071899,-0.282714,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.279985,0.083047,-0.279985,6,840.0
+REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.285834,0.070233,-0.285834,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.324516,0.062592,-0.324516,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.300236,0.056452,-0.300236,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.312135,0.072592,-0.312135,6,840.0
@@ -10128,6 +10187,7 @@ REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (Frozen-L),Causilo 1
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.415485,0.006849,-0.415485,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.416172,0.005517,-0.416172,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.401906,0.007717,-0.401906,6,8897.0
+REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.412376,0.007606,-0.412376,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.436172,0.021674,-0.436172,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.452154,0.025336,-0.452154,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,ConTextTab,ConTextTab,end-to-end,root_mean_squared_error,0.489086,0.006913,-0.489086,6,8897.0
@@ -10282,6 +10342,7 @@ REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,48.647038,5.481159,-48.647038,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,48.599006,5.462369,-48.599006,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,48.477192,5.298883,-48.477192,6,2546.0
+REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,48.500476,5.531338,-48.500476,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,48.343876,5.399621,-48.343876,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,49.261009,6.038969,-49.261009,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,48.900491,5.419136,-48.900491,6,2546.0
@@ -10501,6 +10562,7 @@ REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.390679,0.005515,-0.390679,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.396769,0.004184,-0.396769,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.396303,0.005043,-0.396303,6,9594.0
+REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.387975,0.005313,-0.387975,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.392297,0.007242,-0.392297,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.401682,0.006931,-0.401682,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.401166,0.006244,-0.401166,6,9594.0
@@ -10720,6 +10782,7 @@ REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.5,l
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,14.401843,3.622178,-14.401843,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,14.220221,3.501743,-14.220221,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,14.421216,3.468995,-14.421216,6,3390.0
+REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,14.097734,3.868533,-14.097734,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,14.646855,3.686472,-14.646855,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,14.924008,3.834497,-14.924008,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,15.413937,3.493436,-15.413937,6,3390.0
@@ -10939,6 +11002,7 @@ REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.5,larg
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.20333,0.007011,-0.20333,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.206441,0.00615,-0.206441,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.202738,0.005722,-0.202738,6,3326.0
+REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.200432,0.006773,-0.200432,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.199679,0.005647,-0.199679,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.213194,0.006872,-0.213194,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.209633,0.006326,-0.209633,6,3326.0
@@ -11158,6 +11222,7 @@ REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.768123,0.030511,-0.768123,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.681182,0.029934,-0.681182,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.68076,0.023666,-0.68076,6,3150.0
+REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.737877,0.019661,-0.737877,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.744593,0.02047,-0.744593,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.761443,0.017931,-0.761443,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.759987,0.018664,-0.759987,6,3150.0
@@ -11377,6 +11442,7 @@ REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (Frozen-L),C
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.402416,0.011003,-0.402416,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.434014,0.015358,-0.434014,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.421676,0.030519,-0.421676,6,1197.0
+REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.400907,0.010908,-0.400907,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.402127,0.010663,-0.402127,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.400467,0.010289,-0.400467,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.406046,0.008584,-0.406046,6,1197.0
@@ -11596,6 +11662,7 @@ REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,8702.790717,335.283885,-8702.790717,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,8701.799639,310.050297,-8701.799639,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,8694.381088,327.268781,-8694.381088,6,10000.0
+REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,8705.393293,346.594417,-8705.393293,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,8697.370239,333.261443,-8697.370239,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,8696.508202,328.97931,-8696.508202,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,8713.786666,351.984577,-8713.786666,6,10000.0
@@ -11815,6 +11882,7 @@ REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (Frozen-L),Causilo
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.524266,0.013551,-0.524266,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.511354,0.013223,-0.511354,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.505186,0.012497,-0.505186,6,10000.0
+REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.511166,0.012103,-0.511166,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.514542,0.012109,-0.514542,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.532481,0.009148,-0.532481,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.545487,0.015723,-0.545487,6,10000.0
@@ -12034,6 +12102,7 @@ REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (Frozen-L),Causilo
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,2671.406072,404.846505,-2671.406072,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,2685.580656,401.232586,-2685.580656,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,2673.843037,413.928936,-2673.843037,6,6152.0
+REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,2642.118186,454.882193,-2642.118186,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,2663.210369,405.714985,-2663.210369,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,2635.537604,447.187257,-2635.537604,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,2698.651687,419.221433,-2698.651687,6,6152.0
@@ -12253,6 +12322,7 @@ REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 1
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.907658,0.02141,-0.907658,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.933472,0.029435,-0.933472,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.925004,0.032536,-0.925004,6,2737.0
+REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.908908,0.022896,-0.908908,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.912091,0.023462,-0.912091,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.912417,0.026192,-0.912417,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.912396,0.019609,-0.912396,6,2737.0
@@ -12472,6 +12542,7 @@ REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.5
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.721667,0.015522,-0.721667,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.665388,0.018532,-0.665388,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.657283,0.020445,-0.657283,6,4772.0
+REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.704875,0.017046,-0.704875,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.686698,0.018534,-0.686698,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.724336,0.019187,-0.724336,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.771769,0.012252,-0.771769,6,4772.0
@@ -12691,6 +12762,7 @@ REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1.
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,18.208437,1.734169,-18.208437,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,18.081568,1.774554,-18.081568,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,18.010632,1.757004,-18.010632,6,10000.0
+REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,17.881959,1.721212,-17.881959,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,18.093265,1.823402,-18.093265,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,18.204449,1.742827,-18.204449,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,18.295056,1.617948,-18.295056,6,10000.0
@@ -12910,6 +12982,7 @@ REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (Frozen-L),Causi
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,818506.838309,134169.810752,-818506.838309,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,815432.977985,133378.934681,-815432.977985,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,829481.449027,123819.970692,-829481.449027,6,10000.0
+REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,775691.574611,123090.673091,-775691.574611,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,800285.35005,126305.387612,-800285.35005,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,795123.089554,126603.888896,-795123.089554,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,831958.278167,136665.845352,-831958.278167,6,10000.0
@@ -13129,6 +13202,7 @@ REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,21304.458714,2132.587323,-21304.458714,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,21573.159304,2075.314435,-21573.159304,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,21164.472495,2107.210102,-21164.472495,6,5357.0
+REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,21209.904284,2164.144885,-21209.904284,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,21091.738681,2089.507618,-21091.738681,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,20969.460096,2137.477302,-20969.460096,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,21125.866203,2114.266614,-21125.866203,6,5357.0
@@ -13348,6 +13422,7 @@ REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,11161.449452,498.918789,-11161.449452,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,11646.924248,448.324667,-11646.924248,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,11764.718312,483.307997,-11764.718312,6,10000.0
+REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,11164.171734,579.527016,-11164.171734,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,11126.190386,640.557295,-11126.190386,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,11141.527879,603.239979,-11141.527879,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,11463.78054,505.56989,-11463.78054,6,10000.0
@@ -13567,6 +13642,7 @@ REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 1
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,1.048543,0.229736,-1.048543,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,1.103035,0.24221,-1.103035,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,1.098662,0.243554,-1.098662,6,10000.0
+REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,1.058805,0.230021,-1.058805,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,1.048061,0.230155,-1.048061,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,1.066652,0.224553,-1.066652,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,1.170817,0.276962,-1.170817,6,10000.0
@@ -13786,6 +13862,7 @@ REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (Frozen-L),Causilo 
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,718.045941,112.66797,-718.045941,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,678.85045,135.137452,-678.85045,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,681.313813,124.287373,-681.313813,6,8380.0
+REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,687.561328,109.689272,-687.561328,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,720.390574,118.641317,-720.390574,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,697.467866,118.279158,-697.467866,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,740.047,112.332142,-740.047,6,8380.0
@@ -14005,6 +14082,7 @@ REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (Frozen-L),Caus
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,244.015184,66.251946,-244.015184,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,254.068134,67.229353,-254.068134,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,248.785917,75.447651,-248.785917,6,1498.0
+REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,252.150175,60.95047,-252.150175,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,247.980651,72.966354,-247.980651,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,261.294027,64.692911,-261.294027,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,255.98445,65.429658,-255.98445,6,1498.0
@@ -14224,6 +14302,7 @@ REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (Frozen-L),Causi
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.085707,0.002146,-0.085707,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.090771,0.003323,-0.090771,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.089607,0.003476,-0.089607,6,5767.0
+REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.085136,0.002233,-0.085136,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.086036,0.002052,-0.086036,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.085745,0.002011,-0.085745,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.085893,0.002317,-0.085893,6,5767.0
@@ -14443,6 +14522,7 @@ REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (Frozen-L),Causilo 
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (Frozen-S),Causilo 1.5,frozen,root_mean_squared_error,0.144411,0.004096,-0.144411,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (LightTAR),Causilo 1.5,lighttar,root_mean_squared_error,0.138333,0.002789,-0.138333,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (LightTAR-L),Causilo 1.5,large-lighttar,root_mean_squared_error,0.138435,0.00229,-0.138435,6,10000.0
+REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,root_mean_squared_error,0.139963,0.004469,-0.139963,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (TAR-L),Causilo 1.5,large-tar,root_mean_squared_error,0.148083,0.003876,-0.148083,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (TAR-S),Causilo 1.5,tar,root_mean_squared_error,0.143545,0.00392,-0.143545,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,Causilo 1.5 (TF-IDF),Causilo 1.5,tfidf,root_mean_squared_error,0.140375,0.003796,-0.140375,6,10000.0
