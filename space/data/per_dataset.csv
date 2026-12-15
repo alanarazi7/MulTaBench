@@ -87,6 +87,7 @@ BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (Frozen-L),TabFM,
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.089504,0.00369,0.910496,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.083849,0.003553,0.916151,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.079951,0.004348,0.920049,6,10000.0
+BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (MMView-S),TabFM,mmview,roc_auc,0.081581,0.00361,0.918419,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.080134,0.005054,0.919866,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabFM (TAR-S),TabFM,tar,roc_auc,0.081484,0.003195,0.918516,6,10000.0
 BIN_IMAGE_CELEB_ATTRACTIVENESS,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,roc_auc,0.090043,0.003969,0.909957,6,10000.0
@@ -235,6 +236,7 @@ BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (Frozen-L),TabFM,large,ro
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.193612,0.0053,0.806388,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.174142,0.007489,0.825858,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.169494,0.002145,0.830506,6,6000.0
+BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (MMView-S),TabFM,mmview,roc_auc,0.192097,0.006264,0.807903,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.193427,0.017394,0.806573,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabFM (TAR-S),TabFM,tar,roc_auc,0.212808,0.024885,0.787192,6,6000.0
 BIN_IMAGE_HATEFUL_MEME,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,roc_auc,0.21152,0.003301,0.78848,6,6000.0
@@ -383,6 +385,7 @@ BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (Frozen-L),TabFM,larg
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.103099,0.004859,0.896901,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.104012,0.004817,0.895988,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.131868,0.009899,0.868132,6,3468.0
+BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (MMView-S),TabFM,mmview,roc_auc,0.099971,0.007296,0.900029,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.151287,0.03574,0.848713,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabFM (TAR-S),TabFM,tar,roc_auc,0.138054,0.017764,0.861946,6,3468.0
 BIN_IMAGE_MAMMOGRAPHY_CMMD,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,roc_auc,0.189716,0.013599,0.810284,6,3468.0
@@ -531,6 +534,7 @@ BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (Frozen-L),TabFM,
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.07428,0.01117,0.92572,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.070482,0.010142,0.929518,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.066206,0.017093,0.933794,6,291.0
+BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (MMView-S),TabFM,mmview,roc_auc,0.065237,0.009883,0.934763,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.077917,0.017118,0.922083,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabFM (TAR-S),TabFM,tar,roc_auc,0.068618,0.009482,0.931382,6,291.0
 BIN_IMAGE_OASIS_ALZHEIMERS,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,roc_auc,0.07991,0.01338,0.92009,6,291.0
@@ -679,6 +683,7 @@ BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (Frozen-L),TabFM
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.318328,0.016987,0.681672,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.317905,0.014247,0.682095,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.318698,0.028259,0.681302,6,1003.0
+BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (MMView-S),TabFM,mmview,roc_auc,0.311548,0.014581,0.688452,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.320352,0.018151,0.679648,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabFM (TAR-S),TabFM,tar,roc_auc,0.328315,0.021056,0.671685,6,1003.0
 BIN_IMAGE_PINTEREST_POPULAR,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,roc_auc,0.311601,0.012236,0.688399,6,1003.0
@@ -870,6 +875,7 @@ BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (Frozen-L),TabFM,l
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.005203,0.000544,0.994797,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.005066,0.000327,0.994934,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.005151,0.000275,0.994849,6,10000.0
+BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.004935,0.000447,0.995065,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.005923,0.000329,0.994077,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.005707,0.000368,0.994293,6,10000.0
 BIN_TEXT_CALIFORNIA_PRICES,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.005173,0.000536,0.994827,6,10000.0
@@ -1090,6 +1096,7 @@ BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (Frozen-L),TabFM,large,
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.03303,0.004268,0.96697,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.029437,0.002983,0.970563,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.029602,0.003504,0.970398,6,8484.0
+BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.029446,0.003877,0.970554,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.049964,0.010184,0.950036,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.054192,0.009954,0.945808,6,8484.0
 BIN_TEXT_FAKE_JOB_POSTING,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.048995,0.007104,0.951005,6,8484.0
@@ -1310,6 +1317,7 @@ BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (Frozen-L),TabFM,large,ro
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.129766,0.024346,0.870234,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.126604,0.014476,0.873396,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.111595,0.009901,0.888405,6,534.0
+BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.123449,0.016968,0.876551,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.111243,0.010397,0.888757,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.13622,0.014926,0.86378,6,534.0
 BIN_TEXT_IMDB_GENRE,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.145919,0.032457,0.854081,6,534.0
@@ -1530,6 +1538,7 @@ BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (Frozen-L),TabFM,large,r
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.143049,0.005611,0.856951,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.045361,0.004941,0.954639,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.038962,0.003413,0.961038,6,10000.0
+BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.067218,0.005377,0.932782,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.05916,0.006236,0.94084,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.058427,0.004821,0.941573,6,10000.0
 BIN_TEXT_JIGSAW_TOXICITY,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.278844,0.01012,0.721156,6,10000.0
@@ -1750,6 +1759,7 @@ BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (Frozen-L),TabFM,lar
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.23249,0.004706,0.76751,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.217612,0.007051,0.782388,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.207371,0.006155,0.792629,6,10000.0
+BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.221814,0.005134,0.778186,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.216545,0.006206,0.783455,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.233919,0.007397,0.766081,6,10000.0
 BIN_TEXT_KICKSTARTER_FUNDING,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.266017,0.005527,0.733983,6,10000.0
@@ -1970,6 +1980,7 @@ BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (Frozen-L),TabFM,large,r
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,roc_auc,0.388413,0.018898,0.611587,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,roc_auc,0.384621,0.019774,0.615379,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,roc_auc,0.382121,0.019778,0.617879,6,3232.0
+BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (MMView-S),TabFM,mmview,roc_auc,0.376777,0.01999,0.623223,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,roc_auc,0.381463,0.014755,0.618537,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (TAR-S),TabFM,tar,roc_auc,0.389466,0.017291,0.610534,6,3232.0
 BIN_TEXT_OSHA_INJURY,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,roc_auc,0.379217,0.012944,0.620783,6,3232.0
@@ -2147,6 +2158,7 @@ MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (Frozen-L),TabFM,large,log_l
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.705746,0.021775,-0.705746,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.674979,0.015274,-0.674979,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.63356,0.024647,-0.63356,6,1131.0
+MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.638824,0.023367,-0.638824,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.657111,0.050509,-0.657111,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.690508,0.038336,-0.690508,6,1131.0
 MUL_IMAGE_CBIS_DDSM,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.697974,0.013612,-0.697974,6,1131.0
@@ -2295,6 +2307,7 @@ MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (Frozen-L),TabFM,large,log_lo
 MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.670472,0.010389,-0.670472,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.615865,0.003795,-0.615865,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.615871,0.00386,-0.615871,6,10000.0
+MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.621934,0.005638,-0.621934,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.646553,0.00324,-0.646553,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.639584,0.007083,-0.639584,6,10000.0
 MUL_IMAGE_CHEXPERT,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.699302,0.008474,-0.699302,6,10000.0
@@ -2443,6 +2456,7 @@ MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (Frozen-L),TabFM,large
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,1.091934,0.031315,-1.091934,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,1.202827,0.036786,-1.202827,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.144675,0.038754,-1.144675,6,638.0
+MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,1.148339,0.037951,-1.148339,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,1.353744,0.35457,-1.353744,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,1.445544,0.205337,-1.445544,6,638.0
 MUL_IMAGE_CSGO_SKIN_PRICE,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,1.162639,0.04945,-1.162639,6,638.0
@@ -2591,6 +2605,7 @@ MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (Frozen-L),TabFM,large
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,1.400516,0.032916,-1.400516,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,1.403627,0.028776,-1.403627,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.426487,0.04119,-1.426487,6,400.0
+MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,1.400581,0.03509,-1.400581,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,1.432182,0.043273,-1.432182,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,1.507103,0.087285,-1.507103,6,400.0
 MUL_IMAGE_FLOWER_BOUQUETS,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,1.419845,0.029512,-1.419845,6,400.0
@@ -2739,6 +2754,7 @@ MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (Frozen-L),TabFM,large,l
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.272384,0.008704,-0.272384,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.259419,0.008917,-0.259419,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.250853,0.009251,-0.250853,6,8300.0
+MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.252032,0.006846,-0.252032,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.281898,0.024902,-0.281898,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.296861,0.013721,-0.296861,6,8300.0
 MUL_IMAGE_GLAUCOMA_SMDG,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.277913,0.008285,-0.277913,6,8300.0
@@ -2887,6 +2903,7 @@ MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (Frozen-L),TabFM,l
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.416091,0.01598,-0.416091,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.360893,0.016635,-0.360893,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.306894,0.011243,-0.306894,6,4980.0
+MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.347386,0.011937,-0.347386,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.389148,0.040184,-0.389148,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.437791,0.05351,-0.437791,6,4980.0
 MUL_IMAGE_HAM10000_LESION,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.403765,0.014521,-0.403765,6,4980.0
@@ -3035,6 +3052,7 @@ MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (Frozen-L),TabFM
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.937824,0.027101,-0.937824,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.930128,0.02552,-0.930128,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.900305,0.026728,-0.900305,6,2854.0
+MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.959084,0.029528,-0.959084,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,1.106513,0.138705,-1.106513,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,1.166792,0.141061,-1.166792,6,2854.0
 MUL_IMAGE_HEARTHSTONE_CLASS,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,1.039604,0.021113,-1.039604,6,2854.0
@@ -3183,6 +3201,7 @@ MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (Frozen-L),TabFM,large,log_
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.437027,0.006663,-0.437027,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.415335,0.029628,-0.415335,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.276419,0.009404,-0.276419,6,8388.0
+MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.363316,0.005296,-0.363316,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.517725,0.03611,-0.517725,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.626914,0.062471,-0.626914,6,8388.0
 MUL_IMAGE_HUBMAP_HPA,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.5471,0.014429,-0.5471,6,8388.0
@@ -3331,6 +3350,7 @@ MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (Frozen-L),TabFM,larg
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.288006,0.00561,-0.288006,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.241327,0.00689,-0.241327,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.186328,0.003342,-0.186328,6,6880.0
+MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.224164,0.002852,-0.224164,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.206215,0.013486,-0.206215,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.271118,0.025229,-0.271118,6,6880.0
 MUL_IMAGE_JUSTIN_INSTAGRAM,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.252753,0.006878,-0.252753,6,6880.0
@@ -3479,6 +3499,7 @@ MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (Frozen-L),TabFM,large,l
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.234456,0.021957,-0.234456,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.230955,0.02453,-0.230955,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.210178,0.021724,-0.210178,6,4060.0
+MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.218599,0.020283,-0.218599,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.274731,0.044662,-0.274731,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.306379,0.029309,-0.306379,6,4060.0
 MUL_IMAGE_MINECRAFT,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.234634,0.020043,-0.234634,6,4060.0
@@ -3627,6 +3648,7 @@ MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (Frozen-L),TabFM,l
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.509152,0.025738,-0.509152,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.496486,0.025492,-0.496486,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.478954,0.033801,-0.478954,6,1094.0
+MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.472563,0.022976,-0.472563,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.482153,0.049945,-0.482153,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.524998,0.074298,-0.524998,6,1094.0
 MUL_IMAGE_PAD_UFES_LESION,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.500338,0.029008,-0.500338,6,1094.0
@@ -3775,6 +3797,7 @@ MUL_IMAGE_PETFINDER,core,classification,image,TabFM (Frozen-L),TabFM,large,log_l
 MUL_IMAGE_PETFINDER,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,1.224349,0.005805,-1.224349,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,1.216421,0.007348,-1.216421,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.131214,0.008241,-1.131214,6,9768.0
+MUL_IMAGE_PETFINDER,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,1.193498,0.006165,-1.193498,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,1.122154,0.008589,-1.122154,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,1.225912,0.020591,-1.225912,6,9768.0
 MUL_IMAGE_PETFINDER,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,1.200291,0.00247,-1.200291,6,9768.0
@@ -3923,6 +3946,7 @@ MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (Frozen-L),TabFM,la
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,1.252476,0.035189,-1.252476,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,1.255655,0.033711,-1.255655,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.24865,0.021308,-1.24865,6,718.0
+MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,1.255457,0.037358,-1.255457,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,1.299955,0.032998,-1.299955,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,1.338986,0.065479,-1.338986,6,718.0
 MUL_IMAGE_POKEMON_HEIGHT,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,1.36797,0.046307,-1.36797,6,718.0
@@ -4071,6 +4095,7 @@ MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (Frozen-L),TabFM,larg
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.603489,0.021261,-0.603489,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.577385,0.018663,-0.577385,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.538215,0.018788,-0.538215,6,3214.0
+MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.571605,0.019055,-0.571605,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.520284,0.015546,-0.520284,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.609795,0.034883,-0.609795,6,3214.0
 MUL_IMAGE_REDDIT_MEMES,extended,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.651433,0.017386,-0.651433,6,3214.0
@@ -4219,6 +4244,7 @@ MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (Frozen-L),TabFM,l
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (Frozen-S),TabFM,frozen,log_loss,0.262658,0.015862,-0.262658,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (LightTAR),TabFM,lighttar,log_loss,0.246847,0.016509,-0.246847,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.218104,0.016315,-0.218104,6,10000.0
+MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (MMView-S),TabFM,mmview,log_loss,0.234493,0.016001,-0.234493,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (TAR-L),TabFM,large-tar,log_loss,0.293519,0.034047,-0.293519,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabFM (TAR-S),TabFM,tar,log_loss,0.321361,0.024094,-0.321361,6,10000.0
 MUL_IMAGE_ZOOSCAN_ZOOPLANKTON,core,classification,image,TabICLv2 (Frozen-L),TabICLv2,large,log_loss,0.266372,0.014159,-0.266372,6,10000.0
@@ -4410,6 +4436,7 @@ MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (Frozen-L),Tab
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.08357,0.009041,-0.08357,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.085293,0.008904,-0.085293,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.08327,0.010754,-0.08327,6,10000.0
+MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.083577,0.008361,-0.083577,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.084391,0.009096,-0.084391,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.089746,0.009783,-0.089746,6,10000.0
 MUL_TEXT_AMERICAN_EAGLE_PRICES,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.080431,0.009686,-0.080431,6,10000.0
@@ -4630,6 +4657,7 @@ MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (Frozen-L),TabFM,lar
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.812505,0.010617,-0.812505,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.820181,0.009714,-0.820181,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.816418,0.008125,-0.816418,6,2645.0
+MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.810618,0.008445,-0.810618,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.812216,0.010883,-0.812216,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.822925,0.015909,-0.822925,6,2645.0
 MUL_TEXT_BOOKS_GOODREADS,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.820852,0.009665,-0.820852,6,2645.0
@@ -4850,6 +4878,7 @@ MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (Frozen-L),TabFM,large,lo
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.877808,0.021909,-0.877808,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.884877,0.020974,-0.884877,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.875214,0.020793,-0.875214,6,4939.0
+MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.878902,0.02279,-0.878902,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.87364,0.019753,-0.87364,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.894927,0.024441,-0.894927,6,4939.0
 MUL_TEXT_BOX_OFFICE,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.894322,0.023802,-0.894322,6,4939.0
@@ -5070,6 +5099,7 @@ MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (Frozen-L),TabFM,
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.520238,0.00475,-0.520238,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.520995,0.00512,-0.520995,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.519519,0.004698,-0.519519,6,10000.0
+MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.518213,0.004906,-0.518213,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.521868,0.005594,-0.521868,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.524733,0.006042,-0.524733,6,10000.0
 MUL_TEXT_CONSUMER_COMPLAINT,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.521408,0.004036,-0.521408,6,10000.0
@@ -5290,6 +5320,7 @@ MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (Frozen-L),TabFM,l
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,1.127818,0.010602,-1.127818,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,1.140701,0.014957,-1.140701,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.15428,0.014443,-1.15428,6,10000.0
+MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,1.112646,0.011313,-1.112646,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,1.119288,0.012621,-1.119288,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,1.134257,0.015769,-1.134257,6,10000.0
 MUL_TEXT_DATA_SCIENTIST_SALARY,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,1.144224,0.00831,-1.144224,6,10000.0
@@ -5510,6 +5541,7 @@ MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (Frozen-L),TabFM,large,
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,1.888078,0.019063,-1.888078,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,1.896158,0.02514,-1.896158,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.890788,0.025366,-1.890788,6,1098.0
+MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,1.885147,0.017501,-1.885147,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,1.894928,0.0238,-1.894928,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,1.936321,0.047128,-1.936321,6,1098.0
 MUL_TEXT_KOREAN_DRAMA,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,1.907906,0.019978,-1.907906,6,1098.0
@@ -5730,6 +5762,7 @@ MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (Frozen-L),TabFM,la
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,1.383062,0.01214,-1.383062,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,1.408599,0.016553,-1.408599,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.404572,0.016201,-1.404572,6,10000.0
+MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,1.379377,0.013937,-1.379377,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,1.402095,0.021656,-1.402095,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,1.416998,0.016878,-1.416998,6,10000.0
 MUL_TEXT_MELBOURNE_AIRBNB,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,1.384687,0.011049,-1.384687,6,10000.0
@@ -5950,6 +5983,7 @@ MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (Frozen-L),TabFM,la
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.597731,0.005672,-0.597731,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.539125,0.007074,-0.539125,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.535905,0.006812,-0.535905,6,10000.0
+MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.546092,0.004472,-0.546092,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.557659,0.010242,-0.557659,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.577633,0.008751,-0.577633,6,10000.0
 MUL_TEXT_MICHELIN_RESTAURANTS,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.574764,0.006485,-0.574764,6,10000.0
@@ -6170,6 +6204,7 @@ MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (Frozen-L),TabFM,large,
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,1.144394,0.006663,-1.144394,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,1.140587,0.00745,-1.140587,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.134898,0.006954,-1.134898,6,10000.0
+MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,1.135763,0.006642,-1.135763,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,1.132739,0.006407,-1.132739,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,1.143579,0.0061,-1.143579,6,10000.0
 MUL_TEXT_NEWS_CHANNEL,extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,1.176114,0.007831,-1.176114,6,10000.0
@@ -6390,6 +6425,7 @@ MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (Frozen-L),TabFM,large
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.359186,0.01,-0.359186,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.357667,0.015015,-0.357667,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.355671,0.020871,-0.355671,6,3394.0
+MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.346982,0.012565,-0.346982,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.338469,0.013635,-0.338469,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.35662,0.01316,-0.35662,6,3394.0
 MUL_TEXT_PRODUCT_SENTIMENT,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.408819,0.01876,-0.408819,6,3394.0
@@ -6610,6 +6646,7 @@ MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (Frozen-L),TabFM,large,lo
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,1.386411,0.021196,-1.386411,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,1.377096,0.019331,-1.377096,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,1.307705,0.025131,-1.307705,6,10000.0
+MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,1.32943,0.019499,-1.32943,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,1.306695,0.02344,-1.306695,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,1.37717,0.018154,-1.37717,6,10000.0
 MUL_TEXT_SPOTIFY_GENRES,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,1.540065,0.01168,-1.540065,6,10000.0
@@ -6830,6 +6867,7 @@ MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (Frozen-L),TabFM,large,log_
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.155255,0.008813,-0.155255,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.148591,0.008322,-0.148591,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.147647,0.007653,-0.147647,6,10000.0
+MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.146572,0.007561,-0.146572,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.15043,0.010683,-0.15043,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.152302,0.00822,-0.152302,6,10000.0
 MUL_TEXT_US_ACCIDENTS,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.162446,0.007708,-0.162446,6,10000.0
@@ -7050,6 +7088,7 @@ MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (Frozen-L),TabFM,large,log_l
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.746915,0.018148,-0.746915,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.644439,0.015883,-0.644439,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.633624,0.015782,-0.633624,6,10000.0
+MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.697565,0.012813,-0.697565,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.66009,0.010318,-0.66009,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.683664,0.012884,-0.683664,6,10000.0
 MUL_TEXT_WINE_REVIEW,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.906895,0.02007,-0.906895,6,10000.0
@@ -7270,6 +7309,7 @@ MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (Frozen-L),TabFM,l
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (Frozen-S),TabFM,frozen,log_loss,0.651265,0.007112,-0.651265,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (LightTAR),TabFM,lighttar,log_loss,0.635505,0.006258,-0.635505,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,log_loss,0.619796,0.008687,-0.619796,6,10000.0
+MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (MMView-S),TabFM,mmview,log_loss,0.631746,0.007448,-0.631746,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (TAR-L),TabFM,large-tar,log_loss,0.61696,0.010489,-0.61696,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (TAR-S),TabFM,tar,log_loss,0.642195,0.007387,-0.642195,6,10000.0
 MUL_TEXT_WOMEN_CLOTHING_REVIEW,core,classification,text,TabFM (TF-IDF),TabFM,tfidf,log_loss,0.725615,0.006321,-0.725615,6,10000.0
@@ -7447,6 +7487,7 @@ REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (Frozen-L),TabFM,large,root
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.382898,0.009257,-0.382898,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.383734,0.010207,-0.383734,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.380525,0.010095,-0.380525,6,10000.0
+REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.380756,0.009554,-0.380756,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.380118,0.010427,-0.380118,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.384188,0.010815,-0.384188,6,10000.0
 REG_IMAGE_AIRBNB_NYC,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.400565,0.009956,-0.400565,6,10000.0
@@ -7595,6 +7636,7 @@ REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (Frozen-L),TabFM,large,
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.623812,0.021397,-0.623812,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.618909,0.021155,-0.618909,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.582072,0.025794,-0.582072,6,2326.0
+REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.601302,0.024708,-0.601302,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.572596,0.025905,-0.572596,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.624074,0.041591,-0.624074,6,2326.0
 REG_IMAGE_AMAZON_BEST_SELLER,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.590161,0.033567,-0.590161,6,2326.0
@@ -7743,6 +7785,7 @@ REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (Frozen-L),TabFM,large,roo
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,3.045968,0.113748,-3.045968,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,2.874378,0.106927,-2.874378,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,2.719402,0.106378,-2.719402,6,10000.0
+REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,2.863588,0.115068,-2.863588,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,2.801503,0.099781,-2.801503,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,2.896705,0.120318,-2.896705,6,10000.0
 REG_IMAGE_AMAZON_PACKAGES,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,2.948619,0.108101,-2.948619,6,10000.0
@@ -7891,6 +7934,7 @@ REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (Frozen-L),TabFM,large,root_me
 REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,14125.166777,9168.112282,-14125.166777,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,13969.276626,8860.2534,-13969.276626,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,15815.30881,9559.641094,-15815.30881,6,10000.0
+REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,14612.177521,8865.090655,-14612.177521,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,17025.464278,11640.107068,-17025.464278,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,15643.795287,9458.254256,-15643.795287,6,10000.0
 REG_IMAGE_DVM_CAR,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,19888.499494,14365.368735,-19888.499494,6,10000.0
@@ -8039,6 +8083,7 @@ REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (Frozen-L),TabFM,large,
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.083519,0.001147,-0.083519,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.086515,0.001133,-0.086515,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.085434,0.001848,-0.085434,6,10000.0
+REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.084198,0.001739,-0.084198,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.101518,0.005389,-0.101518,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.095443,0.00522,-0.095443,6,10000.0
 REG_IMAGE_FLIPKART_RATIO,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.08763,0.001684,-0.08763,6,10000.0
@@ -8187,6 +8232,7 @@ REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (Frozen-L),TabFM,large,ro
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.129342,0.004283,-0.129342,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.13507,0.006031,-0.13507,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.131749,0.003832,-0.131749,6,6554.0
+REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.13066,0.003661,-0.13066,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.151554,0.011349,-0.151554,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.155959,0.00944,-0.155959,6,6554.0
 REG_IMAGE_GOIAS_HOUSES,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.130166,0.004216,-0.130166,6,6554.0
@@ -8335,6 +8381,7 @@ REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (Frozen-L),TabFM,large,root_me
 REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,4.334846,0.091195,-4.334846,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,4.354302,0.098108,-4.354302,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,4.354898,0.100701,-4.354898,6,10000.0
+REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,4.309636,0.095874,-4.309636,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,4.336395,0.101715,-4.336395,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,4.357661,0.102249,-4.357661,6,10000.0
 REG_IMAGE_HNM_FASHION,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,4.340278,0.100326,-4.340278,6,10000.0
@@ -8483,6 +8530,7 @@ REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (Frozen-L),TabFM,large,r
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.499265,0.009804,-0.499265,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.499812,0.008707,-0.499812,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.497567,0.008927,-0.497567,6,1092.0
+REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.497404,0.008065,-0.497404,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.498236,0.009789,-0.498236,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.506762,0.013018,-0.506762,6,1092.0
 REG_IMAGE_KAMERNET_SIZE,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.503535,0.009413,-0.503535,6,1092.0
@@ -8631,6 +8679,7 @@ REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (Frozen-L),TabFM,large,root
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,2221.581494,638.371729,-2221.581494,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,2353.553933,709.43705,-2353.553933,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,2224.731082,717.382212,-2224.731082,6,267.0
+REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,2030.345618,601.572196,-2030.345618,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,2096.157417,845.565361,-2096.157417,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,2096.527562,823.750483,-2096.527562,6,267.0
 REG_IMAGE_KHAADI_CLOTHES,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,2437.486806,1018.845883,-2437.486806,6,267.0
@@ -8779,6 +8828,7 @@ REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (Frozen-L),TabFM,large
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,429.258225,47.931746,-429.258225,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,432.266812,51.69061,-432.266812,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,428.510992,50.772256,-428.510992,6,646.0
+REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,427.485269,48.240913,-427.485269,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,428.239534,46.785938,-428.239534,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,430.549965,48.038607,-430.549965,6,646.0
 REG_IMAGE_LAHAINA_AUCTION,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,424.630579,39.939668,-424.630579,6,646.0
@@ -8927,6 +8977,7 @@ REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (Frozen-L),TabFM,large,r
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.317013,0.00308,-0.317013,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.315623,0.002809,-0.315623,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.311574,0.002438,-0.311574,6,8376.0
+REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.312418,0.003064,-0.312418,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.311551,0.001691,-0.311551,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.31536,0.003583,-0.31536,6,8376.0
 REG_IMAGE_LETTERBOXD_MOVIES,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.3196,0.002555,-0.3196,6,8376.0
@@ -9075,6 +9126,7 @@ REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (Frozen-L),TabFM,large,root_mea
 REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.052535,0.002812,-0.052535,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.048043,0.003562,-0.048043,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.049201,0.004416,-0.049201,6,364.0
+REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.043134,0.002448,-0.043134,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.053811,0.003415,-0.053811,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.046991,0.001264,-0.046991,6,364.0
 REG_IMAGE_MANGO_MASS,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.055451,0.002938,-0.055451,6,364.0
@@ -9223,6 +9275,7 @@ REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (Frozen-L),TabFM,large,root_m
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.089858,0.001791,-0.089858,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.090157,0.001187,-0.090157,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.087863,0.001286,-0.087863,6,9166.0
+REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.087707,0.001555,-0.087707,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.087438,0.002241,-0.087438,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.089192,0.002099,-0.089192,6,9166.0
 REG_IMAGE_MKPHOTO_BOTS,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.094713,0.001303,-0.094713,6,9166.0
@@ -9371,6 +9424,7 @@ REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (Frozen-L),TabFM,large,root
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,2973.990722,417.452598,-2973.990722,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,2989.126492,385.561175,-2989.126492,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,3087.776736,681.323218,-3087.776736,6,8246.0
+REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,2942.653261,422.2335,-2942.653261,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,2973.240325,376.139175,-2973.240325,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,2970.006878,378.241605,-2970.006878,6,8246.0
 REG_IMAGE_PAINTING_PRICE,core,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,3160.347698,431.224062,-3160.347698,6,8246.0
@@ -9519,6 +9573,7 @@ REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (Frozen-L),TabFM,large,r
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.591364,0.007455,-0.591364,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.595995,0.009515,-0.595995,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.579157,0.008779,-0.579157,6,10000.0
+REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.587003,0.007757,-0.587003,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.622674,0.027006,-0.622674,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.641052,0.010988,-0.641052,6,10000.0
 REG_IMAGE_ROMANIA_PRICE,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.582263,0.010569,-0.582263,6,10000.0
@@ -9667,6 +9722,7 @@ REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (Frozen-L),TabFM,larg
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.324031,0.024843,-0.324031,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.32815,0.026064,-0.32815,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.323844,0.021481,-0.323844,6,10000.0
+REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.320443,0.026389,-0.320443,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.333803,0.026971,-0.333803,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.327391,0.024833,-0.327391,6,10000.0
 REG_IMAGE_SAO_PAULO_HOUSES,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.341812,0.026342,-0.341812,6,10000.0
@@ -9815,6 +9871,7 @@ REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (Frozen-L),TabFM,large,ro
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,157631.615369,4520.069087,-157631.615369,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,159663.771643,3866.64004,-159663.771643,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,153976.282357,4113.261593,-153976.282357,6,10000.0
+REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,155483.35816,4541.312826,-155483.35816,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,155199.247046,4357.502647,-155199.247046,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,162355.353957,6037.643397,-162355.353957,6,10000.0
 REG_IMAGE_SOCAL_HOUSES,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,169917.9514,4437.464475,-169917.9514,6,10000.0
@@ -9963,6 +10020,7 @@ REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (Frozen-L),TabFM,larg
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.884898,0.045951,-0.884898,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.87275,0.034862,-0.87275,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.856721,0.048677,-0.856721,6,798.0
+REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.868558,0.040853,-0.868558,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.849847,0.048599,-0.849847,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.9047,0.031742,-0.9047,6,798.0
 REG_IMAGE_TOKOPEDIA_WEIGHT,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.85143,0.041422,-0.85143,6,798.0
@@ -10111,6 +10169,7 @@ REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (Frozen-L),TabFM,large,root
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.29832,0.073294,-0.29832,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.297517,0.066896,-0.297517,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.293996,0.085832,-0.293996,6,840.0
+REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.294204,0.070712,-0.294204,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.326199,0.065834,-0.326199,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.310768,0.060982,-0.310768,6,840.0
 REG_IMAGE_WATCH_TIER,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.295044,0.077579,-0.295044,6,840.0
@@ -10259,6 +10318,7 @@ REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (Frozen-L),TabFM,large,roo
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.445456,0.008017,-0.445456,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.469613,0.005311,-0.469613,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.450791,0.005963,-0.450791,6,8897.0
+REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.439826,0.007668,-0.439826,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.46778,0.024698,-0.46778,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.48756,0.032505,-0.48756,6,8897.0
 REG_IMAGE_ZEPTO_PRICE,extended,regression,image,TabICLv2 (Frozen-L),TabICLv2,large,root_mean_squared_error,0.463476,0.004086,-0.463476,6,8897.0
@@ -10450,6 +10510,7 @@ REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (Frozen-L),TabFM,large,ro
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,50.630167,5.695608,-50.630167,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,50.943265,5.130884,-50.943265,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,50.441529,5.405116,-50.441529,6,2546.0
+REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,50.52505,5.543228,-50.52505,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,50.870173,5.12829,-50.870173,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,51.588264,5.685084,-51.588264,6,2546.0
 REG_TEXT_AIRBNB_SEATTLE,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,51.156573,5.260086,-51.156573,6,2546.0
@@ -10670,6 +10731,7 @@ REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (Frozen-L),TabFM,large,root
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.407676,0.006426,-0.407676,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.415652,0.006795,-0.415652,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.414043,0.007162,-0.414043,6,9594.0
+REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.406582,0.006169,-0.406582,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.414344,0.007288,-0.414344,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.431449,0.009592,-0.431449,6,9594.0
 REG_TEXT_ANIME_PLANET,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.417859,0.006169,-0.417859,6,9594.0
@@ -10890,6 +10952,7 @@ REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (Frozen-L),TabFM,large,root_me
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,15.126867,3.511868,-15.126867,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,15.01836,3.417581,-15.01836,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,14.855541,3.4727,-14.855541,6,3390.0
+REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,14.548015,3.778052,-14.548015,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,15.249526,3.588635,-15.249526,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,15.428842,3.791203,-15.428842,6,3390.0
 REG_TEXT_BABIES_PRICES,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,16.250264,3.379447,-16.250264,6,3390.0
@@ -11110,6 +11173,7 @@ REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (Frozen-L),TabFM,large,root_mean_
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.212006,0.007842,-0.212006,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.205961,0.006556,-0.205961,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.201812,0.005728,-0.201812,6,3326.0
+REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.2066,0.006851,-0.2066,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.20799,0.006512,-0.20799,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.221369,0.006505,-0.221369,6,3326.0
 REG_TEXT_BOOK_PRICE,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.218667,0.005734,-0.218667,6,3326.0
@@ -11330,6 +11394,7 @@ REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (Frozen-L),TabFM,large,root
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.787321,0.028835,-0.787321,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.69305,0.028664,-0.69305,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.691492,0.025479,-0.691492,6,3150.0
+REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.752055,0.021499,-0.752055,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.756137,0.024414,-0.756137,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.775298,0.018826,-0.775298,6,3150.0
 REG_TEXT_BOOK_READABILITY,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.774718,0.017008,-0.774718,6,3150.0
@@ -11550,6 +11615,7 @@ REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (Frozen-L),TabFM,l
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.408759,0.010531,-0.408759,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.440437,0.013408,-0.440437,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.423522,0.024165,-0.423522,6,1197.0
+REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.406468,0.009402,-0.406468,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.407372,0.009152,-0.407372,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.406825,0.010041,-0.406825,6,1197.0
 REG_TEXT_CHOCOLATE_BAR_RATINGS,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.410419,0.009071,-0.410419,6,1197.0
@@ -11770,6 +11836,7 @@ REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (Frozen-L),TabFM,large,root
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,8620.394268,387.473207,-8620.394268,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,8621.222775,386.221313,-8621.222775,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,8608.897293,378.117727,-8608.897293,6,10000.0
+REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,8615.022364,386.372222,-8615.022364,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,8628.671489,390.769728,-8628.671489,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,8623.766581,381.346989,-8623.766581,6,10000.0
 REG_TEXT_FIFA22_WAGES,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,8614.284709,380.870271,-8614.284709,6,10000.0
@@ -11990,6 +12057,7 @@ REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (Frozen-L),TabFM,large,r
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.537126,0.01531,-0.537126,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.515701,0.014375,-0.515701,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.509945,0.012772,-0.509945,6,10000.0
+REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.521978,0.011916,-0.521978,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.527063,0.011622,-0.527063,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.542713,0.009049,-0.542713,6,10000.0
 REG_TEXT_MERCARI_MARKETPLACE,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.554915,0.01508,-0.554915,6,10000.0
@@ -12210,6 +12278,7 @@ REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (Frozen-L),TabFM,large,r
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,3181.174784,335.607523,-3181.174784,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,3154.237348,308.845469,-3154.237348,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,3120.586526,340.88407,-3120.586526,6,6152.0
+REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,3020.753218,334.812263,-3020.753218,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,3047.212668,302.598472,-3047.212668,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,2998.645837,337.052335,-2998.645837,6,6152.0
 REG_TEXT_MONTGOMERY_SALARIES,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,3153.209074,318.833784,-3153.209074,6,6152.0
@@ -12430,6 +12499,7 @@ REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (Frozen-L),TabFM,large,roo
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.918482,0.020919,-0.918482,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.932206,0.027847,-0.932206,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.929349,0.02841,-0.929349,6,2737.0
+REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.918104,0.02731,-0.918104,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.932483,0.032147,-0.932483,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.929226,0.031506,-0.929226,6,2737.0
 REG_TEXT_RAMEN_RATINGS,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.919783,0.018666,-0.919783,6,2737.0
@@ -12650,6 +12720,7 @@ REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (Frozen-L),TabFM,large,root_
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.76911,0.017628,-0.76911,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.690628,0.019713,-0.690628,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.686324,0.023633,-0.686324,6,4772.0
+REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.738136,0.016328,-0.738136,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.721186,0.020974,-0.721186,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.759515,0.017782,-0.759515,6,4772.0
 REG_TEXT_ROTTEN_TOMATOES,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.809553,0.013349,-0.809553,6,4772.0
@@ -12870,6 +12941,7 @@ REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (Frozen-L),TabFM,large,root
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,19.309721,1.528751,-19.309721,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,18.473081,1.287404,-18.473081,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,18.219826,1.102706,-18.219826,6,10000.0
+REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,18.832681,1.664915,-18.832681,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,19.268391,1.928414,-19.268391,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,19.312771,1.840643,-19.312771,6,10000.0
 REG_TEXT_SCIMAGOJR_IMPACT,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,19.51826,1.548165,-19.51826,6,10000.0
@@ -13090,6 +13162,7 @@ REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (Frozen-L),TabFM,large
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,736863.65449,103524.387458,-736863.65449,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,782923.566837,121386.330324,-782923.566837,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,835884.910165,81932.759531,-835884.910165,6,10000.0
+REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,751381.830679,93400.911682,-751381.830679,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,749979.920406,98329.46231,-749979.920406,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,787291.481505,106514.879862,-787291.481505,6,10000.0
 REG_TEXT_USED_CAR_PAKISTAN,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,740376.910725,85631.589419,-740376.910725,6,10000.0
@@ -13310,6 +13383,7 @@ REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (Frozen-L),TabFM,large,ro
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,22131.876002,1674.279618,-22131.876002,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,22245.931934,1686.623943,-22245.931934,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,22158.703647,1647.472794,-22158.703647,6,5357.0
+REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,22027.084683,1569.071587,-22027.084683,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,22147.490869,1286.759549,-22147.490869,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,22215.078099,1467.302016,-22215.078099,6,5357.0
 REG_TEXT_USED_CAR_SAUDI,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,23138.840522,2245.052358,-23138.840522,6,5357.0
@@ -13530,6 +13604,7 @@ REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (Frozen-L),TabFM,large,ro
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,12117.222136,301.910733,-12117.222136,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,11987.07614,415.312333,-11987.07614,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,11948.542271,399.333428,-11948.542271,6,10000.0
+REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,11953.741442,424.141202,-11953.741442,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,12134.802749,497.142995,-12134.802749,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,12126.231239,478.625452,-12126.231239,6,10000.0
 REG_TEXT_VANCOUVER_SALARIES,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,12511.134585,414.686099,-12511.134585,6,10000.0
@@ -13750,6 +13825,7 @@ REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (Frozen-L),TabFM,large,roo
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,1.12369,0.254203,-1.12369,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,1.12341,0.283691,-1.12341,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,1.136993,0.243921,-1.136993,6,10000.0
+REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,1.09025,0.238498,-1.09025,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,1.094634,0.209133,-1.094634,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,1.122568,0.231511,-1.122568,6,10000.0
 REG_TEXT_VIDEO_GAMES_SALES,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,1.192298,0.257494,-1.192298,6,10000.0
@@ -13970,6 +14046,7 @@ REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (Frozen-L),TabFM,large,ro
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,653.133957,115.644533,-653.133957,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,650.972986,138.550299,-650.972986,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,654.304398,137.290835,-654.304398,6,8380.0
+REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,639.540945,112.905001,-639.540945,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,687.156395,126.870545,-687.156395,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,648.784488,113.465726,-648.784488,6,8380.0
 REG_TEXT_WIKILIQ_PRICES,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,741.789786,95.955538,-741.789786,6,8380.0
@@ -14190,6 +14267,7 @@ REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (Frozen-L),TabFM,larg
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,242.188247,71.07425,-242.188247,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,248.855906,70.196342,-248.855906,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,247.324512,81.273394,-247.324512,6,1498.0
+REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,242.355454,75.802878,-242.355454,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,244.926131,74.233028,-244.926131,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,248.146052,69.813917,-248.146052,6,1498.0
 REG_TEXT_WINE_POLISH_MARKET,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,248.57744,80.294399,-248.57744,6,1498.0
@@ -14410,6 +14488,7 @@ REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (Frozen-L),TabFM,large
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.087313,0.00276,-0.087313,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.088298,0.002746,-0.088298,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.08823,0.002976,-0.08823,6,5767.0
+REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.086632,0.002638,-0.086632,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.087897,0.002651,-0.087897,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.087506,0.002484,-0.087506,6,5767.0
 REG_TEXT_WINE_VIVINO_SPAIN,extended,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.088367,0.002578,-0.088367,6,5767.0
@@ -14630,6 +14709,7 @@ REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (Frozen-L),TabFM,large,ro
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (Frozen-S),TabFM,frozen,root_mean_squared_error,0.157926,0.004881,-0.157926,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (LightTAR),TabFM,lighttar,root_mean_squared_error,0.143799,0.00287,-0.143799,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (LightTAR-L),TabFM,large-lighttar,root_mean_squared_error,0.144426,0.001591,-0.144426,6,10000.0
+REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (MMView-S),TabFM,mmview,root_mean_squared_error,0.149721,0.005426,-0.149721,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (TAR-L),TabFM,large-tar,root_mean_squared_error,0.156789,0.004072,-0.156789,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (TAR-S),TabFM,tar,root_mean_squared_error,0.154017,0.003894,-0.154017,6,10000.0
 REG_TEXT_ZOMATO_RESTAURANTS,core,regression,text,TabFM (TF-IDF),TabFM,tfidf,root_mean_squared_error,0.158676,0.004678,-0.158676,6,10000.0
