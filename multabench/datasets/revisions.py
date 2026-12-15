@@ -25,9 +25,11 @@ def pin_main():
     from multabench.datasets.all_datasets import MulTaBenchDatasetID
     from multabench.datasets.hub import hf_repo_id
     from multabench.embeddings.hub import CACHED_ENCODERS, embeddings_repo_id
+    from multabench.interfaces.mmview_caches import MMViewCache
 
     api = HfApi()
     repos = [hf_repo_id(d) for d in MulTaBenchDatasetID] + [embeddings_repo_id(e) for e in CACHED_ENCODERS]
+    repos += [r for r in map(embeddings_repo_id, MMViewCache) if api.repo_exists(r, repo_type="dataset")]
     pins = {repo: api.dataset_info(repo).sha for repo in repos}
     for repo, sha in sorted(pins.items()):
         if _revisions().get(repo) != sha:
