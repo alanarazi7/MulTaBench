@@ -90,5 +90,5 @@ include = ["multabench*"]
 [tool.setuptools.package-data]
 "multabench.leaderboard" = ["models/*.csv", "models_tar/*.csv", "models_large/*.csv", "models_large_tar/*.csv",
                            "models_lighttar/*.csv", "models_large_lighttar/*.csv", "models_tile/*.csv",
-                           "models_tfidf/*.csv", "models_case/*.csv"]
+                           "models_tfidf/*.csv", "models_case/*.csv", "models_mmview/*.csv"]
 "multabench.datasets" = ["revisions.json"]

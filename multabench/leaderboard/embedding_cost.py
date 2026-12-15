@@ -4,7 +4,8 @@ A frozen encoder has one cache per dataset; a tuned (-tar) one has one per fold,
 fold's training rows. The encoding time estimates what a run would pay to embed its rows live: the small frozen caches
 were computed on A100s, the tuned, large and TILE ones on H100s, and the image time includes reading the files. A
 LightTAR cache's fine-tuning time is its whole fit and transform, which embeds the rows itself. The board charges small
-frozen runs the tuned caches' time, and LightTAR runs their frozen twin's, see `with_tar_encode_times`.
+frozen runs the tuned caches' time, and LightTAR runs their frozen twin's, see `with_tar_encode_times`. MMView's caches
+(interfaces/mmview_caches.py), built on A100s, keep their own time.
 """
 import json
 import os
@@ -15,23 +16,29 @@ from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
 from multabench.encoders.constants import LIGHTTAR_ENCODERS, ImageEncoder, TextEncoder
 from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned
+from multabench.interfaces.mmview_caches import ENCODERS as MMVIEW_CACHES, MMViewCache, download_mmview_cache
 
 EMBEDDING_COST_CSV = os.path.join(os.path.dirname(__file__), "embedding_cost.csv")
 TAR_SUFFIX = "-tar"
 # A LightTAR encoder's frozen twin is its name without this suffix.
 LIGHTTAR_SUFFIX = r"-lighttar(-legacy|-020)?$"
 SMALL_TAR_ENCODERS = (str(TextEncoder.E5_SMALL_TAR), str(ImageEncoder.DINO_SMALL_TAR))
+# MMView's caches on the leaderboard: the small ones, whose runs are in.
+MMVIEW_COST_CACHES = (MMViewCache.E5_SMALL_LAYERS, MMViewCache.DINO_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW,
+                      MMViewCache.DINO_SMALL_MMVIEW)
 
 
-def embedding_cost(encoders=CACHED_ENCODERS) -> pd.DataFrame:
+def embedding_cost(encoders=(*CACHED_ENCODERS, *MMVIEW_COST_CACHES)) -> pd.DataFrame:
     rows = []
     for encoder in encoders:
+        built_as = MMVIEW_CACHES.get(encoder, encoder)
+        download = download_mmview_cache if encoder in MMVIEW_CACHES else download_embeddings
         for dataset in MulTaBenchDatasetID:
-            if not embeds_dataset(encoder, dataset):
+            if not embeds_dataset(built_as, dataset):
                 continue
-            for fold in range(SPLITS) if is_tuned(encoder) else [None]:
+            for fold in range(SPLITS) if is_tuned(built_as) else [None]:
                 split = dict(size=DEFAULT_SIZE, fold=fold) if fold is not None else {}
-                path = download_embeddings(encoder, dataset, **split, files=[META_JSON])
+                path = download(encoder, dataset, **split, files=(META_JSON,))
                 with open(os.path.join(path, META_JSON)) as f:
                     meta = json.load(f)
                 tuning = meta["total_seconds"] if encoder in LIGHTTAR_ENCODERS else meta.get("finetune_seconds", 0.0)
