@@ -79,7 +79,9 @@ TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5 and TabFM also ran wrapped by MM
 whose 8 views of the small encoders are 4 copies of TAR-S fine-tuned with seeds 42 to 45 and 4 frozen layers; each view
 reads one share of the model's default ensemble (see Interfaces). Those runs are in
 `multabench/leaderboard/models_mmview/`, as a tenth entry, e.g. `TabPFN-3.5 (MMView-S)`, listed only for the models
-MMView wraps. A run pays both MMView caches' encoding, timed on A100s, and the copies' fine-tuning.
+MMView wraps. A run pays both MMView caches' encoding, timed on A100s, and the copies' fine-tuning. TabPFN-3.5,
+Kumo-Tabular, TabICLv2 and Causilo 1.5 also ran MMView on the large encoders, in
+`multabench/leaderboard/models_large_mmview/`, as an eleventh entry, e.g. `TabPFN-3.5 (MMView-L)`.
 
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.

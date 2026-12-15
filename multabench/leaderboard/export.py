@@ -11,10 +11,10 @@ from multabench.benchmark.maintained import MAINTAINED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
-from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR, LARGE_RESULTS_DIR,
-                                        LARGE_TAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR, MMVIEW_RESULTS_DIR, RESULTS_DIR,
-                                        TAR_RESULTS_DIR, TFIDF_RESULTS_DIR, TILE_RESULTS_DIR, error_table, leaderboard,
-                                        load_runs)
+from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR, LARGE_MMVIEW_RESULTS_DIR,
+                                        LARGE_RESULTS_DIR, LARGE_TAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR,
+                                        MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR, TFIDF_RESULTS_DIR,
+                                        TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
 from multabench.interfaces.mmview_caches import ENCODERS as MMVIEW_CACHES
 from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, with_tar_encode_times
@@ -28,23 +28,24 @@ MODALITIES = [Modality.TEXT.value, Modality.IMAGE.value]
 ENCODING, ENTRY = "encoding", "entry"
 # How a model reads text and images: small or large encoders, frozen or fine-tuned (TAR), TF-IDF, TILE's or CASE's
 # row-aware embeddings, LightTAR's gated target-aware features on small or large encoders, MMView's 8 views of the
-# small encoders, or end-to-end on raw text.
+# small or large encoders, or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
              "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L",
-             "mmview": "MMView-S"}
+             "mmview": "MMView-S", "large-mmview": "MMView-L"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
                  "large-tar": LARGE_TAR_RESULTS_DIR, "tfidf": TFIDF_RESULTS_DIR, "tile": TILE_RESULTS_DIR,
                  "case": CASE_RESULTS_DIR, "lighttar": LIGHTTAR_RESULTS_DIR,
-                 "large-lighttar": LARGE_LIGHTTAR_RESULTS_DIR, "mmview": MMVIEW_RESULTS_DIR}
+                 "large-lighttar": LARGE_LIGHTTAR_RESULTS_DIR, "mmview": MMVIEW_RESULTS_DIR,
+                 "large-mmview": LARGE_MMVIEW_RESULTS_DIR}
 END_TO_END = "end-to-end"
 # Encoders cached per fold, whose cost is looked up by the run's fold.
 PER_FOLD_ENCODERS = [str(e) for e in [*CACHED_ENCODERS, *MMVIEW_CACHES] if is_tuned(MMVIEW_CACHES.get(e, e))]
-TFIDF, TILE, CASE, MMVIEW = "tfidf", "tile", "case", "mmview"
+TFIDF, TILE, CASE, MMVIEW, LARGE_MMVIEW = "tfidf", "tile", "case", "mmview", "large-mmview"
 # An interface's runs name the model it wraps after its prefix.
-PREFIXES = {TILE: "TILE-", CASE: "CASE-", MMVIEW: "MMView-"}
+PREFIXES = {TILE: "TILE-", CASE: "CASE-", MMVIEW: "MMView-", LARGE_MMVIEW: "MMView-"}
 # MMView wraps a few models only, so its entries are listed, and its runs required, only for the models it ran.
-WRAPS_SOME = [MMVIEW]
+WRAPS_SOME = [MMVIEW, LARGE_MMVIEW]
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
 TEXT_ONLY_ENCODINGS = [TFIDF, TILE, CASE]
 NOT_RUN = "Not run yet"
@@ -206,7 +207,7 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
 
     def per_run(col: str, field: str) -> pd.Series:
         views = lookup(ok[col] + "-layers", field) + lookup(ok[col] + "-mmview", field)
-        return lookup(ok[col], field).mask(ok[ENCODING] == MMVIEW, views)
+        return lookup(ok[col], field).mask(ok[ENCODING].isin(WRAPS_SOME), views)
 
     text_encode = per_run(ResultKey.TEXT_ENCODER, "encode_s_per_1k").mask(ok[ENCODING] == TFIDF, tfidf_encode)
     case_keys = zip(ok[ResultKey.DATASET], [CASE] * len(ok), ok[ResultKey.FOLD])
@@ -277,11 +278,13 @@ if __name__ == "__main__":
     parser.add_argument('--lighttar_results_dir', type=str, default=LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--large_lighttar_results_dir', type=str, default=LARGE_LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--mmview_results_dir', type=str, default=MMVIEW_RESULTS_DIR)
+    parser.add_argument('--large_mmview_results_dir', type=str, default=LARGE_MMVIEW_RESULTS_DIR)
     parser.add_argument('--n_jobs', type=int, default=-1, help="processes computing the boards; -1 for every CPU")
     args = parser.parse_args()
     export(args.out_dir, {"frozen": args.results_dir, "tar": args.tar_results_dir, "large": args.large_results_dir,
                           "large-tar": args.large_tar_results_dir, "tfidf": args.tfidf_results_dir,
                           "tile": args.tile_results_dir, "case": args.case_results_dir,
                           "lighttar": args.lighttar_results_dir,
-                          "large-lighttar": args.large_lighttar_results_dir, "mmview": args.mmview_results_dir},
+                          "large-lighttar": args.large_lighttar_results_dir, "mmview": args.mmview_results_dir,
+                          "large-mmview": args.large_mmview_results_dir},
            n_jobs=args.n_jobs)

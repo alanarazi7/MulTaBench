@@ -23,9 +23,8 @@ TAR_SUFFIX = "-tar"
 # A LightTAR encoder's frozen twin is its name without this suffix.
 LIGHTTAR_SUFFIX = r"-lighttar(-legacy|-020)?$"
 SMALL_TAR_ENCODERS = (str(TextEncoder.E5_SMALL_TAR), str(ImageEncoder.DINO_SMALL_TAR))
-# MMView's caches on the leaderboard: the small ones, whose runs are in.
-MMVIEW_COST_CACHES = (MMViewCache.E5_SMALL_LAYERS, MMViewCache.DINO_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW,
-                      MMViewCache.DINO_SMALL_MMVIEW)
+# MMView's caches on the leaderboard.
+MMVIEW_COST_CACHES = tuple(MMViewCache)
 
 
 def embedding_cost(encoders=(*CACHED_ENCODERS, *MMVIEW_COST_CACHES)) -> pd.DataFrame:
