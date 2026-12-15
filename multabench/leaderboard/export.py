@@ -151,9 +151,8 @@ def leaderboards(runs: pd.DataFrame, bootstraps: int = 1000, n_jobs: int = -1) -
 def _encoding_board(sub: pd.DataFrame, bootstraps: int) -> pd.DataFrame:
     table = sub.groupby([ResultKey.DATASET, ResultKey.MODEL, ResultKey.FOLD, ENCODING])[ResultKey.TEST_ERROR].mean()
     table = table.unstack(ENCODING)
-    # A pair needs every encoding but the text-only ones, which lack the image datasets and some folds or models, and
-    # those that wrap only some models.
-    table = table.dropna(subset=table.columns.difference(TEXT_ONLY_ENCODINGS + WRAPS_SOME)).rename(columns=ENCODINGS)
+    # A pair needs every encoding but the text-only ones, which lack the image datasets and some folds or models.
+    table = table.dropna(subset=table.columns.difference(TEXT_ONLY_ENCODINGS)).rename(columns=ENCODINGS)
     pairs = table.index.droplevel(ResultKey.FOLD).unique()
     level = table.index.get_level_values
     table.index = pd.MultiIndex.from_arrays([level(0) + "|" + level(1), level(2)])
@@ -167,8 +166,9 @@ def _encoding_board(sub: pd.DataFrame, bootstraps: int) -> pd.DataFrame:
 def encoding_leaderboards(runs: pd.DataFrame, bootstraps: int = 1000, n_jobs: int = -1) -> pd.DataFrame:
     """Elo of the encodings themselves: each battle is one model's two runs on a dataset fold, end-to-end models aside.
 
-    Bootstrapping draws dataset-model pairs, so the intervals are narrower than if they drew datasets."""
-    ok = runs[(runs[ResultKey.STATUS] == RunStatus.OK) & (runs[ENCODING] != END_TO_END)]
+    Bootstrapping draws dataset-model pairs, so the intervals are narrower than if they drew datasets. Encodings that
+    wrap only some models are left out, as a board of their few models would not compare with the others'."""
+    ok = runs[(runs[ResultKey.STATUS] == RunStatus.OK) & ~runs[ENCODING].isin([END_TO_END, *WRAPS_SOME])]
     return _in_parallel(_encoding_board, list(_filters(ok)), bootstraps, n_jobs)
 
 
