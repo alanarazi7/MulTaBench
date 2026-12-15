@@ -1,15 +1,23 @@
-"""MMView's models (interfaces/mmview.py): TabPFN-3.5 and Kumo-Tabular, each member of their default ensembles reading
-its own view, and their baselines unchanged."""
+"""MMView's models (interfaces/mmview.py), their baselines unchanged: TabPFN-3.5, Kumo-Tabular and LimiX-2 with each
+member of their default ensembles reading its own view; Causilo 1.5, TabFM and TabICLv2 with a share of it per view.
+No wrapper adds members: compute stays that of the plain model."""
+import functools
+import importlib
 from contextlib import contextmanager
-from typing import List
+from typing import Callable, Iterable, List, Tuple
 from unittest.mock import patch
 
 import numpy as np
 import torch
 from pandas import DataFrame, Series
 
+from multabench.baselines.causilo15 import Causilo15
 from multabench.baselines.kumo_tabular import TARGET, KumoEstimator, KumoTabular
+from multabench.baselines.limix2 import LimiX2
+from multabench.baselines.tabfm import TabFM
+from multabench.baselines.tabicl_v2 import TabICLv2
 from multabench.baselines.tabpfn import TabPFN3p5
+from multabench.constants import SEED
 from multabench.interfaces.mmview import MMView
 from multabench.interfaces.mmview_caches import N_VIEWS
 
@@ -127,4 +135,95 @@ class MMViewKumoTabular(MMView):
         return probs[:, 1] if self.views[0].d_output == 2 else probs
 
 
-MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular]
+@contextmanager
+def patched_init(classes: Iterable[type], change: Callable[[dict], dict]):
+    """Inside, each class is built with change(kwargs) for the keyword arguments its caller gives."""
+    inits = {cls: cls.__init__ for cls in classes}
+    for cls, init in inits.items():
+        cls.__init__ = functools.wraps(init)(lambda self, *args, _init=init, **kwargs: _init(self, *args,
+                                                                                               **change(kwargs)))
+    try:
+        yield
+    finally:
+        for cls, init in inits.items():
+            cls.__init__ = init
+
+
+def _import(path: str) -> type:
+    module, name = path.rsplit(".", 1)
+    return getattr(importlib.import_module(module), name)
+
+
+def view_members(total: int) -> List[int]:
+    """Splits a default ensemble of `total` members over the views, never adding any: few members go one per view."""
+    if total < N_VIEWS:
+        spread = {i * N_VIEWS // total for i in range(total)}
+        return [int(v in spread) for v in range(N_VIEWS)]
+    if total % N_VIEWS:
+        raise ValueError(f"{total} default members do not split evenly over {N_VIEWS} views")
+    return [total // N_VIEWS] * N_VIEWS
+
+
+class MMViewPerFit(MMView):
+    """One TABULAR_MODEL fit per view that gets members, built inside members(view), averaged with equal weights."""
+
+    def view_members(self) -> List[int]:
+        return [1] * N_VIEWS
+
+    def members(self, view: int):
+        raise NotImplementedError
+
+    def fit_views(self, x: DataFrame, y: Series):
+        self.fitted = [v for v, n in enumerate(self.view_members()) if n]
+        for v in self.fitted:
+            with self.members(v):
+                self.views[v].model_ = self.views[v].initialize_model()
+                self.views[v].fit(x.copy(), y.copy())
+
+    def predict(self, x: DataFrame) -> np.ndarray:
+        return np.mean([self.views[v].predict(x.copy()) for v in self.fitted], axis=0)
+
+
+class MMViewShare(MMViewPerFit):
+    """The default ensemble's MEMBERS split over the views by view_members, view v's estimators seeded SEED + v."""
+    ESTIMATORS: Tuple[str, str]
+    MEMBERS: Tuple[int, int]
+
+    def view_members(self) -> List[int]:
+        return view_members(self.MEMBERS[0 if self.is_cls else 1])
+
+    def members(self, view: int):
+        n = self.view_members()[view]
+        return patched_init(map(_import, self.ESTIMATORS),
+                            lambda kwargs: {**kwargs, "n_estimators": n, "random_state": SEED + view})
+
+
+class MMViewCausilo15(MMViewShare):
+    """Causilo 1.5 resolves n_estimators=None to 4 members for classification, so only views 0, 2, 4 and 6 fit there."""
+    TABULAR_MODEL = Causilo15
+    ESTIMATORS, MEMBERS = ("causilo.CausiloClassifier", "causilo.CausiloRegressor"), (4, 8)
+
+
+class MMViewTabFM(MMViewShare):
+    TABULAR_MODEL = TabFM
+    ESTIMATORS, MEMBERS = ("tabfm.TabFMClassifier", "tabfm.TabFMRegressor"), (32, 32)
+
+
+class MMViewTabICLv2(MMViewShare):
+    TABULAR_MODEL = TabICLv2
+    ESTIMATORS, MEMBERS = ("tabicl.TabICLClassifier", "tabicl.TabICLRegressor"), (8, 8)
+
+
+class MMViewLimiX2(MMViewPerFit):
+    TABULAR_MODEL = LimiX2
+
+    def members(self, view: int):
+        """LimiX's members are its config's pipelines: view v keeps pipelines v, v + N_VIEWS, ... of the default."""
+        def keep(kwargs):
+            config = dict(kwargs["inference_config"])
+            config["pipelines"] = config["pipelines"][view::N_VIEWS]
+            return {**kwargs, "inference_config": config}
+        return patched_init([_import("inference.v2_0.predictor.LimiXPredictor")], keep)
+
+
+MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular, MMViewCausilo15, MMViewLimiX2, MMViewTabFM, MMViewTabICLv2]

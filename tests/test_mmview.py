@@ -10,7 +10,7 @@ from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
 from multabench.interfaces.mmview import view_slot
-from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular
+from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular, patched_init, view_members
 from multabench.interfaces.mmview_caches import (CACHE_DIR_ENV, ENCODERS, LAYERS, SEEDS, MMViewCache,
                                                  download_mmview_cache, list_mmview_jobs)
 
@@ -20,7 +20,8 @@ CPU = torch.device("cpu")
 
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmviewtabpfn3p5"] == "MMView-TabPFN-3.5"
-    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 2 and SEEDS == (42, 43, 44, 45)
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 6 and SEEDS == (42, 43, 44, 45)
+    assert {m.SHORT_NAME for m in MMVIEW_MODELS} >= {"mmviewcausilo15", "mmviewlimix2", "mmviewtabfm", "mmviewiclv2"}
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
     jobs = {(job.encoder, job.dataset, job.fold) for job in list_mmview_jobs(datasets=[TEXT_DATASET, IMAGE_TEXT])}
     assert (MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET, 0) in jobs
@@ -36,6 +37,24 @@ def test_views_take_k_adapters_then_layers(k):
                                                                                              range(8 - k)]
     assert [view_slot(v, k, True, 2) for v in range(8)][k:] == [(False, i % 2) for i in range(8 - k)]
     assert [view_slot(v, k, False, 8) for v in range(8)][:k] == [(False, 0)] * k
+
+
+def test_patched_init_changes_the_arguments_then_restores():
+    from sklearn.base import BaseEstimator, clone
+
+    class Ensemble(BaseEstimator):
+        def __init__(self, n_estimators=8, random_state=42):
+            self.n_estimators, self.random_state = n_estimators, random_state
+
+    with patched_init([Ensemble], lambda kwargs: {**kwargs, "n_estimators": 1, "random_state": 45}):
+        model = Ensemble(random_state=0)
+        assert model.get_params() == {"n_estimators": 1, "random_state": 45} == clone(model).get_params()
+    assert Ensemble().get_params() == {"n_estimators": 8, "random_state": 42}
+
+
+@pytest.mark.parametrize("total, expected", [(4, [1, 0, 1, 0, 1, 0, 1, 0]), (8, [1] * 8), (32, [4] * 8)])
+def test_views_never_add_members(total, expected):
+    assert view_members(total) == expected
 
 
 def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):

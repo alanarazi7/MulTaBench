@@ -84,6 +84,13 @@ A100s, and the copies' fine-tuning.
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.
 
+## Interfaces
+
+An interface that wraps a model (TILE, CASE, MMView) keeps the model's default hyperparameters and never adds ensemble
+members, so a gain over the plain model is the interface's, not more compute's. MMView splits the default ensemble over
+its 8 views: each view gets an equal share, and a model with fewer members than views, such as Causilo 1.5 with 4 for
+classification, puts one member on each of 4 evenly spaced views and leaves the others out.
+
 ## Metrics
 
 Test error is lower-is-better: 1 − ROC AUC for binary tasks, log loss for multiclass, RMSE for regression. Normalized
