@@ -93,5 +93,5 @@ def test_every_model_has_a_developer_logo_and_link(runs):
 def test_only_tar_lighttar_and_mmview_entries_pay_fine_tuning(runs):
     """LightTAR pays its fit and transform as fine-tuning, see with_tar_encode_times; MMView its copies' fine-tuning."""
     finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
-    tar = ["tar", "large-tar", "lighttar", "large-lighttar", "mmview"]
+    tar = ["tar", "large-tar", "lighttar", "large-lighttar", "mmview", "large-mmview"]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()
