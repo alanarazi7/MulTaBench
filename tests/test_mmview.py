@@ -10,7 +10,7 @@ from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
 from multabench.interfaces.mmview import view_slot
-from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular, patched_init
+from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular, patched_init, view_members
 from multabench.interfaces.mmview_caches import (CACHE_DIR_ENV, ENCODERS, LAYERS, SEEDS, MMViewCache,
                                                  download_mmview_cache, list_mmview_jobs)
 
@@ -50,6 +50,11 @@ def test_patched_init_changes_the_arguments_then_restores():
         model = Ensemble(random_state=0)
         assert model.get_params() == {"n_estimators": 1, "random_state": 45} == clone(model).get_params()
     assert Ensemble().get_params() == {"n_estimators": 8, "random_state": 42}
+
+
+@pytest.mark.parametrize("total, expected", [(4, [1, 0, 1, 0, 1, 0, 1, 0]), (8, [1] * 8), (32, [4] * 8)])
+def test_views_never_add_members(total, expected):
+    assert view_members(total) == expected
 
 
 def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):

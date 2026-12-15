@@ -1,5 +1,6 @@
 """MMView's models (interfaces/mmview.py), their baselines unchanged: TabPFN-3.5, Kumo-Tabular and LimiX-2 with each
-member of their default ensembles reading its own view; Causilo 1.5, TabFM and TabICLv2 with a share of it per view."""
+member of their default ensembles reading its own view; Causilo 1.5, TabFM and TabICLv2 with a share of it per view.
+No wrapper adds members: compute stays that of the plain model."""
 import functools
 import importlib
 from contextlib import contextmanager
@@ -153,35 +154,52 @@ def _import(path: str) -> type:
     return getattr(importlib.import_module(module), name)
 
 
+def view_members(total: int) -> List[int]:
+    """Splits a default ensemble of `total` members over the views, never adding any: few members go one per view."""
+    if total < N_VIEWS:
+        spread = {i * N_VIEWS // total for i in range(total)}
+        return [int(v in spread) for v in range(N_VIEWS)]
+    if total % N_VIEWS:
+        raise ValueError(f"{total} default members do not split evenly over {N_VIEWS} views")
+    return [total // N_VIEWS] * N_VIEWS
+
+
 class MMViewPerFit(MMView):
-    """One TABULAR_MODEL fit per view, built inside members(view), the views averaged with equal weights."""
+    """One TABULAR_MODEL fit per view that gets members, built inside members(view), averaged with equal weights."""
+
+    def view_members(self) -> List[int]:
+        return [1] * N_VIEWS
 
     def members(self, view: int):
         raise NotImplementedError
 
     def fit_views(self, x: DataFrame, y: Series):
-        for v, model in enumerate(self.views):
+        self.fitted = [v for v, n in enumerate(self.view_members()) if n]
+        for v in self.fitted:
             with self.members(v):
-                model.model_ = model.initialize_model()
-                model.fit(x.copy(), y.copy())
+                self.views[v].model_ = self.views[v].initialize_model()
+                self.views[v].fit(x.copy(), y.copy())
 
     def predict(self, x: DataFrame) -> np.ndarray:
-        return np.mean([model.predict(x.copy()) for model in self.views], axis=0)
+        return np.mean([self.views[v].predict(x.copy()) for v in self.fitted], axis=0)
 
 
 class MMViewShare(MMViewPerFit):
-    """View v's estimators get 1 / N_VIEWS of the default ensemble's MEMBERS (at least one) and seed SEED + v."""
+    """The default ensemble's MEMBERS split over the views by view_members, view v's estimators seeded SEED + v."""
     ESTIMATORS: Tuple[str, str]
     MEMBERS: Tuple[int, int]
 
+    def view_members(self) -> List[int]:
+        return view_members(self.MEMBERS[0 if self.is_cls else 1])
+
     def members(self, view: int):
-        n = max(1, self.MEMBERS[0 if self.is_cls else 1] // N_VIEWS)
+        n = self.view_members()[view]
         return patched_init(map(_import, self.ESTIMATORS),
                             lambda kwargs: {**kwargs, "n_estimators": n, "random_state": SEED + view})
 
 
 class MMViewCausilo15(MMViewShare):
-    """Causilo 1.5 resolves n_estimators=None to 4 for classification, so its views take 8 members there."""
+    """Causilo 1.5 resolves n_estimators=None to 4 members for classification, so only views 0, 2, 4 and 6 fit there."""
     TABULAR_MODEL = Causilo15
     ESTIMATORS, MEMBERS = ("causilo.CausiloClassifier", "causilo.CausiloRegressor"), (4, 8)
 
