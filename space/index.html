@@ -110,6 +110,7 @@ b.enc { color: var(--c); }
 .encrow { flex-basis: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .encnote { max-width: 84ch; font-size: 16px; line-height: 1.6; margin: 1em 0; }
 .encnote ul { margin: 0.6em 0 0; padding-left: 1.2em; }
+.encdetails summary { cursor: pointer; color: var(--accent); font-weight: 500; }
 #intro { font-size: 17px; line-height: 1.6; max-width: 84ch; }
 .filters .label { font: 500 11.5px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .tabs button .n { font-family: var(--mono); opacity: .6; margin-left: 4px; }
@@ -202,19 +203,24 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
     <div class="encrow">
       <div class="group tabs" id="encodingTabs" role="group" aria-label="Encoders"><span class="label">Encoders</span></div>
       <div class="group tabs modelpick" id="modelPick"><span class="label">Models</span></div>
-      <div class="encnote">For models that are not E2E, we embed texts with e5 (<a href="https://huggingface.co/intfloat/e5-small-v2">small</a>, <a href="https://huggingface.co/intfloat/e5-large-v2">large</a>) and images with DINOv3 (<a href="https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m">small</a>, <a href="https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m">large</a>), and then project each column to 30 dimensions with PCA. From there on, they are treated as any other numeric features.
+      <div class="encnote">
+        <details class="encdetails">
+        <summary>How each encoder works</summary>
+        <p>E2E models read the text and images themselves. Every other model gets each text column embedded with e5 (<a href="https://huggingface.co/intfloat/e5-small-v2">small</a>, <a href="https://huggingface.co/intfloat/e5-large-v2">large</a>) and each image column with DINOv3 (<a href="https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m">small</a>, <a href="https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m">large</a>), reduced to 30 dimensions with PCA and used as numeric features.</p>
         <ul>
-          <li><b class="enc frozen">Frozen-S</b> uses the small encoders as they are.</li>
-          <li><b class="enc tar">TAR-S</b> (Target-Aware Representations) first fine-tunes the small encoders on the training labels with default hyperparameters.</li>
-          <li><b class="enc large">Frozen-L</b> uses the large encoders as they are.</li>
-          <li><b class="enc large-tar">TAR-L</b> fine-tunes the large encoders as TAR-S does the small ones.</li>
-          <li><b class="enc tfidf">TF-IDF</b> 🔤 embeds each text column with TF-IDF, reduced to 30 dimensions with SVD (<a href="https://skrub-data.org/stable/reference/generated/skrub.StringEncoder.html">skrub's StringEncoder</a>), fitted on each fold's training rows, on text datasets only.</li>
-          <li><b class="enc tile">TILE</b> 📝 (<a href="https://github.com/soda-inria/tile">Lefebvre et al., 2026</a>) embeds each string cell in the context of its row with Llama-3.1-8B, on text datasets only. We run it with TILE's defaults for every model, untuned, so its performance is likely underestimated.</li>
-          <li><b class="enc case">CASE</b> 💼 (<a href="https://github.com/SAP-samples/case">Schindler et al., 2026</a>) embeds each row with SAP's <a href="https://huggingface.co/SAP/CASE">CASE</a> (Gemma-3-12B), given 128 training rows and their targets as context, and appends 32 PCA components of these embeddings to the model's Frozen-S input, on text datasets only. We run it with CASE's defaults for every model.</li>
-          <li><b class="enc lighttar">LightTAR</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>) gives each column <a href="https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.2">LightTAR 0.2.2</a>'s features in place of Frozen-S's 30 PCA: frozen e5-small's (text) or DINOv3-small's (images) 30 PCA with target-aware feature groups (neighbors, attention and PLS, plus lexical and numeracy for text), fitted on each fold's training rows and their target. Its gate keeps them only where they beat the 30 PCA in 5-fold cross-validation on the training rows, scored by a small LightGBM. As with TAR-S, the text of image datasets stays frozen.</li>
-          <li><b class="enc large-lighttar">LightTAR-L</b> 🪽 is the same LightTAR 0.2.2, with its gate, on frozen e5-large and DINOv3-large, in place of Frozen-L's 30 PCA.</li>
-          <li><b class="enc mmview">MMView-S</b> 🔭 (multi-view ensembles) splits the model's own default ensemble over 8 views of the small encoders: 4 copies of TAR-S, fine-tuned with different seeds, and 4 frozen layers. It adds no ensemble members, so it costs what the model does, plus its caches. It runs for TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5 and TabFM so far.</li>
+          <li><b class="enc end-to-end">E2E</b>: the model reads the raw columns itself, without our encoders.</li>
+          <li><b class="enc frozen">Frozen-S</b>: the small encoders, as they are.</li>
+          <li><b class="enc tar">TAR-S</b>: the small encoders, fine-tuned on the training labels.</li>
+          <li><b class="enc large">Frozen-L</b>: the large encoders, as they are.</li>
+          <li><b class="enc large-tar">TAR-L</b>: the large encoders, fine-tuned on the training labels.</li>
+          <li><b class="enc tfidf">TF-IDF</b> 🔤: TF-IDF reduced with SVD (<a href="https://skrub-data.org/stable/reference/generated/skrub.StringEncoder.html">skrub</a>). Text only.</li>
+          <li><b class="enc tile">TILE</b> 📝 (<a href="https://github.com/soda-inria/tile">Lefebvre et al., 2026</a>): Llama-3.1-8B embeds each cell in the context of its row. Text only, run with its defaults.</li>
+          <li><b class="enc case">CASE</b> 💼 (<a href="https://github.com/SAP-samples/case">Schindler et al., 2026</a>): <a href="https://huggingface.co/SAP/CASE">Gemma-3-12B</a> embeds each row, given 128 labeled rows as context, and adds 32 PCA dimensions to Frozen-S. Text only.</li>
+          <li><b class="enc lighttar">LightTAR</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>): target-aware features on the frozen small encoders, kept for a column only where they beat its 30 PCA.</li>
+          <li><b class="enc large-lighttar">LightTAR-L</b> 🪽: LightTAR on the frozen large encoders.</li>
+          <li><b class="enc mmview">MMView-S</b> 🔭: the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
         </ul>
+        </details>
       </div>
     </div>
   </div>
@@ -620,6 +626,11 @@ const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
 const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭']];
+const ENC_HINTS = { frozen: 'Small encoders as they are', tar: 'Small encoders fine-tuned on the labels',
+  large: 'Large encoders as they are', 'large-tar': 'Large encoders fine-tuned on the labels',
+  tfidf: 'TF-IDF + SVD per text column', tile: 'Each cell embedded in its row by Llama-3.1-8B',
+  case: 'Row embeddings from CASE (Gemma-3-12B), added to Frozen-S', lighttar: 'Target-aware features on frozen small encoders',
+  'large-lighttar': 'Target-aware features on frozen large encoders', mmview: "The model's ensemble split over 8 views of the small encoders" };
 // The encodings run on text datasets only.
 const TEXT_ONLY = ['tfidf', 'tile', 'case'];
 const encoderCells = (e5, dino) => `<td class="model"><a href="https://huggingface.co/intfloat/${e5}-v2">${e5}</a></td>`
@@ -840,7 +851,8 @@ function encodingToggles() {
   [['all', 'All'], ...ENCS].forEach(([key, label]) => {
     const keys = key === 'all' ? all : [key], na = TEXT_ONLY.includes(key) && !textOnly;
     const b = el('button', { type: 'button' }, `${label}<span class="n">${na ? '✕' : count(keys)}</span>`);
-    if (na) { b.classList.add('na'); b.title = 'Text datasets only: picking it switches Modality to Text'; }
+    if (ENC_HINTS[key]) b.title = ENC_HINTS[key];
+    if (na) { b.classList.add('na'); b.title = `${ENC_HINTS[key]}. Text datasets only: picking it switches Modality to Text`; }
     b.setAttribute('aria-pressed', key === 'all' ? isAll : !isAll && encSel.includes(key));
     b.onclick = () => {
       if (na) { sel.modality = ['text']; store.set('mods', JSON.stringify(sel.modality)); }
