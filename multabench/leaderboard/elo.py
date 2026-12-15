@@ -32,6 +32,8 @@ CASE_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_case")
 LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lighttar")
 # Runs with LightTAR 0.2.2's gated features of each text or image column, from frozen e5-large or DINOv3-large.
 LARGE_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar")
+# Runs of MMView's models, each reading 8 views of the small encoders: 4 fine-tuned copies and 4 frozen layers.
+MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_mmview")
 ANCHOR = "RandomForest"
 INIT = 1000
 
