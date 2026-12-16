@@ -52,7 +52,8 @@ NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
 # or for a model outside MAINTAINED_MODELS, Frozen-S only.
-MISSING_REASONS: dict[tuple[str, str, str], str] = {}
+MISSING_REASONS: dict[tuple[str, str, str], str] = {
+    (encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME}
 
 
 def dataset_tier(dataset: str) -> str:

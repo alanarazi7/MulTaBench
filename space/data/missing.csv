@@ -1,4 +1,6 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
+LimiX-2 (MMView-S),LimiX-2,mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
+LimiX-2 (MMView-L),LimiX-2,large-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
 Mitra-v2 (LightTAR),Mitra-v2,lighttar,,,,,480,Frozen-S only
 Mitra-v2 (LightTAR-L),Mitra-v2,large-lighttar,,,,,480,Frozen-S only
 TabDPT (LightTAR-L),TabDPT,large-lighttar,,,,,480,Frozen-S only
