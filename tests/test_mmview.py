@@ -11,8 +11,8 @@ from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_pack
 from multabench.finetune.train_args import LoraArgs
 from multabench.interfaces.mmview import view_slot
 from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular, patched_init, view_members
-from multabench.interfaces.mmview_caches import (CACHE_DIR_ENV, ENCODERS, LAYERS, SEEDS, MMViewCache,
-                                                 download_mmview_cache, list_mmview_jobs)
+from multabench.interfaces.mmview_caches import LAYERS, SEEDS, list_mmview_jobs
+from multabench.interfaces.mmview_hub import CACHE_DIR_ENV, ENCODERS, MMViewCache, download_mmview_cache
 
 TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
 CPU = torch.device("cpu")

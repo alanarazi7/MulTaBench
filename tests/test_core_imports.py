@@ -13,4 +13,5 @@ def test_the_core_imports_no_bench_package():
             "load_split, parse_encoder, repo_name, revision, score); "
             f"print([m for m in {BENCH_ONLY} if m in sys.modules])")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
-    assert out.strip() == "[]"
+    # The last line, as a library may print a warning first.
+    assert out.strip().splitlines()[-1] == "[]", out

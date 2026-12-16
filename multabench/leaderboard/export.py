@@ -16,7 +16,7 @@ from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR
                                         MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR, TFIDF_RESULTS_DIR,
                                         TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
-from multabench.interfaces.mmview_caches import ENCODERS as MMVIEW_CACHES
+from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES
 from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, with_tar_encode_times
 from multabench.result_keys import ResultKey, RunStatus
 
