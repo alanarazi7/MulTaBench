@@ -16,7 +16,7 @@ from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
 from multabench.encoders.constants import LIGHTTAR_ENCODERS, ImageEncoder, TextEncoder
 from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned
-from multabench.interfaces.mmview_caches import ENCODERS as MMVIEW_CACHES, MMViewCache, download_mmview_cache
+from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES, MMViewCache, download_mmview_cache
 
 EMBEDDING_COST_CSV = os.path.join(os.path.dirname(__file__), "embedding_cost.csv")
 TAR_SUFFIX = "-tar"

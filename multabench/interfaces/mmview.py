@@ -25,7 +25,8 @@ from multabench.datasets.all_datasets import Modality, dataset_modality
 from multabench.embeddings.hub import CachedEmbeddings, read_embeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.constants import ImageEncoder, TextEncoder
-from multabench.interfaces.mmview_caches import K, N_VIEWS, MMViewCache, download_mmview_cache
+from multabench.interfaces.mmview_caches import K, N_VIEWS
+from multabench.interfaces.mmview_hub import MMViewCache, download_mmview_cache
 
 # A run's frozen encoder sets MMView's: (its layer cache, its adapter cache).
 CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMALL_MMVIEW),

@@ -25,7 +25,7 @@ def pin_main():
     from multabench.datasets.all_datasets import MulTaBenchDatasetID
     from multabench.datasets.hub import hf_repo_id
     from multabench.embeddings.hub import CACHED_ENCODERS, embeddings_repo_id
-    from multabench.interfaces.mmview_caches import MMViewCache
+    from multabench.interfaces.mmview_hub import MMViewCache
 
     api = HfApi()
     repos = [hf_repo_id(d) for d in MulTaBenchDatasetID] + [embeddings_repo_id(e) for e in CACHED_ENCODERS]
