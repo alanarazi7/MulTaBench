@@ -1,0 +1,13 @@
+# TabPFN-4's venv, locked in requirements-tabpfn4.txt: tabpfn-client needs a newer pydantic-settings than
+# requirements.txt, whose pins of the encoders' stack are kept here, so its runs embed as the others do.
+autogluon-core==1.5.0
+lighttar==0.2.2
+numpy==2.3.5
+pandas==2.3.3
+peft==0.18.0
+pyarrow==20.0.0
+scikit-learn==1.6.1
+skrub==0.10.1
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.57.3

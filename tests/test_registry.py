@@ -6,8 +6,8 @@ import pytest
 
 REPO_DIR = os.path.join(os.path.dirname(__file__), "..")
 MODEL_PACKAGES = ["autogluon.multimodal", "catboost", "causilo", "exaonetabular", "inference", "lightgbm", "pytabkit",
-                  "sap_rpt_oss", "sdm", "tabarena", "tabdpt", "tabfm", "tabicl", "tabldm", "tabpfn", "tabpfn_extensions",
-                  "tabsil", "tabstar", "xgboost"]
+                  "sap_rpt_oss", "sdm", "tabarena", "tabdpt", "tabfm", "tabicl", "tabldm", "tabpfn", "tabpfn_client",
+                  "tabpfn_extensions", "tabsil", "tabstar", "xgboost"]
 BLOCK_AND_IMPORT = f"""
 import importlib.abc, sys
 class Block(importlib.abc.MetaPathFinder):
@@ -41,3 +41,13 @@ def test_a_rejected_tabpfn_token_stops_the_run(monkeypatch):
     assert "rejects TABPFN_TOKEN" in TabPFN3p5.env_error() and TabPFNv2.env_error() is None
     monkeypatch.setattr(browser_auth, "verify_token", lambda token, api_url: None)
     assert TabPFN3p5.env_error() is None
+
+
+def test_api_slots_cap_the_requests_in_flight(tmp_path):
+    from multabench.baselines.tabpfn4_api import api_slot
+    with api_slot(slots=2, slots_dir=str(tmp_path)), api_slot(slots=2, slots_dir=str(tmp_path)):
+        third = f"from multabench.baselines.tabpfn4_api import api_slot\nwith api_slot(2, {str(tmp_path)!r}, 0.1): pass"
+        waiter = subprocess.Popen([sys.executable, "-c", third], cwd=REPO_DIR)
+        with pytest.raises(subprocess.TimeoutExpired):
+            waiter.wait(timeout=2)
+    assert waiter.wait(timeout=10) == 0

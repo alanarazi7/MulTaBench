@@ -57,6 +57,8 @@ tabdpt = ["tabdpt >= 1.1.9"]
 # With the output coding TabPFN-v2 and v2.5 take above ten classes.
 tabpfn = ["tabpfn >= 9.2.0", "tabpfn-extensions[many_class] >= 0.6.1"]
 tabstar = ["tabstar >= 1.2.2"]
+# TabPFN-4 runs only on Prior Labs' API; its client has its own lock, requirements-tabpfn4.txt, and venv.
+tabpfn4 = ["tabpfn-client == 0.11.6"]
 # TabFM itself is git-pinned; this is the output coding of more than ten classes.
 tabfm = ["tabpfn-extensions[many_class] >= 0.6.1"]
 # Needs torch>=2.13, so it has its own lock, requirements-causilo.txt, and venv.
