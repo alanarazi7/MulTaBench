@@ -67,6 +67,9 @@ is cached per fold, like the tuned encoders, under `<dataset>/<size>/fold_<k>/`,
 The input is the row's cells as CASE reads them, every column but the target, joined by tabs, and its embedding the
 3840-dimensional hidden state, in float16. The cache keeps the raw embeddings, so a run fits its own PCA on them.
 
+The TG-Qwen interface, `multabench/embeddings-tgqwen`, is cached per fold the same way. Its input is the
+row's cells as text, every column but the target, and its embedding the 5120-dimensional hidden state, in float16.
+
 MMView (`multabench/interfaces/mmview.py`) reads two caches per encoder. `e5-<size>-layers` and `dino-<size>-layers`
 are frozen, once per dataset: E5's last 8 hidden states, pooled and normalized as `e5-<size>`, and DINO's last 2 CLS
 tokens after its final norm, as `dino-<size>`. `e5-<size>-mmview` and `dino-<size>-mmview` are tuned per fold, on the
