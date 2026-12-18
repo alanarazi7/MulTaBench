@@ -62,11 +62,11 @@ def call_api(call: Callable[[], T]) -> T:
             time.sleep(30 * attempt)
 
 
-class TabPFN4Plus(TabularModel):
-    """TabPFN-4 on Prior Labs' API as create_default_for_version serves it, TabArena's and STRABLE's TabPFN-4-Plus."""
+class TabPFN4(TabularModel):
+    """TabPFN-4 on Prior Labs' API, as create_default_for_version("v4") serves it."""
 
-    MODEL_NAME = "TabPFN-4-Plus"
-    SHORT_NAME = "tabpfn4plus"
+    MODEL_NAME = "TabPFN-4"
+    SHORT_NAME = "tabpfn4"
     USE_VAL_SPLIT = False
     USE_MEDIAN_FILLING = False
     USE_CATEGORICAL_ENCODING = False
@@ -93,4 +93,4 @@ class TabPFN4Plus(TabularModel):
         call_api(lambda: self.model_.fit(x_train, y_train))
 
     def predict_from_processed(self, x: DataFrame) -> np.ndarray:
-        return call_api(lambda: super(TabPFN4Plus, self).predict_from_processed(x))
+        return call_api(lambda: super(TabPFN4, self).predict_from_processed(x))

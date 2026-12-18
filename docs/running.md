@@ -48,7 +48,7 @@ that fails still writes its JSON, with `"status": "error"` and the error, and ex
 reruns it. A model that can't run without a variable (`REQUIRED_ENV`), such as `TABPFN_TOKEN` for TabPFN-v2.5, 3, 3.5
 and 3.5-Fast, stops before running and writes no JSON when it is unset, or when the licence server rejects it; jobs on
 other machines must be passed it, as they don't read your `.env`.
-TabPFN-4-Plus (`tabpfn4plus`, in `.venv-tabpfn4`) runs on Prior Labs' API with the same key, on a CPU node. Its runs
+TabPFN-4 (`tabpfn4`, in `.venv-tabpfn4`) runs on Prior Labs' API with the same key, on a CPU node. Its runs
 share at most 10 requests in flight, to avoid rate limits, through lock files in `TABPFN_API_SLOTS_DIR` (default
 `~/.cache/multabench/tabpfn-api-slots`, on a filesystem all its jobs see); sweep it with `--max_parallel 10`.
 `--help` lists the available models. `--text_encoder` picks how text columns are embedded: `tfidf`, frozen

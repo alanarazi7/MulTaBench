@@ -25,7 +25,7 @@ from multabench.baselines.tabicl_v2 import TabICLv2
 from multabench.baselines.tabldm import XiaomiTabLDM
 from multabench.baselines.tabm import TabM
 from multabench.baselines.tabpfn import TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFNv2, TabPFNv2p5
-from multabench.baselines.tabpfn4_api import TabPFN4Plus
+from multabench.baselines.tabpfn4_api import TabPFN4
 from multabench.baselines.tabsil import TabSil15
 from multabench.baselines.tabstar_v1p1 import TabSTARv1p1
 from multabench.baselines.xgboost import XGBoost
@@ -50,7 +50,7 @@ BASELINES = [TabSTARv1p1,
              AutoGluonMM,
              ConTextTab,
              TabPFNv2, TabPFNv2p5,
-             TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFN4Plus,
+             TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFN4,
              KumoTabular, KumoTabularMedium, KumoTabularSmall,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
