@@ -5,6 +5,11 @@ TG-Qwen-27B's row embeddings) on the folds cached so far. These are branch runs,
 come from `master` with `--official`, once the cache is complete.
 
 - `TGQwen-Causilo 1.5.csv`: 215 runs, 40 text datasets, 10k, e5-small, cache revision `7413b5b` (215 of 238 folds).
+- `embedding_cost.csv`: each cached fold's model load and embedding seconds, all on an RTX PRO 6000 (96 GB), not the
+  cache's reference A100: median 837 s a fold (245 s loading), at most 99 minutes (Melbourne Airbnb, long texts),
+  63 GPU-hours for the 215 folds.
+- `smoke/`: TGQwen-RandomForest and TGQwen-TabPFN-v2.5 on fold 0 of Babies prices and Wine review, from the smoke cache
+  at `e34554f`; TabPFN-v2.5 ran on CPU for Babies prices.
 - `compare.py`: the tables below, against the leaderboard's Causilo 1.5 runs on the same folds
   (`PYTHONPATH=. python analysis/tgqwen_preview/compare.py --elo`).
 

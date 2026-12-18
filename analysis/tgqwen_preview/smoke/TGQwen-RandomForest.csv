@@ -1,0 +1,3 @@
+model,dataset,text_encoder,image_encoder,size,fold,status,metric,test_score,test_error,train_time_per_1k_s,inference_time_per_1k_s,train_embedding_time_per_1k_s,inference_embedding_time_per_1k_s,n_train,n_test,gpu_type,cpu_name,cpu_cores,git,timestamp,error
+TGQwen-RandomForest,MUL_TEXT_WINE_REVIEW,e5-small,,10k,0,ok,log_loss,-1.027730713794809,1.027730713794809,0.7151689529418945,0.04494047164916992,0.0,0.0,10000,5000,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,8,e34554f,2026-12-17 23:25:30,
+TGQwen-RandomForest,REG_TEXT_BABIES_PRICES,e5-small,,10k,0,ok,root_mean_squared_error,-20.683576559626786,20.683576559626786,2.4530926988539794,0.0873889191664074,0.0,0.0,3390,1695,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,8,e34554f,2026-12-17 23:22:52,
