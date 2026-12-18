@@ -6,7 +6,8 @@ from multabench.benchmark.splits import Size
 from multabench.benchmark import sweep
 from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENCODERS,
                                         encoder_pairs, list_runs, pending_runs, prefetch, sbatch_commands,
-                                        select_datasets, unmaintained_runs, venv_python, write_jobs_file)
+                                        select_datasets, unmaintained_runs, venv_python, write_jobs_file,
+                                        write_slurm_script)
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 
@@ -79,6 +80,12 @@ def test_sbatch_commands_split_large_arrays():
         "sbatch --array=0-999%50 --export=ALL,OFFSET=1000 --gres=gpu:1 s.sbatch",
         "sbatch --array=0-499%50 --export=ALL,OFFSET=2000 --gres=gpu:1 s.sbatch",
     ]
+
+
+def test_slurm_script_runs_one_task(tmp_path):
+    script = tmp_path / "s.sbatch"
+    write_slurm_script(str(script), jobs_file="jobs.txt", repo_dir="/repo", log_dir="logs")
+    assert 'eval "srun --ntasks=1 ${SLURM_CPUS_PER_TASK:+' in script.read_text()
 
 
 def test_select_datasets_by_modality():
