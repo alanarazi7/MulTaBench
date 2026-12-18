@@ -4,6 +4,13 @@ LimiX-2 (MMView-L),LimiX-2,large-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classificat
 Mitra-v2 (LightTAR),Mitra-v2,lighttar,,,,,480,Frozen-S only
 Mitra-v2 (LightTAR-L),Mitra-v2,large-lighttar,,,,,480,Frozen-S only
 TabDPT (LightTAR-L),TabDPT,large-lighttar,,,,,480,Frozen-S only
+TabPFN-4 (TAR-S),TabPFN-4,tar,,,,,480,Not run yet
+TabPFN-4 (Frozen-L),TabPFN-4,large,,,,,480,Not run yet
+TabPFN-4 (TAR-L),TabPFN-4,large-tar,,,,,480,Not run yet
+TabPFN-4 (TF-IDF),TabPFN-4,tfidf,,,,,240,Not run yet
+TabPFN-4 (TILE),TabPFN-4,tile,,,,,240,Not run yet
+TabPFN-4 (LightTAR),TabPFN-4,lighttar,,,,,480,Not run yet
+TabPFN-4 (LightTAR-L),TabPFN-4,large-lighttar,,,,,480,Not run yet
 TabSil 1.5 (TAR-S),TabSil 1.5,tar,,,,,480,Frozen-S only
 TabSil 1.5 (Frozen-L),TabSil 1.5,large,,,,,480,Frozen-S only
 TabSil 1.5 (TAR-L),TabSil 1.5,large-tar,,,,,480,Frozen-S only
