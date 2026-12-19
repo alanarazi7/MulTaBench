@@ -7,10 +7,11 @@ embeddings.npz, which maps every input, exactly as the encoder got it, to its em
 and the hardware it ran on. A run looks its own inputs up, so a cached embedding is never paired with a different text
 or image, and a changed dataset raises instead. The TILE interface embeds a string cell in the context of its row, so
 its input is the serialized row, and its embedding all the row's string cells, (features, hidden) in float16. The CASE
-interface embeds whole rows after a context of the fold's training rows, so it is cached per fold, keyed by the row's
-cells, in float16. LightTAR's caches are per fold too, keyed by each row's index and text cells or image path, with its
-features. Legacy LightTAR's text cache has only E5's middle layer, as its frozen E5's cache already has the last; its
-image cache has DINO's last and middle layers' CLS tokens, (inputs, 2, hidden), before DINO's final norm.
+and TG-Qwen interfaces embed whole rows after a context of the fold's training rows, so they are cached per fold, keyed
+by the row's cells, in float16. LightTAR's caches are per fold too, keyed by each row's index and text cells or image
+path, with its features. Legacy LightTAR's text cache has only E5's middle layer, as its frozen E5's cache already
+has the last; its image cache has DINO's last and middle layers' CLS tokens, (inputs, 2, hidden), before DINO's final
+norm.
 """
 import json
 import os
@@ -47,10 +48,11 @@ CACHED_ENCODERS = (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL, TextEncoder.E5
                    TextEncoder.E5_LARGE_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY,
                    TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020,
                    TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
-                   TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR, Interface.TILE, Interface.CASE)
+                   TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR, Interface.TILE, Interface.CASE,
+                   Interface.TGQWEN)
 # TILE's caches add up to about 66 GB, so they are built, fetched and prefetched only when asked for, as are CASE's,
-# which are built in its own venv.
-DEFAULT_ENCODERS = tuple(e for e in CACHED_ENCODERS if e not in (Interface.TILE, Interface.CASE))
+# and TG-Qwen's, which are built in their own venvs.
+DEFAULT_ENCODERS = tuple(e for e in CACHED_ENCODERS if e not in (Interface.TILE, Interface.CASE, Interface.TGQWEN))
 
 
 def parse_encoder(encoder: str) -> CachedEncoder:

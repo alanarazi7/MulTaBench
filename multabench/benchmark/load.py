@@ -150,6 +150,11 @@ def load_embeddings(dataset: str | MulTaBenchDatasetID, fold: int, size: Size = 
         x = _load_columns(dataset, columns=cache.meta["features"], data_dir=data_dir)
         return SplitEmbeddings(train={"rows": case_rows(cache, x.iloc[train_idx])},
                                test={"rows": case_rows(cache, x.iloc[test_idx])}, meta=cache.meta)
+    if encoder == Interface.TGQWEN:
+        from multabench.interfaces.tgqwen.rows import tgqwen_rows
+        x = _load_columns(dataset, columns=cache.meta["features"], data_dir=data_dir)
+        return SplitEmbeddings(train={"rows": tgqwen_rows(cache, x.iloc[train_idx])},
+                               test={"rows": tgqwen_rows(cache, x.iloc[test_idx])}, meta=cache.meta)
     x = _load_columns(dataset, columns=cache.meta["features"], data_dir=data_dir)
     if encoder in LIGHTTAR_ENCODERS:
         return SplitEmbeddings(**_lookup_lighttar(cache, x, encoder, train_idx, test_idx), meta=cache.meta)

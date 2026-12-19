@@ -25,6 +25,7 @@ from multabench.embeddings.hub import (CachedEncoder, encoder_inputs, encoder_sp
                                        write_embeddings)
 from multabench.interfaces.case.rows import case_row_keys, embed_case_rows, load_case
 from multabench.interfaces.constants import Interface
+from multabench.interfaces.tgqwen.rows import embed_tgqwen_rows, load_tgqwen, tgqwen_row_keys
 from multabench.interfaces.tile.rows import TileRows, get_tile_llm, tile_string_columns
 from multabench.utils.hardware import EMBEDDING_HARDWARE, get_hardware_dict, hardware_mismatches
 from multabench.utils.logging import get_current_commit_hash
@@ -37,8 +38,9 @@ IMAGE_CHUNK_ROWS = 4096
 def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path: str, device: torch.device,
                        size: Optional[Size] = None, fold: Optional[int] = None):
     """A frozen encoder embeds every row of the dataset. A tuned one is fine-tuned on the fold's training rows, as a run
-    would, then embeds the fold's train and test rows; its LoRA adapter is saved next to the embeddings. CASE takes the
-    fold's training rows as its context instead, and LightTAR 0.2 (or its gate) is fitted on them and their target."""
+    would, then embeds the fold's train and test rows; its LoRA adapter is saved next to the embeddings. CASE and
+    TG-Qwen take the fold's training rows as their context instead, and LightTAR 0.2 (or its gate) is fitted on them
+    and their target."""
     meta: Dict[str, Any] = {"dataset": dataset.dataset_id.name, "encoder": str(encoder),
                             "model": encoder_spec(encoder).encoder_name}
     if is_tuned(encoder):
@@ -57,6 +59,8 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
     model, processor = None, None
     if features and encoder == Interface.CASE:
         model = load_case(split.x_train, split.y_train)
+    elif features and encoder == Interface.TGQWEN:
+        model = load_tgqwen(split.x_train, split.y_train, is_cls=dataset.is_cls, device=device)
     elif features and encoder in LIGHTTAR_ENCODERS:
         image_folder = dataset.image_folder if isinstance(encoder, ImageEncoder) else None
         model, train, gate = fit_lighttar(_lighttar_inputs(split.x_train, features, encoder), split.y_train, features,
@@ -71,11 +75,13 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
     elif features:
         model, processor = _load_frozen(encoder, device)
     load_seconds = pop_embedding_seconds()
-    finetuned = is_tuned(encoder) and encoder != Interface.CASE
+    finetuned = is_tuned(encoder) and encoder not in (Interface.CASE, Interface.TGQWEN)
     if encoder == Interface.TILE:
         inputs, embeddings, seconds = _encode_rows(x, dataset.image_column, features, device)
     elif encoder == Interface.CASE:
         inputs, embeddings, seconds = _encode_case_rows(x, model)
+    elif encoder == Interface.TGQWEN:
+        inputs, embeddings, seconds = _encode_tgqwen_rows(x, model)
     elif encoder in LIGHTTAR_ENCODERS:
         inputs, embeddings, seconds = _lighttar_rows(split, features, encoder, model, train)
     else:
@@ -94,7 +100,7 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
 def _features(x: DataFrame, dataset: MultimodalDataset, encoder: CachedEncoder) -> List[str]:
     if encoder == Interface.TILE:
         return sorted(tile_string_columns(x, image_column=dataset.image_column))
-    if encoder == Interface.CASE:
+    if encoder in (Interface.CASE, Interface.TGQWEN):
         return list(x.columns)
     if isinstance(encoder, TextEncoder):
         return sorted(detect_feature_types(x, image_column=dataset.image_column).text_features)
@@ -186,6 +192,15 @@ def _encode_case_rows(x: DataFrame, case: Any) -> Tuple[List[str], np.ndarray, D
     """CASE: each distinct row of the fold embedded once, keyed by its cells."""
     keys = Series(case_row_keys(x), index=x.index).drop_duplicates()
     embeddings = embed_case_rows(case, x.loc[keys.index])
+    seconds = {"rows": pop_embedding_seconds()}
+    print(f"Embedded {len(keys)} distinct rows of {len(x)} in {seconds['rows']:.0f}s")
+    return keys.tolist(), embeddings, seconds
+
+
+def _encode_tgqwen_rows(x: DataFrame, tg: Any) -> Tuple[List[str], np.ndarray, Dict[str, float]]:
+    """TG-Qwen: each distinct row of the fold embedded once, keyed by its cells."""
+    keys = Series(tgqwen_row_keys(x), index=x.index).drop_duplicates()
+    embeddings = embed_tgqwen_rows(tg, x.loc[keys.index])
     seconds = {"rows": pop_embedding_seconds()}
     print(f"Embedded {len(keys)} distinct rows of {len(x)} in {seconds['rows']:.0f}s")
     return keys.tolist(), embeddings, seconds
