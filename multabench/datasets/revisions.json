@@ -66,7 +66,7 @@
   "multabench/embeddings-e5-small-lighttar-legacy": "1a2b5a1acac46c2c5bbd2bca83c447c820519c21",
   "multabench/embeddings-e5-small-mmview": "b0f06b6c1994edec7d026a0dcef93f87354d64b9",
   "multabench/embeddings-e5-small-tar": "8d71e1f7e48d355af2af18bf2bab841d5c6119ae",
-  "multabench/embeddings-tgqwen": "7413b5b04d6bd0b594aae1b452edb05df50a3969",
+  "multabench/embeddings-tgqwen": "91ead45cf8850c970ea92b7e6ccf3905bbe185b7",
   "multabench/embeddings-tile": "bb5c7dba99e531825f2609d8858b41a4a8577623",
   "multabench/extended-img-cls-ham10000-lesion": "bbc8e59272e5e8bdfacb14583803ef46b4cf6731",
   "multabench/extended-img-cls-hearthstone-class": "1ebba1b261a9cac926bac998a82a443a110778c3",
