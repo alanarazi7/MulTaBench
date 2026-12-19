@@ -1,5 +1,6 @@
 """MMView's models (interfaces/mmview.py), their baselines unchanged: TabPFN-3.5, Kumo-Tabular and LimiX-2 with each
-member of their default ensembles reading its own view; Causilo 1.5, TabFM and TabICLv2 with a share of it per view.
+member of their default ensembles reading its own view; Causilo 1.5, TabFM, TabICLv2 and TabPFN-4 with a share of it
+per view.
 No wrapper adds members: compute stays that of the plain model."""
 import functools
 import importlib
@@ -17,6 +18,7 @@ from multabench.baselines.limix2 import LimiX2
 from multabench.baselines.tabfm import TabFM
 from multabench.baselines.tabicl_v2 import TabICLv2
 from multabench.baselines.tabpfn import TabPFN3p5
+from multabench.baselines.tabpfn4_api import TabPFN4
 from multabench.constants import SEED
 from multabench.interfaces.mmview import MMView
 from multabench.interfaces.mmview_caches import N_VIEWS
@@ -214,6 +216,12 @@ class MMViewTabICLv2(MMViewShare):
     ESTIMATORS, MEMBERS = ("tabicl.TabICLClassifier", "tabicl.TabICLRegressor"), (8, 8)
 
 
+class MMViewTabPFN4(MMViewShare):
+    """The API builds TabPFN-4's ensemble, 4 members by default, so views 0, 2, 4 and 6 each fit one member there."""
+    TABULAR_MODEL = TabPFN4
+    ESTIMATORS, MEMBERS = ("tabpfn_client.TabPFNClassifier", "tabpfn_client.TabPFNRegressor"), (4, 4)
+
+
 class MMViewLimiX2(MMViewPerFit):
     TABULAR_MODEL = LimiX2
 
@@ -226,4 +234,5 @@ class MMViewLimiX2(MMViewPerFit):
         return patched_init([_import("inference.v2_0.predictor.LimiXPredictor")], keep)
 
 
-MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular, MMViewCausilo15, MMViewLimiX2, MMViewTabFM, MMViewTabICLv2]
+MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular, MMViewCausilo15, MMViewLimiX2, MMViewTabFM, MMViewTabICLv2,
+                 MMViewTabPFN4]

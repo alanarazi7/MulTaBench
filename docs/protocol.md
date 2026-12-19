@@ -76,7 +76,7 @@ The 22 maintained models also ran the same gated LightTAR 0.2.2 on the large enc
 `--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
 runs are in `multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`.
 
-TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5, TabFM and LimiX-2 also ran wrapped by MMView (see
+TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5, TabFM, LimiX-2 and TabPFN-4 also ran wrapped by MMView (see
 [embeddings](embeddings.md)), whose 8 views of the small encoders are 4 copies of TAR-S fine-tuned with seeds 42 to 45
 and 4 frozen layers; each view reads one share of the model's default ensemble (see Interfaces). Those runs are in
 `multabench/leaderboard/models_mmview/`, as a tenth entry, e.g. `TabPFN-3.5 (MMView-S)`, listed only for the models
