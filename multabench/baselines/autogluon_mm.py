@@ -47,6 +47,7 @@ class AutoGluonMM(TabularModel):
     USE_CATEGORICAL_ENCODING = False
     USE_TEXT_EMBEDDINGS = False
     USE_TARGET_ENCODER = True
+    READS_IMAGE_FILES = True
 
     def initialize_model(self):
         return None

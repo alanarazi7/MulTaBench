@@ -29,6 +29,7 @@ class TIMF(TabularModel):
     USE_CATEGORICAL_ENCODING = True
     USE_TEXT_EMBEDDINGS = True
     USE_TARGET_ENCODER = True
+    READS_IMAGE_FILES = True
 
     def initialize_model(self):
         return None
