@@ -33,8 +33,9 @@ ConTextTab, Kumo and TabFM are pinned to a git commit, which PyPI doesn't allow 
 lists them. `init.sh` sets up the shared `.venv` from `requirements.txt`, which locks the core, every extra and those
 three. A model whose requirements conflict with that lock declares its own venv in its wrapper (`ENV`), locked in
 `requirements-<ENV>.txt` and set up with `source init.sh <ENV>`: Causilo, which needs a newer torch, runs in
-`.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, and LimiX-2 in `.venv-limix2`, on the
-Python 3.12 its lock names. `sweep.py` writes each model's venv python into its jobs, so one sweep covers every model.
+`.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, LimiX-2 in `.venv-limix2`, on the
+Python 3.12 its lock names, and TIMF and TI-Adapter, which need TabPFN 10.3, in `.venv-timf`. `sweep.py` writes each
+model's venv python into its jobs, so one sweep covers every model.
 Every lock has LightTAR 0.2.0, the `lighttar` extra, for the `-lighttar` encoders; the `-lighttar-legacy` runs used
 0.1.0, the `lighttar-legacy` extra: `pip install lighttar==0.1.0` in a venv to rerun them.
 

@@ -71,6 +71,8 @@ mitra2 = ["autogluon.tabular[mitra] >= 1.6, < 1.7"]
 # Needs scikit-learn>=1.7 and torch>=2.11: its own lock, requirements-tabsil.txt, and venv.
 tabsil = ["tabsil == 0.2.2"]
 autogluon-mm = ["autogluon.multimodal"]
+# TIMF and TI-Adapter need tabpfn>=10.3: their own lock, requirements-timf.txt, and venv.
+timf = ["timf-tiadapter == 0.1.2"]
 # LightTAR 0.2.2 (with LightGBM for its gate) for the -lighttar encoders, 0.2.0 for -lighttar-020, 0.1.0 for
 # -lighttar-legacy; each replaces the others in any env.
 lighttar = ["lighttar == 0.2.2", "lightgbm"]
