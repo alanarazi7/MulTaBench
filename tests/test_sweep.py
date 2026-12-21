@@ -8,7 +8,8 @@ from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENC
                                         encoder_pairs, list_runs, pending_runs, prefetch, sbatch_commands,
                                         select_datasets, unmaintained_runs, venv_python, write_jobs_file,
                                         write_slurm_script)
-from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
+from multabench.datasets.all_datasets import (BENCHMARK_DATASETS, PENDING_DATASETS, Modality, MulTaBenchDatasetID,
+                                             dataset_modality)
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 
 TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING
@@ -92,7 +93,13 @@ def test_select_datasets_by_modality():
     text = select_datasets(None, [Modality.TEXT])
     assert len(text) == 40 and all(dataset_modality(d) == Modality.TEXT for d in text)
     assert select_datasets([TEXT.name, "MUL_IMAGE_PETFINDER"], [Modality.TEXT]) == [TEXT]
-    assert select_datasets(None, None) == list(MulTaBenchDatasetID)
+    assert select_datasets(None, None) == BENCHMARK_DATASETS
+
+
+def test_a_pending_dataset_runs_only_when_named():
+    pending = MulTaBenchDatasetID.MUL_TEXT_PRODUCT_SENTIMENT_V2
+    assert pending in PENDING_DATASETS and pending not in select_datasets(None, None)
+    assert select_datasets([pending.name], None) == [pending]
 
 
 def test_prefetch_downloads_each_dataset_and_its_cached_embeddings_once(monkeypatch):

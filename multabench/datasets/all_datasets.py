@@ -1,4 +1,4 @@
-"""The 80 MulTaBench datasets. Each ID's value is its Hugging Face repo name; credit and licensing belong to the
+"""The 80 MulTaBench datasets and pending ones. Each ID's value is its HF repo name; credit and licensing belong to the
 source in MULTABENCH_SOURCES."""
 from enum import Enum, unique
 
@@ -32,6 +32,7 @@ class MulTaBenchDatasetID(Enum):
     MUL_TEXT_DATA_SCIENTIST_SALARY = "core-text-cls-data-scientist-salary"
     MUL_TEXT_MICHELIN_RESTAURANTS = "core-text-cls-michelin-restaurants"
     MUL_TEXT_PRODUCT_SENTIMENT = "core-text-cls-product-sentiment"
+    MUL_TEXT_PRODUCT_SENTIMENT_V2 = "core-text-cls-product-sentiment-v2"
     MUL_TEXT_SPOTIFY_GENRES = "core-text-cls-spotify-genres"
     MUL_TEXT_US_ACCIDENTS = "core-text-cls-us-accidents"
     MUL_TEXT_WINE_REVIEW = "core-text-cls-wine-review"
@@ -178,6 +179,7 @@ MULTABENCH_SOURCES: dict[MulTaBenchDatasetID, str] = {
     MulTaBenchDatasetID.MUL_TEXT_DATA_SCIENTIST_SALARY: "https://www.openml.org/search?type=data&id=46664",
     MulTaBenchDatasetID.MUL_TEXT_MICHELIN_RESTAURANTS: "https://www.kaggle.com/datasets/ngshiheng/michelin-guide-restaurants-2021",
     MulTaBenchDatasetID.MUL_TEXT_PRODUCT_SENTIMENT: "https://www.openml.org/search?type=data&id=46651",
+    MulTaBenchDatasetID.MUL_TEXT_PRODUCT_SENTIMENT_V2: "https://data.world/crowdflower/brands-and-product-emotions",
     MulTaBenchDatasetID.MUL_TEXT_SPOTIFY_GENRES: "https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset",
     MulTaBenchDatasetID.MUL_TEXT_US_ACCIDENTS: "https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents",
     MulTaBenchDatasetID.MUL_TEXT_WINE_REVIEW: "https://www.openml.org/search?type=data&id=46653",
@@ -234,6 +236,10 @@ MULTABENCH_SOURCES: dict[MulTaBenchDatasetID, str] = {
     MulTaBenchDatasetID.REG_IMAGE_AIRBNB_NYC: "https://www.kaggle.com/datasets/dominoweir/inside-airbnb-nyc",
 }
 
+# Datasets not on the benchmark yet: they run when named, but sweeps, listings and the leaderboard leave them out.
+# V2 has PRODUCT_SENTIMENT's class names Positive and No Sentiment swapped back, as in the CrowdFlower source.
+PENDING_DATASETS = {MulTaBenchDatasetID.MUL_TEXT_PRODUCT_SENTIMENT_V2}
+BENCHMARK_DATASETS = [d for d in MulTaBenchDatasetID if d not in PENDING_DATASETS]
 
 for _d in MulTaBenchDatasetID:
     assert is_image_dataset(_d) != is_text_dataset(_d), f"Dataset {_d.name} must be exactly one of image or text"

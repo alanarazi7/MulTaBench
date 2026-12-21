@@ -1,7 +1,7 @@
 import pytest
 
 from multabench import Modality, SupervisedTask, Tier, list_datasets
-from multabench.datasets.all_datasets import MulTaBenchDatasetID
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS, MulTaBenchDatasetID
 from multabench.datasets.hub import hf_repo_id
 from multabench.datasets.info import dataset_info
 from multabench.datasets.revisions import revision
@@ -10,12 +10,12 @@ from multabench.leaderboard.export import dataset_tier
 
 
 def test_every_dataset_is_listed_once():
-    assert [i.id for i in list_datasets()] == list(MulTaBenchDatasetID)
+    assert [i.id for i in list_datasets()] == BENCHMARK_DATASETS and len(BENCHMARK_DATASETS) == 80
 
 
 def test_the_filters_partition_the_datasets():
     for values, key in [(Modality, "modality"), (SupervisedTask, "task"), (Tier, "tier")]:
-        assert sum(len(list_datasets(**{key: v})) for v in values) == len(MulTaBenchDatasetID)
+        assert sum(len(list_datasets(**{key: v})) for v in values) == len(BENCHMARK_DATASETS)
 
 
 def test_filters_take_strings():
