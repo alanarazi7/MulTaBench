@@ -25,6 +25,7 @@
   "multabench/core-text-cls-kickstarter-funding": "4823a0268d8be89f4736d862cc36412189c94581",
   "multabench/core-text-cls-michelin-restaurants": "b8d1c811b98d3e2c3d14eced166e32828f8a7f98",
   "multabench/core-text-cls-product-sentiment": "d5b055573bf145637c8514f7f50712597f9ce04f",
+  "multabench/core-text-cls-product-sentiment-v2": "9dd1071bbba3fdef4f9ac325092e1d4773da2fe4",
   "multabench/core-text-cls-spotify-genres": "e97feb3f63dd99d1650dd87de80110ac6c57663a",
   "multabench/core-text-cls-us-accidents": "d1430ed9e36171244e4d16dc7d413bac8f752b33",
   "multabench/core-text-cls-wine-review": "e8d79f9dbb8e3082d2b54ef2680b6266880e0cfb",
