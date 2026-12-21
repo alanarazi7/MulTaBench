@@ -81,7 +81,8 @@ def evaluate_on_dataset(model_cls: Type[TabularModel],
                         image_encoder: ImageEncoder | None = None) -> Dict:
     print(f"Running model {model_cls.MODEL_NAME} over dataset {dataset_id} with fold {fold}")
     # Cached image embeddings are looked up by file name, so the image files aren't downloaded.
-    dataset = load_multabench_dataset(dataset_id, with_image_files=image_encoder not in CACHED_ENCODERS)
+    with_image_files = model_cls.READS_IMAGE_FILES or image_encoder not in CACHED_ENCODERS
+    dataset = load_multabench_dataset(dataset_id, with_image_files=with_image_files)
     return evaluate_on_loaded_dataset(
         model_cls=model_cls,
         dataset=dataset,

@@ -172,8 +172,10 @@ def test_data_dir_files_skips_encoders_the_dataset_does_not_use():
     assert join(IMAGE.value, "images") not in data_dir_files(IMAGE, encoders=[], with_image_files=False)
 
 
-@pytest.mark.parametrize("image_encoder, with_images", [(ImageEncoder.DINO_SMALL_LIGHTTAR, False), (None, True)])
-def test_the_benchmark_fetches_image_files_only_without_a_cache(monkeypatch, image_encoder, with_images):
+@pytest.mark.parametrize("image_encoder, reads_files, with_images", [(ImageEncoder.DINO_SMALL_LIGHTTAR, False, False),
+                                                                     (None, False, True),
+                                                                     (ImageEncoder.DINO_SMALL_LIGHTTAR, True, True)])
+def test_the_benchmark_fetches_image_files_only_when_needed(monkeypatch, image_encoder, reads_files, with_images):
     from multabench.baselines.benchmarks import evaluate
     asked = []
 
@@ -182,6 +184,6 @@ def test_the_benchmark_fetches_image_files_only_without_a_cache(monkeypatch, ima
         raise StopIteration
     monkeypatch.setattr(evaluate, "load_multabench_dataset", stop)
     with pytest.raises(StopIteration):
-        evaluate.evaluate_on_dataset(type("M", (), {"MODEL_NAME": "m"}), IMAGE, fold=0, device=None,
-                                     image_encoder=image_encoder)
+        model = type("M", (), {"MODEL_NAME": "m", "READS_IMAGE_FILES": reads_files})
+        evaluate.evaluate_on_dataset(model, IMAGE, fold=0, device=None, image_encoder=image_encoder)
     assert asked == [with_images]

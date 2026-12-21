@@ -37,6 +37,8 @@ class TabularModel:
     # Categorical columns as pandas' category dtype, with the training values as categories, for models that read it.
     USE_CATEGORY_DTYPE = False
     NEEDS_GPU = True
+    # Reads the image files itself, so a run downloads them even when the image embeddings are cached.
+    READS_IMAGE_FILES = False
     # A model whose requirements conflict with the shared .venv runs in its own, .venv-<ENV>, from requirements-<ENV>.txt.
     ENV: Optional[str] = None
     # Variables a run can't do without, e.g. a licence token; benchmark.py stops before running if one is unset.
