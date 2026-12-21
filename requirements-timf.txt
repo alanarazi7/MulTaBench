@@ -344,7 +344,7 @@ tabpfn-extensions==0.7.0
     # via timf-tiadapter
 threadpoolctl==3.8.0
     # via scikit-learn
-timf-tiadapter==0.1.2
+timf-tiadapter==0.1.3
     # via multabench (pyproject.toml)
 tokenizers==0.23.3
     # via transformers
