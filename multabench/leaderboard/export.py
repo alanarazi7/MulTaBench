@@ -9,7 +9,7 @@ from joblib import Parallel, delayed
 
 from multabench.benchmark.maintained import MAINTAINED_MODELS
 from multabench.benchmark.splits import SPLITS
-from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS, Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
 from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR, LARGE_MMVIEW_RESULTS_DIR,
                                         LARGE_RESULTS_DIR, LARGE_TAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR,
@@ -72,8 +72,13 @@ def subsets(values: list[str]) -> list[list[str]]:
     return [list(c) for n in range(1, len(values) + 1) for c in itertools.combinations(values, n)]
 
 
+def benchmark_runs(runs: pd.DataFrame) -> pd.DataFrame:
+    """The runs on benchmark datasets; a pending dataset's runs stay off the board."""
+    return runs[runs[ResultKey.DATASET].isin([d.name for d in BENCHMARK_DATASETS])]
+
+
 def load_entries(dirs: dict[str, str] = ENCODING_DIRS) -> pd.DataFrame:
-    return entries({encoding: load_runs(results_dir) for encoding, results_dir in dirs.items()})
+    return entries({encoding: benchmark_runs(load_runs(results_dir)) for encoding, results_dir in dirs.items()})
 
 
 def entries(runs_by_encoding: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -91,7 +96,7 @@ def entries(runs_by_encoding: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
 
 def encoding_datasets(encoding: str) -> list[str]:
-    return [d.name for d in MulTaBenchDatasetID
+    return [d.name for d in BENCHMARK_DATASETS
             if encoding not in TEXT_ONLY_ENCODINGS or dataset_modality(d) == Modality.TEXT]
 
 

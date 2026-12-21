@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import List, Optional
 
-from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS, Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.hub import hf_repo_id
 from multabench.datasets.objects import SupervisedTask
 
@@ -36,6 +36,6 @@ def list_datasets(modality: Optional[Modality | str] = None, task: Optional[Supe
     """The datasets matching every filter given; task is a SupervisedTask or its name, e.g. "binary"."""
     if isinstance(task, str):
         task = SupervisedTask[task.upper()]
-    infos = [dataset_info(d) for d in MulTaBenchDatasetID]
+    infos = [dataset_info(d) for d in BENCHMARK_DATASETS]
     return [i for i in infos if (modality is None or i.modality == Modality(modality))
             and (task is None or i.task == task) and (tier is None or i.tier == Tier(tier))]

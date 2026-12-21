@@ -7,7 +7,7 @@ from huggingface_hub import HfApi
 
 from multabench.benchmark.splits import SPLITS
 from multabench.benchmark.sweep import csv_arg, run_local, sbatch_commands, write_jobs_file, write_slurm_script
-from multabench.datasets.all_datasets import MulTaBenchDatasetID
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS, MulTaBenchDatasetID
 from multabench.embeddings.hub import CACHED_ENCODERS, DEFAULT_ENCODERS, embeddings_repo_id, parse_encoder, repo_name
 from multabench.embeddings.jobs import list_jobs, pending_jobs
 
@@ -54,7 +54,7 @@ if __name__ == "__main__":
         upload(output_dir, args.encoders)
         sys.exit(0)
     jobs_file = os.path.abspath(args.jobs_file)
-    datasets = [MulTaBenchDatasetID[d] for d in args.datasets] if args.datasets else list(MulTaBenchDatasetID)
+    datasets = [MulTaBenchDatasetID[d] for d in args.datasets] if args.datasets else BENCHMARK_DATASETS
     jobs = list_jobs(encoders=args.encoders, datasets=datasets, folds=[int(f) for f in args.folds])
     pending = pending_jobs(jobs, output_dir=output_dir)
     print(f"{len(jobs)} jobs, {len(jobs) - len(pending)} already have their embeddings, {len(pending)} to run")

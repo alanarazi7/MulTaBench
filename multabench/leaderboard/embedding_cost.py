@@ -13,7 +13,7 @@ import os
 import pandas as pd
 
 from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS
-from multabench.datasets.all_datasets import MulTaBenchDatasetID
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS
 from multabench.encoders.constants import LIGHTTAR_ENCODERS, ImageEncoder, TextEncoder
 from multabench.embeddings.hub import CACHED_ENCODERS, META_JSON, download_embeddings, embeds_dataset, is_tuned
 from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES, MMViewCache, download_mmview_cache
@@ -32,7 +32,7 @@ def embedding_cost(encoders=(*CACHED_ENCODERS, *MMVIEW_COST_CACHES)) -> pd.DataF
     for encoder in encoders:
         built_as = MMVIEW_CACHES.get(encoder, encoder)
         download = download_mmview_cache if encoder in MMVIEW_CACHES else download_embeddings
-        for dataset in MulTaBenchDatasetID:
+        for dataset in BENCHMARK_DATASETS:
             if not embeds_dataset(built_as, dataset):
                 continue
             for fold in range(SPLITS) if is_tuned(built_as) else [None]:

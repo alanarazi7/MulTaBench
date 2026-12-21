@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, SPACE_DATA_DIR, WRAPS_SOME, cost,
-                                           encoding_leaderboards, leaderboards, load_entries, missing, per_dataset)
+from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, SPACE_DATA_DIR, WRAPS_SOME,
+                                           benchmark_runs, cost, encoding_leaderboards, leaderboards, load_entries,
+                                           missing, per_dataset)
 from multabench.result_keys import ResultKey
 
 
@@ -95,3 +96,8 @@ def test_only_tar_lighttar_and_mmview_entries_pay_fine_tuning(runs):
     finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
     tar = ["tar", "large-tar", "lighttar", "large-lighttar", "mmview", "large-mmview"]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()
+
+
+def test_a_pending_dataset_stays_off_the_board():
+    runs = pd.DataFrame({ResultKey.DATASET: ["MUL_TEXT_PRODUCT_SENTIMENT", "MUL_TEXT_PRODUCT_SENTIMENT_V2"]})
+    assert benchmark_runs(runs)[ResultKey.DATASET].tolist() == ["MUL_TEXT_PRODUCT_SENTIMENT"]

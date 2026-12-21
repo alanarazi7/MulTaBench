@@ -9,7 +9,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 from multabench.benchmark.load import download_dataset
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
-from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
+from multabench.datasets.all_datasets import BENCHMARK_DATASETS, Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.encoders.constants import (DEFAULT_IMAGE_ENCODER, DEFAULT_TEXT_ENCODER, LEGACY_LAST_LAYER,
                                            ImageEncoder, TextEncoder)
 from multabench.embeddings.hub import CACHED_ENCODERS, download_embeddings, is_tuned
@@ -31,7 +31,7 @@ IMAGE_TEXT_TEXT_ENCODERS = {ImageEncoder.DINO_SMALL: TextEncoder.E5_SMALL,
 
 
 def select_datasets(names: Optional[List[str]], modalities: Optional[List[Modality]]) -> List[MulTaBenchDatasetID]:
-    datasets = [MulTaBenchDatasetID[d] for d in names] if names else list(MulTaBenchDatasetID)
+    datasets = [MulTaBenchDatasetID[d] for d in names] if names else BENCHMARK_DATASETS
     return [d for d in datasets if not modalities or dataset_modality(d) in modalities]
 
 
