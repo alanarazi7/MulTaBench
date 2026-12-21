@@ -78,6 +78,14 @@ to 50 tokens, as its last token's hidden state. The model gets its usual input, 
 [embeddings](embeddings.md)), in the model's own venv; only computing the cache needs CASE's package, in its own venv
 (`requirements-case.in`), and its gated licence (research only) accepted on the `HF_TOKEN` account.
 
+TG-Qwen-27B (TabGym), a few-shot tabular LLM, wraps a model CASE's way as `TGQwen-<model>` (`--model tgqwen<model>`),
+though it was trained to predict, not to embed: the same models, the same 32 PCA components appended to the model's
+usual input. Its prompt holds up to 128 sampled training rows and their targets, within 16,000 tokens, then the row as
+the query, and the row's embedding is the last layer's hidden state at the query's `Answer:`, under the adapter of the
+task, classification or regression. A classification task with more than 26 classes keeps its 26 most frequent ones
+in the context, as the adapter answers with letters. Runs read its cache, per fold; only computing
+the cache needs its own venv (`requirements-tgqwen.in`).
+
 ## Sweeps
 
 `sweep.py` runs `benchmark.py` over models × datasets × encoders × folds. It writes the runs that

@@ -1,0 +1,5 @@
+# TG-Qwen's venv, locked in requirements-tgqwen.txt, only to compute its cache. causal-conv1d, which with
+# flash-linear-attention makes Qwen3.5's linear attention about 4 times faster, builds only against torch's own CUDA.
+peft>=0.19.1
+transformers>=5.12.1
+flash-linear-attention
