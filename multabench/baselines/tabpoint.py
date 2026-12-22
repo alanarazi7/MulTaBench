@@ -19,11 +19,18 @@ class TabPOINT(TabularModel):
     USE_TARGET_ENCODER = True
     USE_CATEGORY_DTYPE = True
 
+    @classmethod
+    def warmup(cls, device):
+        """TabArena's warm-up: compiles the network's round and FlashAttention-4 on a fixed synthetic table."""
+        import tabpoint
+
+        if device.type == "cuda":
+            tabpoint.set_speed_options(compile=True, flash_attention_from=2048)
+            tabpoint.warm_up(WEIGHTS, str(device))
+
     def initialize_model(self):
         import tabpoint
 
-        if self.device.type == "cuda":
-            tabpoint.set_speed_options(compile=True, flash_attention_from=2048)
         cls = tabpoint.TabPOINTClassifier if self.is_cls else tabpoint.TabPOINTRegressor
         return cls(checkpoint=WEIGHTS, device=str(self.device))
 
