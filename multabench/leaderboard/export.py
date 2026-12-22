@@ -48,6 +48,8 @@ PREFIXES = {TILE: "TILE-", CASE: "CASE-", MMVIEW: "MMView-", LARGE_MMVIEW: "MMVi
 WRAPS_SOME = [MMVIEW, LARGE_MMVIEW]
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
 TEXT_ONLY_ENCODINGS = [TFIDF, TILE, CASE]
+# Models that read the image files themselves, run on the image datasets only: end-to-end, rated only on image boards.
+RAW_IMAGE_MODELS = ["TI-Adapter", "TIMF"]
 NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
@@ -82,6 +84,7 @@ def entries(runs_by_encoding: dict[str, pd.DataFrame]) -> pd.DataFrame:
     frozen = runs[runs[ENCODING] == "frozen"]
     raw_text = frozen.groupby(ResultKey.MODEL)[ResultKey.TEXT_ENCODER].transform(lambda e: e.isna().all())
     runs.loc[raw_text[raw_text].index, ENCODING] = END_TO_END
+    runs.loc[runs[ResultKey.MODEL].isin(RAW_IMAGE_MODELS), ENCODING] = END_TO_END
     for encoding, prefix in PREFIXES.items():
         wrapped = runs[ENCODING] == encoding
         runs.loc[wrapped, ResultKey.MODEL] = runs.loc[wrapped, ResultKey.MODEL].str.removeprefix(prefix)
@@ -109,6 +112,8 @@ def _filters(runs: pd.DataFrame):
         keep = tier.isin(tiers) & task.isin(tasks) & modality.isin(modalities)
         if modalities != [Modality.TEXT.value]:
             keep &= ~runs[ENCODING].isin(TEXT_ONLY_ENCODINGS)
+        if modalities != [Modality.IMAGE.value]:
+            keep &= ~runs[ResultKey.MODEL].isin(RAW_IMAGE_MODELS)
         keys = {"tier": _subset_key(tiers, TIERS), "task": _subset_key(tasks, TASKS),
                 "modality": _subset_key(modalities, MODALITIES)}
         yield keys, runs[keep]
@@ -192,7 +197,7 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
     encoders would take to embed 1K rows live, from the caches' own encoding time, the tuned caches' for both; TF-IDF,
     fitted in the run, from the run's own; CASE adds its per-fold cache's to the model's own text encoder's; LightTAR
     pays its frozen twin's encoding, and its own fit and transform as fine-tuning; MMView pays both its caches, the
-    layers' and the fine-tuned copies'."""
+    layers' and the fine-tuned copies'; models reading raw images pay no image encoding."""
     ok = _by_entry(runs[runs[ResultKey.STATUS] == RunStatus.OK])
     ok[ResultKey.TEXT_ENCODER] = ok[ResultKey.TEXT_ENCODER].mask(ok[ENCODING] == TILE, TILE)
     tfidf_encode = (ok[ResultKey.TRAIN_EMBEDDING_TIME_PER_1K] * ok[ResultKey.N_TRAIN]
@@ -214,8 +219,9 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
     case_keys = zip(ok[ResultKey.DATASET], [CASE] * len(ok), ok[ResultKey.FOLD])
     case_encode = pd.Series([caches["encode_s_per_1k"].get(k, 0.0) for k in case_keys], index=ok.index)
     text_encode += case_encode.where(ok[ENCODING] == CASE, 0.0)
+    raw_images = ok[ENTRY].isin(RAW_IMAGE_MODELS)
     ok = ok.assign(text_encode=text_encode,
-                   image_encode=per_run(ResultKey.IMAGE_ENCODER, "encode_s_per_1k"),
+                   image_encode=per_run(ResultKey.IMAGE_ENCODER, "encode_s_per_1k").mask(raw_images, 0.0),
                    finetune=per_run(ResultKey.TEXT_ENCODER, "finetune_s_per_1k")
                    + per_run(ResultKey.IMAGE_ENCODER, "finetune_s_per_1k"))
     boards = []
