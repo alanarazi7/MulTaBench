@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, SPACE_DATA_DIR, WRAPS_SOME, cost,
-                                           encoding_leaderboards, leaderboards, load_entries, missing, per_dataset)
+from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, RAW_IMAGE_MODELS, SPACE_DATA_DIR,
+                                           WRAPS_SOME, cost, encoding_leaderboards, leaderboards, load_entries,
+                                           missing, per_dataset)
 from multabench.result_keys import ResultKey
 
 
@@ -38,8 +39,9 @@ def test_the_space_encoding_boards_follow_the_results(runs):
 
 def test_each_model_reading_embeddings_has_an_entry_per_encoding(runs):
     encodings = runs.groupby(ResultKey.MODEL)["encoding"].unique().map(sorted)
-    assert set(encodings[["ConTextTab", "TabSTAR-v1.1"]].map(tuple)) == {("end-to-end",)}
-    encodings = encodings.drop(["ConTextTab", "TabSTAR-v1.1"])
+    end_to_end = ["ConTextTab", "TabSTAR-v1.1", *RAW_IMAGE_MODELS]
+    assert set(encodings[end_to_end].map(tuple)) == {("end-to-end",)}
+    encodings = encodings.drop(end_to_end)
     not_run = missing(runs).query("reason in [@NOT_RUN, @FROZEN_ONLY]").groupby(ResultKey.MODEL)["encoding"].unique()
     for model, found in encodings.items():
         expected = [e for e in ENCODINGS if e not in WRAPS_SOME or e in found]
@@ -72,6 +74,13 @@ def test_raw_text_models_pay_no_text_encoding(runs):
     assert (encode.loc[["ConTextTab", "TabSTAR-v1.1"], "text_encode_s_per_1k"] == 0).all()
     assert (encode.drop(["ConTextTab", "TabSTAR-v1.1"])["text_encode_s_per_1k"] > 0).all()
     assert (encode["image_encode_s_per_1k"] > 0).all()
+
+
+def test_raw_image_models_are_rated_only_on_image_boards_and_pay_no_image_encoding(runs):
+    boards = leaderboards(runs, bootstraps=2)
+    assert set(boards[boards[ENTRY].isin(RAW_IMAGE_MODELS)]["modality"]) == {"image"}
+    encode = cost(runs).query("tier == 'all' and task == 'all'").set_index(ENTRY).loc[RAW_IMAGE_MODELS]
+    assert (encode["image_encode_s_per_1k"] == 0).all() and (encode["text_encode_s_per_1k"] > 0).all()
 
 
 def test_the_text_boards_pay_no_image_encoding(runs):
