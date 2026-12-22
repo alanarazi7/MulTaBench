@@ -1,0 +1,7 @@
+# TabPOINT's venv, locked in requirements-tabpoint.txt: the package is git-pinned, FlashAttention-4 a pre-release.
+# The commit TabArena benchmarked (#829).
+tabpoint[fast] @ git+https://github.com/rgklab/tabpoint.git@f9039f277d804e7ec5090a45e4c5a05b5dee44f4
+# The CUTLASS DSL of torch's CUDA 13.
+flash-attn-4[cu13] >= 4.0.0b43
+# A torch TabPOINT was tested with, as in the Causilo 1.5 lock.
+torch == 2.14.1

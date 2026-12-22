@@ -26,6 +26,7 @@ from multabench.baselines.tabldm import XiaomiTabLDM
 from multabench.baselines.tabm import TabM
 from multabench.baselines.tabpfn import TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFNv2, TabPFNv2p5
 from multabench.baselines.tabpfn4_api import TabPFN4
+from multabench.baselines.tabpoint import TabPOINT
 from multabench.baselines.tabsil import TabSil15
 from multabench.baselines.tabstar_v1p1 import TabSTARv1p1
 from multabench.baselines.timf import TIAdapter, TIMF
@@ -55,7 +56,7 @@ BASELINES = [TabSTARv1p1,
              KumoTabular, KumoTabularMedium, KumoTabularSmall,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
-             MitraV2, LimiX2, TabSil15,
+             MitraV2, LimiX2, TabSil15, TabPOINT,
              TIAdapter, TIMF,
              *TILE_MODELS, *CASE_MODELS, *MMVIEW_MODELS]
 
