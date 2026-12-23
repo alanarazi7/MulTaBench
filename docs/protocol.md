@@ -31,8 +31,8 @@ Mitra-v2, by far the most expensive model (about 25 minutes a run on an H100, 14
 more expensive than TabDPT-1.3 and worse than it (28.5 against 0.5 s per 1K rows; 1162 against 1373 Elo on the
 overall Frozen-S board). Models added since, from TabSil 1.5 on, run on Frozen-S only, and join the set only if
 worthwhile: once their Frozen-S entry is on or near the Pareto front of Elo against time. TabPFN-4 joined on its
-Frozen-S entry, second overall at about 1 s per 1K rows. The Space notes the models
-outside the set under the board instead of listing missing runs.
+Frozen-S entry, second overall at about 1 s per 1K rows. TabPOINT joined when it was added, ahead of Causilo 1.5 on
+its smoke runs. The Space notes the models outside the set under the board instead of listing missing runs.
 
 Every model that reads embeddings also ran with fine-tuned encoders: `e5-small-tar` on text datasets and
 `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see [embeddings](embeddings.md)). Those
