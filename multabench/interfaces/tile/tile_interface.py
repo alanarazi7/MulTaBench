@@ -34,6 +34,10 @@ class TileInterface(TabularModel):
         cls.MODEL_NAME, cls.SHORT_NAME = f"TILE-{model.MODEL_NAME}", f"tile{model.SHORT_NAME}"
         cls.NEEDS_GPU, cls.ENV, cls.REQUIRED_ENV = model.NEEDS_GPU, model.ENV, model.REQUIRED_ENV
 
+    @classmethod
+    def warmup(cls, device: torch.device):
+        cls.TABULAR_MODEL.warmup(device)
+
     def __init__(self, problem_type: SupervisedTask, device: torch.device, **kwargs):
         if importlib.util.find_spec("tile") is None:
             raise ImportError("TILE needs its package: pip install --no-deps -r requirements-tile.in")
