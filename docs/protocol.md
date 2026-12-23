@@ -102,10 +102,12 @@ error rescales each dataset to 0 (best model) – 1 (worst).
 ## Hardware and time
 
 Each run gets 8 CPUs and 32 GB. Tree models run on CPU (Xeon 8581C); the others on one H100 80 GB (Xeon 8481C).
-Times are medians per 1,000 rows over successful runs. Runs read cached embeddings, so encoding is left out of them;
-the board estimates it from the caches' own encoding time per row (frozen caches on A100s, TAR caches on H100s; image
-time includes reading the files), counted on the 1,000 training rows and the 1,000 predicted ones. TAR's LoRA
-fine-tuning, per 1,000 training rows, always counts. ConTextTab and TabSTAR-v1.1 encode raw text inside their own time.
+Times are medians per 1,000 rows over successful runs. Runs read cached embeddings, so encoding is left out of them; the
+board estimates it from the caches' own encoding time per row (frozen caches on A100s, TAR caches on H100s; image time
+includes reading the files), counted on the 1,000 training rows and the 1,000 predicted ones. TAR's LoRA fine-tuning,
+per 1,000 training rows, always counts. ConTextTab and TabSTAR-v1.1 encode raw text inside their own time. As in
+TabArena, a model's data-independent warm-up, such as TabPOINT's kernel compilation, runs before the timed fit and is
+left out.
 
 ## Reproducibility
 

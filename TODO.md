@@ -35,6 +35,9 @@ file as the PRs that complete them are merged.
 ## Leaderboard
 
 - [ ] Improvability as a secondary column.
+- [ ] Time every model the same way: TabPOINT's untimed warm-up and the frozen encoders' charged time leave out
+      one-time costs (compiling, loading the weights) that the other models pay inside their timed fit. Give every
+      GPU model a warm-up on a fixed synthetic table, as TabArena does, and rerun the board's times with it.
 - [ ] Improve the Pareto plot and the cost reporting, as the Elo plot now joins each encoder's dots across the models.
 - [ ] Update the Space from `master` with a GitHub Action: rerun `multabench.leaderboard.export` and upload
       `space/` when `multabench/leaderboard/models/` changes. It is uploaded by hand for now.

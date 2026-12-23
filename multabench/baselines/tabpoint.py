@@ -14,6 +14,10 @@ WEIGHTS_ENV = "TABPOINT_CHECKPOINT"
 ALLOW_PLAIN_ATTENTION_ENV = "TABPOINT_ALLOW_PLAIN_ATTENTION"
 
 
+def checkpoint() -> str:
+    return os.environ.get(WEIGHTS_ENV) or f"{HF_REPO}@{REVISION}"
+
+
 def require_flash_attention() -> None:
     """Stop a GPU fit that would run without FlashAttention-4. The library reports "on", "not installed" (the flash-attn-4
     package does not import) or "failed" (a call failed on this GPU and the library fell back)."""
@@ -52,6 +56,14 @@ class TabPOINT(TabularModel):
     USE_TARGET_ENCODER = True
     USE_CATEGORY_DTYPE = True
 
+    @classmethod
+    def warmup(cls, device):
+        """The package's warm-up, as in TabArena: loads the weights and compiles the kernels on fixed synthetic tables."""
+        import tabpoint
+        if device.type == "cuda":
+            tabpoint.set_speed_options(compile=True, flash_attention_from=2048)
+            tabpoint.warm_up(checkpoint(), str(device))
+
     def initialize_model(self):
         return None
 
@@ -61,5 +73,5 @@ class TabPOINT(TabularModel):
         tabpoint.set_speed_options(compile=True, flash_attention_from=2048)
         require_flash_attention()
         model_cls = TabPOINTClassifier if self.is_cls else TabPOINTRegressor
-        self.model_ = model_cls(checkpoint=os.environ.get(WEIGHTS_ENV) or f"{HF_REPO}@{REVISION}")
+        self.model_ = model_cls(checkpoint=checkpoint(), device=str(self.device))
         self.model_.fit(x_train, y_train)
