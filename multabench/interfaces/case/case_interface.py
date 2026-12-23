@@ -34,6 +34,10 @@ class CaseInterface(TabularModel):
         # The wrapped model embeds the text columns, so a run takes a text encoder as the model's own runs do.
         cls.USE_TEXT_EMBEDDINGS = model.USE_TEXT_EMBEDDINGS
 
+    @classmethod
+    def warmup(cls, device: torch.device):
+        cls.TABULAR_MODEL.warmup(device)
+
     def __init__(self, problem_type: SupervisedTask, device: torch.device, **kwargs):
         super().__init__(problem_type=problem_type, device=device, **kwargs)
         self.tabular_model = self.TABULAR_MODEL(problem_type=problem_type, device=device, **kwargs)
