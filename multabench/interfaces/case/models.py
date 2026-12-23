@@ -17,6 +17,7 @@ from multabench.baselines.tabldm import XiaomiTabLDM
 from multabench.baselines.tabm import TabM
 from multabench.baselines.tabpfn import TabPFN3, TabPFN3p5, TabPFN3p5Fast, TabPFNv2, TabPFNv2p5
 from multabench.baselines.tabpfn4_api import TabPFN4
+from multabench.baselines.tabpoint import TabPOINT
 from multabench.baselines.xgboost import XGBoost
 from multabench.interfaces.case.case_interface import CaseInterface
 
@@ -67,6 +68,10 @@ class CaseCausilo(CaseInterface):
 
 class CaseCausilo15(CaseInterface):
     TABULAR_MODEL = Causilo15
+
+
+class CaseTabPOINT(CaseInterface):
+    TABULAR_MODEL = TabPOINT
 
 
 class CaseTabFM(CaseInterface):
@@ -121,6 +126,6 @@ class CaseRandomForest(CaseInterface):
     TABULAR_MODEL = RandomForest
 
 CASE_MODELS = [CaseTabPFNv2, CaseTabPFNv2p5, CaseTabPFN3, CaseTabPFN3p5, CaseTabPFN3p5Fast, CaseTabPFN4,
-               CaseTabICLv2, CaseTabDPT, CaseTabDPT13, CaseEXAONETabular, CaseCausilo, CaseCausilo15, CaseTabFM,
-               CaseKumoTabular, CaseKumoTabularMedium, CaseKumoTabularSmall, CaseMitraV2, CaseLimiX2, CaseXiaomiTabLDM,
-               CaseRealMLP, CaseTabM, CaseXGBoost, CaseCatBoost, CaseLightGBM, CaseRandomForest]
+               CaseTabICLv2, CaseTabDPT, CaseTabDPT13, CaseEXAONETabular, CaseCausilo, CaseCausilo15, CaseTabPOINT,
+               CaseTabFM, CaseKumoTabular, CaseKumoTabularMedium, CaseKumoTabularSmall, CaseMitraV2, CaseLimiX2,
+               CaseXiaomiTabLDM, CaseRealMLP, CaseTabM, CaseXGBoost, CaseCatBoost, CaseLightGBM, CaseRandomForest]
