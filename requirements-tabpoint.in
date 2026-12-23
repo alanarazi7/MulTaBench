@@ -1,0 +1,6 @@
+# TabPOINT's venv, locked in requirements-tabpoint.txt: tabpoint is installed from its repository (it is not on PyPI) and
+# needs torch>=2.10; torch 2.14.1 is the version its reported runs used.
+# The commit of version 0.3.0, which pins the released weights. Its `fast` extra installs FlashAttention-4 (flash-attn-4, a
+# pre-release), which the wrapper requires on a GPU.
+tabpoint[fast] @ git+https://github.com/rgklab/tabpoint.git@a2002a6c7aba44d55647e4a3ee8bd86781cb8103
+torch == 2.14.1

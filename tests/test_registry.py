@@ -7,7 +7,7 @@ import pytest
 REPO_DIR = os.path.join(os.path.dirname(__file__), "..")
 MODEL_PACKAGES = ["autogluon.multimodal", "catboost", "causilo", "exaonetabular", "inference", "lightgbm", "pytabkit",
                   "sap_rpt_oss", "sdm", "tabarena", "tabdpt", "tabfm", "tabicl", "tabldm", "tabpfn", "tabpfn_client",
-                  "tabpfn_extensions", "tabsil", "tabstar", "timf", "xgboost"]
+                  "tabpfn_extensions", "tabpoint", "tabsil", "tabstar", "timf", "xgboost"]
 BLOCK_AND_IMPORT = f"""
 import importlib.abc, sys
 class Block(importlib.abc.MetaPathFinder):
