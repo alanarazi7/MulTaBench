@@ -45,6 +45,10 @@ class TabularModel:
     REQUIRED_ENV: Tuple[str, ...] = ()
 
     @classmethod
+    def warmup(cls, device: torch.device):
+        """Untimed and data-independent, before the timed fit: e.g. compiling kernels, as TabArena's warm-up does."""
+
+    @classmethod
     def env_error(cls) -> Optional[str]:
         """Why the model can't run here, e.g. an unset REQUIRED_ENV; benchmark.py stops before running if any."""
         if missing := [v for v in cls.REQUIRED_ENV if not os.getenv(v)]:
