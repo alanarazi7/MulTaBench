@@ -32,6 +32,14 @@ file as the PRs that complete them are merged.
 - [ ] ConTextTab reads dates natively, but the shared preprocessing expands them first. Add a
       `USE_DATE_TRANSFORMATION` flag that ConTextTab turns off, see the TODO in `abstract_model.py`.
 
+## Datasets
+
+- [ ] Product Sentiment (`MUL_TEXT_PRODUCT_SENTIMENT`) has the class names Positive and No Sentiment swapped against
+      the CrowdFlower source, as [TabGym](https://github.com/ShohamGR/tabgym) found. Only models that read label
+      names see it (ConTextTab, TabSTAR-v1.1, CASE); in a 6-fold smoke run with a fixed copy every model moved within
+      noise, as they train on ~3.4K labelled rows, so it matters mainly for few-shot LLMs. Draft #374 adds the fixed
+      copy as a pending dataset; switching the board to it is still to decide.
+
 ## Leaderboard
 
 - [ ] Improvability as a secondary column.
