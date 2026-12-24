@@ -29,6 +29,7 @@ from multabench.baselines.tabpfn4_api import TabPFN4
 from multabench.baselines.tabpoint import TabPOINT
 from multabench.baselines.tabsil import TabSil15
 from multabench.baselines.tabstar_v1p1 import TabSTARv1p1
+from multabench.baselines.thinkcat import ThinkcatSmall
 from multabench.baselines.timf import TIAdapter, TIMF
 from multabench.baselines.xgboost import XGBoost
 from multabench.baselines.benchmarks.evaluate import evaluate_on_dataset
@@ -56,7 +57,7 @@ BASELINES = [TabSTARv1p1,
              KumoTabular, KumoTabularMedium, KumoTabularSmall,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
-             MitraV2, LimiX2, TabSil15, TabPOINT,
+             MitraV2, LimiX2, TabSil15, TabPOINT, ThinkcatSmall,
              TIAdapter, TIMF,
              *TILE_MODELS, *CASE_MODELS, *MMVIEW_MODELS]
 
