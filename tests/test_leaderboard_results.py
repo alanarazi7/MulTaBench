@@ -11,7 +11,8 @@ from multabench.benchmark.collect import RESULT_COLUMNS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.leaderboard.elo import RESULTS_DIR
-from multabench.leaderboard.export import (ENCODING_DIRS, MISSING_REASONS, PREFIXES, TFIDF, encoding_datasets)
+from multabench.leaderboard.export import (ENCODING_DIRS, MISSING_REASONS, PREFIXES, RAW_IMAGE_MODELS, TFIDF,
+                                          encoding_datasets)
 from multabench.result_keys import RUN_KEY, ResultKey, RunStatus
 from multabench.utils.hardware import CPU_RUN_HARDWARE, GPU_RUN_HARDWARE
 
@@ -44,7 +45,9 @@ def test_every_dataset_has_every_fold_once(runs):
     name, df, encoding = runs
     assert set(df[ResultKey.SIZE]) == {"10k"}
     assert not df.duplicated(RUN_KEY).any()
-    expected = {(d, f) for d in encoding_datasets(encoding) for f in range(SPLITS)}
+    datasets = [d for d in encoding_datasets(encoding)
+                if name not in RAW_IMAGE_MODELS or dataset_modality(MulTaBenchDatasetID[d]).has_images]
+    expected = {(d, f) for d in datasets for f in range(SPLITS)}
     found = set(zip(df[ResultKey.DATASET], df[ResultKey.FOLD]))
     assert found <= expected
     assert all(explained(encoding, name, dataset) for dataset, _ in expected - found)
