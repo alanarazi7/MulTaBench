@@ -1,11 +1,11 @@
 """MMView's models (interfaces/mmview.py), their baselines unchanged: TabPFN-3.5, Kumo-Tabular and LimiX-2 with each
 member of their default ensembles reading its own view; Causilo 1.5, TabFM, TabICLv2 and TabPFN-4 with a share of it
-per view.
+per view; TabPOINT with each of its test-time passes reading its own view.
 No wrapper adds members: compute stays that of the plain model."""
 import functools
 import importlib
 from contextlib import contextmanager
-from typing import Callable, Iterable, List, Tuple
+from typing import Callable, Dict, Iterable, List, Tuple
 from unittest.mock import patch
 
 import numpy as np
@@ -19,6 +19,7 @@ from multabench.baselines.tabfm import TabFM
 from multabench.baselines.tabicl_v2 import TabICLv2
 from multabench.baselines.tabpfn import TabPFN3p5
 from multabench.baselines.tabpfn4_api import TabPFN4
+from multabench.baselines.tabpoint import TabPOINT
 from multabench.constants import SEED
 from multabench.interfaces.mmview import MMView
 from multabench.interfaces.mmview_caches import N_VIEWS
@@ -234,5 +235,57 @@ class MMViewLimiX2(MMViewPerFit):
         return patched_init([_import("inference.v2_0.predictor.LimiXPredictor")], keep)
 
 
+@contextmanager
+def tabpoint_pass(current: int, outputs: Dict[int, object], n_classes: int):
+    """Inside, a TabPOINT prediction computes only its pass `current`, into outputs; the passes before it return their
+    saved outputs, so that the last pass' prediction pools them all by the package's own rule. n_classes is 0 for
+    regression. Yields the list of the prediction's passes."""
+    from tabpoint._impl import predict, protocol
+    if not n_classes:
+        owner, name = predict, "regress_validated"
+    elif n_classes > 10:  # one pass is then several classify calls, one per sub-task of the output coding
+        owner, name = protocol, "classify_ecoc"
+    else:
+        owner, name = predict, "classify"
+    compute, diffusion_predict, passes = getattr(owner, name), protocol.diffusion_predict, []
+
+    def one_pass(*args, **kwargs):
+        i = len(passes)
+        passes.append(i)
+        if i == current:
+            outputs[i] = compute(*args, **kwargs)
+        return outputs[min(i, current)]
+
+    def restart(*args, **kwargs):
+        passes.clear()  # the package predicts again from the first pass, with smaller batches, when the GPU runs out
+        return diffusion_predict(*args, **kwargs)
+
+    with patch.object(owner, name, one_pass), patch.object(protocol, "diffusion_predict", restart):
+        yield passes
+
+
+class MMViewTabPOINT(MMView):
+    """TabPOINT's default passes, 8, or 4 on a table of 4,000,000 cells or more, each reading the table of its own view,
+    evenly spaced views for 4. A pass keeps its own transform, signs, code orders and row or column subset."""
+    TABULAR_MODEL = TabPOINT
+
+    @classmethod
+    def warmup(cls, device):
+        TabPOINT.warmup(device)
+
+    def fit_views(self, x: DataFrame, y: Series):
+        for model in self.views:
+            model.fit(x.copy(), y.copy())
+
+    def predict(self, x: DataFrame) -> np.ndarray:
+        outputs, n_classes = {}, self.views[0].d_output if self.is_cls else 0
+        current, n_passes = 0, 1
+        while current < n_passes:
+            with tabpoint_pass(current, outputs, n_classes) as passes:
+                y_pred = self.views[current * N_VIEWS // n_passes].predict(x.copy())
+            current, n_passes = current + 1, len(passes)
+        return y_pred
+
+
 MMVIEW_MODELS = [MMViewTabPFN3p5, MMViewKumoTabular, MMViewCausilo15, MMViewLimiX2, MMViewTabFM, MMViewTabICLv2,
-                 MMViewTabPFN4]
+                 MMViewTabPFN4, MMViewTabPOINT]

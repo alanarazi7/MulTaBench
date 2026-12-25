@@ -92,7 +92,8 @@ these runs, and the entries not run yet, under the board.
 An interface that wraps a model (TILE, CASE, MMView) keeps the model's default hyperparameters and never adds ensemble
 members, so a gain over the plain model is the interface's, not more compute's. MMView splits the default ensemble over
 its 8 views: each view gets an equal share, and a model with fewer members than views, such as Causilo 1.5 with 4 for
-classification, puts one member on each of 4 evenly spaced views and leaves the others out.
+classification, puts one member on each of 4 evenly spaced views and leaves the others out. TabPOINT's members are its
+test-time passes, 8 by default: pass v reads view v and is transformed and pooled with the others as in the package.
 
 ## Metrics
 
