@@ -3,7 +3,7 @@ from pandas import DataFrame, Series
 from multabench.baselines.abstract_model import TabularModel
 from multabench.constants import SEED
 
-# Thinkcat-Small weights at the 40-char commit that Hub tag v1.0.0 points to.
+# The pinned Hub commit of the released Thinkcat-Small weights.
 HF_REPO = "Thinkcat-Labs/Thinkcat"
 REVISION = "4c3453c7486e9428a4e7a8ab4f9db71c59a2a890"
 
