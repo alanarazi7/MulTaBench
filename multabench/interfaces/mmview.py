@@ -1,4 +1,5 @@
-"""MMView: a tabular model whose ensemble members each read their own view of the text and image columns.
+"""MMView (Sergazinov et al., 2026, https://arxiv.org/abs/2612.40043): a tabular model whose ensemble members each
+read their own view of the text and image columns.
 
 MMView's caches (interfaces/mmview_caches.py) hold an encoder's last frozen layers L, once per dataset, and K = 4 LoRA
 copies of it, tuned per fold on the training rows as TAR tunes one, with packed cached LoRA. In view v, the tuned
