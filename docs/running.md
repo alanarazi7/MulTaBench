@@ -6,7 +6,8 @@ To put a model on the leaderboard, open a pull request that adds it. Once it is 
 hardware from `master` with `sweep.py --official`, commit its runs to `multabench/leaderboard/models/` and update the
 Space. Results run elsewhere are not accepted, so that every row comes from the same hardware and from code anyone can
 check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, and with every other
-encoder once on or near the Pareto front (see [protocol](protocol.md#coverage)). The pull request adds:
+encoder but the fine-tuned TAR ones once on or near the Pareto front (see [protocol](protocol.md#coverage)). The pull
+request adds:
 
 1. A wrapper, `multabench/baselines/<model>.py`: a `TabularModel` subclass with `MODEL_NAME` (the leaderboard's
    name), `SHORT_NAME` (for `--model`), `NEEDS_GPU`, and the `USE_*` flags that pick the shared preprocessing it gets,
@@ -86,8 +87,8 @@ don't have a result yet to a jobs file (`sweep_jobs_<timestamp>.txt`, or `--jobs
 which any scheduler can run. `--modalities text`, `image` or `image-text` keeps only those datasets. Text datasets
 run once per text encoder and image datasets once per image encoder; image datasets that also have text columns
 embed their text with frozen E5 of the image encoder's size: `e5-large` with `dino-large` or `dino-large-tar`, else
-`e5-small`. The default encoders include the fine-tuned `e5-small-tar` and `dino-small-tar`, so pass `--text_encoders`/
-`--image_encoders` to run fewer. Each run is its own process, and a failed run doesn't stop the others:
+`e5-small`. The default encoders are `tfidf`, `e5-small` and `dino-small`; pass `--text_encoders`/`--image_encoders` to
+change them. Each run is its own process, and a failed run doesn't stop the others:
 
 ```bash
 python sweep.py --models light,cat --modalities text --text_encoders e5-small                   # only write the jobs file
@@ -112,7 +113,8 @@ first, so most models have results early and a sweep stopped to save budget has 
 so put those two last.
 
 Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
-`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops.
+`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops. The
+fine-tuned `-tar` encoders run only when specifically asked for, by naming them in `--text_encoders`/`--image_encoders`.
 
 ## Hardware
 

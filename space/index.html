@@ -246,7 +246,7 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
   <section class="cta">
     <div>
       <h2>Have a model or an encoding method that should be on the board?</h2>
-      <p class="ctanote">New models run on Frozen-S only; a selected set of models also runs with every other encoder.</p>
+      <p class="ctanote">New models run on Frozen-S only; a selected set of models also runs with the other encoders, and TAR runs only on request.</p>
     </div>
     <a class="btn" href="https://github.com/alanarazi7/MulTaBench/issues/new">Open an issue</a>
   </section>
@@ -1024,7 +1024,7 @@ function renderBoard() {
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
     line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
     ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
-      + 'Only the maintained models run with every encoder; a new model joins them once on or near the Pareto front. '
+      + 'Only the maintained models run with the other encoders, TAR only on request; a new model joins them once on or near the Pareto front. '
       + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   // The front is over every entry: the Rows choice shapes only the Leaderboard tab's plot and table.
   const front = paretoFront(entries);

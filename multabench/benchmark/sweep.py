@@ -16,8 +16,8 @@ from multabench.embeddings.hub import CACHED_ENCODERS, download_embeddings, is_t
 from multabench.result_keys import ResultKey, RunStatus
 
 SLURM_ARRAY_LIMIT = 1000
-DEFAULT_TEXT_ENCODERS = [TextEncoder.TFIDF, TextEncoder.E5_SMALL, TextEncoder.E5_SMALL_TAR]
-DEFAULT_IMAGE_ENCODERS = [ImageEncoder.DINO_SMALL, ImageEncoder.DINO_SMALL_TAR]
+DEFAULT_TEXT_ENCODERS = [TextEncoder.TFIDF, TextEncoder.E5_SMALL]
+DEFAULT_IMAGE_ENCODERS = [ImageEncoder.DINO_SMALL]
 # Image datasets with text columns vary only the image encoder; their text is embedded with frozen E5 of its size.
 IMAGE_TEXT_TEXT_ENCODERS = {ImageEncoder.DINO_SMALL: TextEncoder.E5_SMALL,
                             ImageEncoder.DINO_SMALL_TAR: TextEncoder.E5_SMALL,

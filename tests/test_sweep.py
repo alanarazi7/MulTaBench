@@ -100,10 +100,12 @@ def test_prefetch_downloads_each_dataset_and_its_cached_embeddings_once(monkeypa
     monkeypatch.setattr(sweep, "download_dataset", datasets.append)
     monkeypatch.setattr(sweep, "download_embeddings",
                         lambda encoder, dataset, size, fold: embeddings.append((encoder, dataset, size, fold)))
-    runs = list_runs(models=["light", "cat"], datasets=[TEXT], text_encoders=DEFAULT_TEXT_ENCODERS,
-                     image_encoders=DEFAULT_IMAGE_ENCODERS, folds=[0, 1], size=Size.TEN_K)
-    runs += list_runs(models=["light"], datasets=[IMAGE_TEXT], text_encoders=DEFAULT_TEXT_ENCODERS,
-                      image_encoders=DEFAULT_IMAGE_ENCODERS, folds=[0], size=Size.TEN_K)
+    text_encoders = [*DEFAULT_TEXT_ENCODERS, TextEncoder.E5_SMALL_TAR]
+    image_encoders = [*DEFAULT_IMAGE_ENCODERS, ImageEncoder.DINO_SMALL_TAR]
+    runs = list_runs(models=["light", "cat"], datasets=[TEXT], text_encoders=text_encoders,
+                     image_encoders=image_encoders, folds=[0, 1], size=Size.TEN_K)
+    runs += list_runs(models=["light"], datasets=[IMAGE_TEXT], text_encoders=text_encoders,
+                      image_encoders=image_encoders, folds=[0], size=Size.TEN_K)
     prefetch(runs)
     assert len(datasets) == 2 and set(datasets) == {TEXT, IMAGE_TEXT}
     tuned = [(TextEncoder.E5_SMALL_TAR, TEXT, Size.TEN_K, 0), (TextEncoder.E5_SMALL_TAR, TEXT, Size.TEN_K, 1),
@@ -142,6 +144,10 @@ def test_every_model_venv_has_a_lock():
     envs = {m.ENV for m in BASELINES if m.ENV}
     missing = [env for env in envs if not os.path.exists(os.path.join(repo, f"requirements-{env}.txt"))]
     assert not missing
+
+
+def test_a_sweep_runs_the_fine_tuned_encoders_only_when_named():
+    assert not any(encoder.endswith("-tar") for encoder in [*DEFAULT_TEXT_ENCODERS, *DEFAULT_IMAGE_ENCODERS])
 
 
 def test_only_maintained_models_run_off_frozen_s():
