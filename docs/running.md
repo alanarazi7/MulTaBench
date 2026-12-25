@@ -113,8 +113,8 @@ first, so most models have results early and a sweep stopped to save budget has 
 so put those two last.
 
 Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
-`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops. The
-fine-tuned `-tar` encoders run only when specifically asked for, by naming them in `--text_encoders`/`--image_encoders`.
+`--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops, and so
+does one with the fine-tuned `-tar` encoders, for any model.
 
 ## Hardware
 

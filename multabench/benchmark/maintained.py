@@ -9,5 +9,7 @@ MAINTAINED_MODELS = frozenset({
     "Xiaomi-TabLDM", "EXAONE-Tabular", "TabPFN-4", "TabPOINT",
 })
 
-# TAR-S and TAR-L keep the results they have, but no model, maintained or not, runs them unless asked for.
+# TAR-S and TAR-L keep the results they have, but no model, maintained or not, runs them any more. To run one again,
+# take it and its encoders out of these sets.
 ON_REQUEST_ENCODINGS = frozenset({"tar", "large-tar"})
+ON_REQUEST_ENCODERS = frozenset({"e5-small-tar", "dino-small-tar", "e5-large-tar", "dino-large-tar"})

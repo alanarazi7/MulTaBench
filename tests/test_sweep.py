@@ -5,9 +5,9 @@ from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.benchmark import sweep
 from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENCODERS,
-                                        encoder_pairs, list_runs, pending_runs, prefetch, sbatch_commands,
-                                        select_datasets, unmaintained_runs, venv_python, write_jobs_file,
-                                        write_slurm_script)
+                                        encoder_pairs, list_runs, on_request_encoders, pending_runs, prefetch,
+                                        sbatch_commands, select_datasets, unmaintained_runs, venv_python,
+                                        write_jobs_file, write_slurm_script)
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 
@@ -146,8 +146,13 @@ def test_every_model_venv_has_a_lock():
     assert not missing
 
 
-def test_a_sweep_runs_the_fine_tuned_encoders_only_when_named():
-    assert not any(encoder.endswith("-tar") for encoder in [*DEFAULT_TEXT_ENCODERS, *DEFAULT_IMAGE_ENCODERS])
+def test_official_sweeps_leave_out_the_fine_tuned_encoders():
+    default = list_runs(["light"], [TEXT, IMAGE_TEXT], DEFAULT_TEXT_ENCODERS, DEFAULT_IMAGE_ENCODERS, folds=[0],
+                        size=Size.TEN_K)
+    everything = list_runs(["light"], [TEXT, IMAGE_TEXT], list(TextEncoder), list(ImageEncoder), folds=[0],
+                           size=Size.TEN_K)
+    assert not on_request_encoders(default)
+    assert on_request_encoders(everything) == {e for e in [*TextEncoder, *ImageEncoder] if e.endswith("-tar")}
 
 
 def test_only_maintained_models_run_off_frozen_s():

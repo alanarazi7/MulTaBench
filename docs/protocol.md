@@ -37,7 +37,7 @@ its smoke runs. The Space notes the models outside the set under the board inste
 TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
 run on new models, maintained or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
 datasets, TAR-S rates below Frozen-S (987 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
-LightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py` runs them only when their encoders are named.
+LightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py --official` refuses their encoders.
 
 The models on the board before TabSil 1.5 that read embeddings, TabPFN-4 and TabPOINT also ran with fine-tuned encoders:
 `e5-small-tar` on text datasets and `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see

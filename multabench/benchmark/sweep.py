@@ -7,6 +7,7 @@ import subprocess
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from multabench.benchmark.load import download_dataset
+from multabench.benchmark.maintained import ON_REQUEST_ENCODERS
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
@@ -75,6 +76,11 @@ def unmaintained_runs(runs: List[Run], maintained: Set[str], interfaces: Set[str
     return [run for run in runs if run.model not in maintained
             and (run.model in interfaces or run.text_encoder not in (None, DEFAULT_TEXT_ENCODER)
                  or run.image_encoder not in (None, DEFAULT_IMAGE_ENCODER))]
+
+
+def on_request_encoders(runs: List[Run]) -> Set[str]:
+    """The encoders of the runs that official sweeps leave out."""
+    return {encoder for run in runs for encoder in (run.text_encoder, run.image_encoder)} & ON_REQUEST_ENCODERS
 
 
 def pending_runs(runs: List[Run], output_dir: str, rerun_failed: bool = False) -> List[Run]:
