@@ -1,4 +1,6 @@
 import copy
+import sys
+from types import ModuleType, SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,7 +12,8 @@ from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
 from multabench.interfaces.mmview import view_slot
-from multabench.interfaces.mmview_models import MMVIEW_MODELS, MMViewKumoTabular, patched_init, view_members
+from multabench.interfaces.mmview_models import (MMVIEW_MODELS, MMViewKumoTabular, MMViewTabPOINT, patched_init,
+                                                  view_members)
 from multabench.interfaces.mmview_caches import LAYERS, SEEDS, list_mmview_jobs
 from multabench.interfaces.mmview_hub import CACHE_DIR_ENV, ENCODERS, MMViewCache, download_mmview_cache
 
@@ -20,9 +23,9 @@ CPU = torch.device("cpu")
 
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmviewtabpfn3p5"] == "MMView-TabPFN-3.5"
-    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 7 and SEEDS == (42, 43, 44, 45)
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 8 and SEEDS == (42, 43, 44, 45)
     assert {m.SHORT_NAME for m in MMVIEW_MODELS} >= {"mmviewcausilo15", "mmviewlimix2", "mmviewtabfm", "mmviewiclv2",
-                                                     "mmviewtabpfn4"}
+                                                     "mmviewtabpfn4", "mmviewtabpoint"}
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
     jobs = {(job.encoder, job.dataset, job.fold) for job in list_mmview_jobs(datasets=[TEXT_DATASET, IMAGE_TEXT])}
     assert (MMViewCache.E5_SMALL_MMVIEW, TEXT_DATASET, 0) in jobs
@@ -56,6 +59,39 @@ def test_patched_init_changes_the_arguments_then_restores():
 @pytest.mark.parametrize("total, expected", [(4, [1, 0, 1, 0, 1, 0, 1, 0]), (8, [1] * 8), (32, [4] * 8)])
 def test_views_never_add_members(total, expected):
     assert view_members(total) == expected
+
+
+@pytest.mark.parametrize("n_passes, views", [(8, range(8)), (4, (0, 2, 4, 6))])
+@pytest.mark.parametrize("n_classes, name", [(0, "regress_validated"), (3, "classify"), (12, "classify_ecoc")])
+def test_tabpoint_passes_read_their_own_view(monkeypatch, n_passes, views, n_classes, name):
+    package, predict, protocol = (ModuleType(f"tabpoint{part}") for part in ("", "._impl.predict", "._impl.protocol"))
+    package._impl = impl = ModuleType("tabpoint._impl")
+    impl.predict, impl.protocol = predict, protocol
+    for module in (package, impl, predict, protocol):
+        monkeypatch.setitem(sys.modules, module.__name__, module)
+    owner, computed, failures = protocol if name == "classify_ecoc" else predict, [], [3]
+
+    def compute(view, i):
+        if i in failures:
+            failures.remove(i)
+            raise MemoryError
+        computed.append((view, i))
+        return 10. ** i * (view + 1)
+
+    setattr(owner, name, compute)
+    protocol.diffusion_predict = lambda view: sum(getattr(owner, name)(view, i) for i in range(n_passes))
+
+    def view_predict(view):
+        try:
+            return protocol.diffusion_predict(view)
+        except MemoryError:
+            return protocol.diffusion_predict(view)
+
+    model = SimpleNamespace(is_cls=n_classes > 0, views=[SimpleNamespace(
+        d_output=n_classes or 1, predict=lambda x, view=view: view_predict(view)) for view in range(8)])
+    pooled = MMViewTabPOINT.predict(model, np.zeros(1))
+    assert computed == [(view, i) for i, view in enumerate(views)] and not failures
+    assert pooled == sum(10. ** i * (view + 1) for i, view in enumerate(views))
 
 
 def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):
