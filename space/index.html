@@ -218,7 +218,7 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
           <li><b class="enc case">CASE</b> 💼 (<a href="https://github.com/SAP-samples/case">Schindler et al., 2026</a>): <a href="https://huggingface.co/SAP/CASE">Gemma-3-12B</a> embeds each row, given 128 labeled rows as context, and adds 32 PCA dimensions to Frozen-S. Text only.</li>
           <li><b class="enc lighttar">LightTAR</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>): target-aware features on the frozen small encoders, kept for a column only where they beat its 30 PCA.</li>
           <li><b class="enc large-lighttar">LightTAR-L</b> 🪽: LightTAR on the frozen large encoders.</li>
-          <li><b class="enc mmview">MMView-S</b> 🔭: the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
+          <li><b class="enc mmview">MMView-S</b> 🔭 (<a href="https://arxiv.org/abs/2612.40043">Sergazinov et al., 2026</a>): the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
           <li><b class="enc large-mmview">MMView-L</b> 🔬: MMView on the large encoders (4 TAR-L seeds, 4 frozen layers).</li>
         </ul>
         </details>
@@ -554,6 +554,16 @@ python -m multabench.leaderboard.results multabench_results.csv</pre></div>
   archivePrefix={arXiv},
   primaryClass={cs.LG},
   url={https://arxiv.org/abs/2611.17600},
+}
+
+@misc{sergazinov2026mmview,
+  title={Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning},
+  author={Renat Sergazinov and Georgii Bulgakov and Artem Babenko},
+  year={2026},
+  eprint={2612.40043},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2612.40043},
 }</pre></div>
   </section>
   </div>
