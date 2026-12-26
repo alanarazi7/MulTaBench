@@ -172,6 +172,7 @@ core,classification,text,Kumo-Tabular-S (LightTAR),Kumo-Tabular-S,lighttar,1.068
 core,classification,text,Kumo-Tabular-M (LightTAR),Kumo-Tabular-M,lighttar,1.1591,0.2406,8.6398,0.7617,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,text,TabFM (TAR-S),TabFM,tar,1.1641,13.8774,100.5841,0.7617,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,text,CatBoost (TF-IDF),CatBoost,tfidf,1.1714,0.0071,0.0,0.3013,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+core,classification,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.1817,0.6848,0.0,0.7617,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,text,CatBoost (Frozen-S),CatBoost,frozen,1.1858,0.013,0.0,0.7617,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,classification,text,Kumo-Tabular-M (LightTAR-L),Kumo-Tabular-M,large-lighttar,1.1904,0.2403,15.4968,3.5954,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,text,CatBoost (TAR-L),CatBoost,large-tar,1.1944,0.02,409.9743,3.7424,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -378,6 +379,7 @@ core,classification,image,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,
 core,classification,image,Kumo-Tabular-M (TAR-L),Kumo-Tabular-M,large-tar,0.8046,0.1175,71.1256,1.2244,20.1366,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,image,Xiaomi-TabLDM (TAR-L),Xiaomi-TabLDM,large-tar,0.8168,0.341,71.1256,1.2244,20.1366,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,image,LimiX-2 (LightTAR-L),LimiX-2,large-lighttar,0.8441,22.5107,29.7731,1.2244,28.4075,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,classification,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,0.8622,0.3646,0.0,0.5313,16.3465,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,image,LimiX-2 (LightTAR),LimiX-2,lighttar,0.9007,21.8758,14.9837,0.5313,16.3465,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,image,Kumo-Tabular (Frozen-L),Kumo-Tabular,large,0.9427,0.2473,0.0,1.2244,28.4075,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,image,Causilo 1.5 (Frozen-L),Causilo 1.5,large,0.9808,1.8887,0.0,1.2244,28.4075,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -548,6 +550,7 @@ core,classification,all,TabPFN-3.5-Fast (LightTAR-L),TabPFN-3.5-Fast,large-light
 core,classification,all,LimiX-2 (TAR-L),LimiX-2,large-tar,0.9051,21.1993,225.1478,2.3689,10.9836,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,all,Kumo-Tabular-S (LightTAR-L),Kumo-Tabular-S,large-lighttar,0.9105,0.1114,23.2839,2.3021,15.495,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,all,Kumo-Tabular-S (LightTAR),Kumo-Tabular-S,lighttar,0.9146,0.106,12.1001,0.636,8.9163,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,classification,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,0.9222,0.4226,0.0,0.636,8.9163,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,all,Kumo-Tabular-M (LightTAR),Kumo-Tabular-M,lighttar,0.9468,0.1932,12.1001,0.636,8.9163,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,all,Kumo-Tabular (Frozen-L),Kumo-Tabular,large,0.9559,0.2965,0.0,2.3021,15.495,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,classification,all,CatBoost (TAR-L),CatBoost,large-tar,0.9748,0.0154,225.1478,2.3689,10.9836,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -776,6 +779,7 @@ core,regression,text,TabPFN-v2 (Frozen-L),TabPFN-v2,large,1.7384,2.1137,0.0,3.65
 core,regression,text,CatBoost (TAR-L),CatBoost,large-tar,1.7736,0.0309,836.8602,3.9182,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,regression,text,RandomForest (Frozen-L),RandomForest,large,1.7956,0.0563,0.0,3.6562,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,regression,text,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.8933,2.1136,836.8602,3.9182,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,regression,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.9447,0.907,0.0,1.0965,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,text,TabPFN-4 (MMView-S),TabPFN-4,mmview,2.0209,1.5973,213.8558,2.6218,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,regression,text,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,2.045,2.2669,24.1376,3.6562,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,text,TabPFN-v2 (CASE),TabPFN-v2,case,2.0453,2.4012,0.0,22.0587,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -986,6 +990,7 @@ core,regression,image,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.40
 core,regression,image,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.4232,2.5146,91.0525,1.0511,11.5166,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,image,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.4251,2.6134,34.6265,1.0511,19.4131,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.6949,1.4948,39.8945,0.6308,19.6837,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+core,regression,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.902,0.9202,0.0,0.5518,7.8632,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,image,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.9475,0.5491,39.8945,0.6308,19.6837,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,image,LimiX-2 (TAR-L),LimiX-2,large-tar,2.0324,15.931,91.0525,1.0511,11.5166,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,image,TabPFN-3.5 (MMView-S),TabPFN-3.5,mmview,2.1168,1.4307,39.8945,0.6308,19.6837,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -1160,6 +1165,7 @@ core,regression,all,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.5691,2.2425,505.3901
 core,regression,all,TabPFN-v2 (LightTAR),TabPFN-v2,lighttar,1.6268,2.356,13.5525,0.8544,3.4947,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,all,CatBoost (Frozen-L),CatBoost,large,1.6412,0.028,0.0,2.4984,8.6281,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,regression,all,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.882,2.3121,28.7993,2.4984,8.6281,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,regression,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.9447,0.907,0.0,0.8544,3.4947,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,all,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.9608,1.5728,136.5397,1.7369,8.7483,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,regression,all,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,2.3563,0.5991,136.5397,1.7369,8.7483,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,regression,all,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,2.3882,0.5953,0.0,0.8544,3.4947,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -1371,6 +1377,7 @@ core,all,text,Kumo-Tabular (CASE),Kumo-Tabular,case,1.416,0.7002,0.0,21.2608,0.0
 core,all,text,CatBoost (Frozen-S),CatBoost,frozen,1.4173,0.0163,0.0,0.9291,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,text,XGBoost (CASE),XGBoost,case,1.4219,0.1794,0.0,21.2608,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,text,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.5069,0.0086,19.8172,3.6258,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+core,all,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5074,0.8209,0.0,0.9291,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,text,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.514,0.5703,10.9913,0.9291,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,text,TabFM (TF-IDF),TabFM,tfidf,1.5146,15.5712,0.0,0.9128,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,text,CatBoost (LightTAR),CatBoost,lighttar,1.5516,0.0087,10.9913,0.9291,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -1575,6 +1582,7 @@ core,all,image,CatBoost (LightTAR-L),CatBoost,large-lighttar,0.9743,0.0111,31.71
 core,all,image,TabM (LightTAR-L),TabM,large-lighttar,0.9948,0.0326,31.7145,1.1551,24.8097,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,image,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.0102,0.3091,14.516,0.5395,12.9532,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,image,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.0886,0.3054,31.7145,1.1551,24.8097,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,all,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.105,0.6144,0.0,0.5395,12.9532,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,image,Kumo-Tabular (Frozen-L),Kumo-Tabular,large,1.1064,0.2818,0.0,1.1551,24.8097,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,image,CatBoost (Frozen-L),CatBoost,large,1.1138,0.0174,0.0,1.1551,24.8097,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,image,Kumo-Tabular (TAR-L),Kumo-Tabular,large-tar,1.27,0.2962,79.0964,1.1551,16.6886,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -1755,6 +1763,7 @@ core,all,all,TabFM (TAR-S),TabFM,tar,1.2931,11.9643,92.7309,0.7343,6.4766,NVIDIA
 core,all,all,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.3087,0.009,25.7658,2.3904,12.4049,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,all,TabFM (Frozen-S),TabFM,frozen,1.3861,12.0363,0.0,0.7343,6.4766,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.4212,0.4565,25.7658,2.3904,12.4049,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+core,all,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.4491,0.7458,0.0,0.7343,6.4766,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 core,all,all,CatBoost (Frozen-L),CatBoost,large,1.5741,0.0228,0.0,2.3904,12.4049,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,all,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.6655,1.1809,90.797,1.3809,13.7209,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 core,all,all,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,1.7829,0.3922,0.0,0.7343,6.4766,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -1966,6 +1975,7 @@ extended,classification,text,TabFM (Frozen-S),TabFM,frozen,2.1225,20.6335,0.0,1.
 extended,classification,text,TabFM (TF-IDF),TabFM,tfidf,2.3264,22.5109,0.0,0.9639,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,text,XGBoost (CASE),XGBoost,case,2.3872,0.2259,0.0,36.1665,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,classification,text,TabFM (CASE),TabFM,case,2.6305,25.5444,0.0,36.1665,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,classification,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,2.7059,0.9811,0.0,1.4646,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,text,TabFM (LightTAR-L),TabFM,large-lighttar,2.9199,33.352,49.3358,7.2823,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,text,TabFM (LightTAR),TabFM,lighttar,3.1924,32.9399,27.7699,1.4646,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,text,TabPFN-4 (MMView-S),TabPFN-4,mmview,3.2775,2.5495,274.4788,3.5196,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -2181,6 +2191,7 @@ extended,classification,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,4.2794,0.3
 extended,classification,image,CatBoost (Frozen-S),CatBoost,frozen,4.3666,0.0216,0.0,0.3197,19.4318,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,classification,image,Causilo 1.5 (MMView-S),Causilo 1.5,mmview,4.4909,4.9407,60.1188,0.2913,35.9162,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,image,TabPFN-3.5 (MMView-S),TabPFN-3.5,mmview,4.7188,1.6654,60.1188,0.2913,35.9162,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,classification,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,4.7397,0.993,0.0,0.3197,19.4318,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,image,Kumo-Tabular (MMView-L),Kumo-Tabular,large-mmview,5.3059,0.8946,85.7234,0.7331,39.2875,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,5.3219,3.2455,60.1188,0.2913,35.9162,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,classification,image,Causilo 1.5 (MMView-L),Causilo 1.5,large-mmview,5.3697,4.7883,85.7234,0.7331,39.2875,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -2344,6 +2355,7 @@ extended,classification,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lightta
 extended,classification,all,Kumo-Tabular (Frozen-L),Kumo-Tabular,large,1.9186,0.7719,0.0,4.2629,14.3265,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,all,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.9224,0.976,26.5945,0.9558,8.6363,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,all,Kumo-Tabular (TAR-L),Kumo-Tabular,large-tar,2.3423,0.7638,536.8796,4.1953,10.2969,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,classification,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,3.2116,0.9811,0.0,0.9558,8.6363,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,all,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,3.2785,1.0339,179.2077,2.0848,15.9628,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,all,TabFM (TAR-S),TabFM,tar,3.3805,17.2478,129.0688,0.9558,8.6363,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,classification,all,TabFM (Frozen-S),TabFM,frozen,3.4075,17.3022,0.0,0.9558,8.6363,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -2561,6 +2573,7 @@ extended,regression,text,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.1808,1.8512,580
 extended,regression,text,Kumo-Tabular (TAR-L),Kumo-Tabular,large-tar,1.2399,0.4553,580.7858,3.2113,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,text,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.2402,0.5156,15.9323,0.6685,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,text,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.2503,0.517,26.6529,3.3592,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,regression,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.2717,0.8646,0.0,0.6685,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,text,Kumo-Tabular (CASE),Kumo-Tabular,case,1.2949,0.6573,0.0,20.7564,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,text,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.377,2.2586,26.6529,3.3592,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,text,XGBoost (CASE),XGBoost,case,1.3858,0.1705,0.0,20.7564,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -2768,6 +2781,7 @@ extended,regression,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.1162,1.2857,39.8
 extended,regression,image,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.1297,1.8097,26.8628,0.5969,22.1557,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,image,TabM (Frozen-S),TabM,frozen,1.1474,0.0439,0.0,0.4502,10.2534,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,image,RandomForest (LightTAR-L),RandomForest,large-lighttar,1.1744,0.0406,26.8628,0.5969,22.1557,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+extended,regression,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.1917,0.8395,0.0,0.4502,10.2534,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,image,RandomForest (Frozen-L),RandomForest,large,1.1986,0.0416,0.0,0.5969,22.1557,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,regression,image,TabM (Frozen-L),TabM,large,1.2076,0.0528,0.0,0.5969,22.1557,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,image,TabM (LightTAR),TabM,lighttar,1.2167,0.0423,12.3121,0.4502,10.2534,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -2944,6 +2958,7 @@ extended,regression,all,TabM (TAR-L),TabM,large-tar,1.1052,0.0534,297.0137,1.785
 extended,regression,all,TabM (LightTAR),TabM,lighttar,1.1208,0.0435,13.9576,0.5495,5.5927,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.1242,0.3947,26.7674,1.8525,12.0849,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,all,RandomForest (Frozen-L),RandomForest,large,1.1274,0.0447,0.0,1.8525,12.0849,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+extended,regression,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.2085,0.8531,0.0,0.5495,5.5927,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,all,TabM (LightTAR-L),TabM,large-lighttar,1.2323,0.0468,26.7674,1.8525,12.0849,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,all,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.2882,1.904,26.7674,1.8525,12.0849,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,regression,all,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.4293,1.7425,74.3211,1.0089,12.6147,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -3164,6 +3179,7 @@ extended,all,text,XGBoost (CASE),XGBoost,case,1.7841,0.1988,0.0,28.4614,0.0,,INT
 extended,all,text,TabFM (TAR-S),TabFM,tar,1.9008,17.1055,185.0499,1.0666,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,text,CatBoost (TAR-L),CatBoost,large-tar,1.9172,0.0301,736.6289,5.1859,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,text,TabFM (Frozen-S),TabFM,frozen,1.9315,17.0614,0.0,1.0666,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,all,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.9441,0.9021,0.0,1.0666,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,text,CatBoost (Frozen-L),CatBoost,large,2.032,0.0312,0.0,5.3208,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,text,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,2.1555,0.6649,195.0967,2.6008,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,text,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,2.3652,0.6396,0.0,1.0666,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -3365,6 +3381,7 @@ extended,all,image,LimiX-2 (TAR-L),LimiX-2,large-tar,1.4429,14.2966,73.2778,0.55
 extended,all,image,TabM (LightTAR-L),TabM,large-lighttar,1.4928,0.0557,32.8672,0.5536,26.1872,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,image,CatBoost (TAR-L),CatBoost,large-tar,1.5201,0.0168,73.2778,0.5536,17.6125,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,image,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.5789,0.4484,47.9434,0.3853,28.2427,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+extended,all,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5926,0.8601,0.0,0.398,13.9247,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.7468,2.9936,47.9434,0.3853,28.2427,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,image,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.812,0.0141,32.8672,0.5536,26.1872,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,image,CatBoost (LightTAR),CatBoost,lighttar,1.8837,0.0115,17.4373,0.398,13.9247,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -3540,6 +3557,7 @@ extended,all,all,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.4958,2.2586,3
 extended,all,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.5177,0.496,35.4308,2.9372,13.0936,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,all,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.5861,0.0135,35.4308,2.9372,13.0936,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,all,CatBoost (TAR-L),CatBoost,large-tar,1.7411,0.0271,404.9533,2.8698,8.8063,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+extended,all,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.7556,0.8811,0.0,0.7323,6.9624,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,all,CatBoost (Frozen-S),CatBoost,frozen,1.9314,0.0178,0.0,0.7323,6.9624,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 extended,all,all,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,2.0815,0.6162,121.5201,1.493,14.1213,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 extended,all,all,TabPFN-4 (MMView-S),TabPFN-4,mmview,2.0955,2.6276,121.5201,1.493,14.1213,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -3750,6 +3768,7 @@ all,classification,text,TabFM (Frozen-S),TabFM,frozen,1.2952,17.884,0.0,1.1132,0
 all,classification,text,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.3849,3.2408,32.4163,5.4389,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,text,XGBoost (CASE),XGBoost,case,1.4227,0.1922,0.0,28.3147,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,classification,text,Kumo-Tabular (CASE),Kumo-Tabular,case,1.5402,0.7402,0.0,28.3147,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,classification,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5457,0.8165,0.0,1.1132,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,text,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.5947,0.6372,32.4163,5.4389,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,text,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.5954,0.6397,18.2048,1.1132,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,text,TabFM (TF-IDF),TabFM,tfidf,1.6014,17.9196,0.0,0.6882,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -3958,6 +3977,7 @@ all,classification,image,LimiX-2 (LightTAR),LimiX-2,lighttar,1.2371,22.8343,19.0
 all,classification,image,LimiX-2 (LightTAR-L),LimiX-2,large-lighttar,1.2619,23.1057,34.6134,0.9301,29.9383,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,image,Kumo-Tabular (TAR-L),Kumo-Tabular,large-tar,1.292,0.2703,79.6311,0.9301,21.3492,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,image,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.4385,0.3346,53.8496,0.5321,33.9349,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,classification,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5135,0.4408,0.0,0.4467,17.5806,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,image,LimiX-2 (Frozen-L),LimiX-2,large,1.6418,19.6035,0.0,0.9301,29.9383,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,image,LimiX-2 (TAR-L),LimiX-2,large-tar,1.6489,19.5093,79.6311,0.9301,21.3492,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,image,CatBoost (TAR-S),CatBoost,tar,1.7375,0.0106,41.9445,0.4467,17.5806,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -4132,6 +4152,7 @@ all,classification,all,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.4478,0.45
 all,classification,all,LimiX-2 (TAR-L),LimiX-2,large-tar,1.4565,28.6384,365.4271,3.1908,10.6746,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.4573,0.4623,33.5148,3.1845,14.9692,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,all,LimiX-2 (Frozen-L),LimiX-2,large,1.4837,28.4529,0.0,3.1845,14.9692,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,classification,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5411,0.7772,0.0,0.7799,8.7903,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,all,TabFM (Frozen-S),TabFM,frozen,1.7141,11.4957,0.0,0.7799,8.7903,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,all,TabFM (TAR-S),TabFM,tar,1.7548,11.4904,94.7433,0.7799,8.7903,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,classification,all,CatBoost (TAR-S),CatBoost,tar,1.7646,0.0184,94.7433,0.7799,8.7903,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
@@ -4351,6 +4372,7 @@ all,regression,text,XGBoost (CASE),XGBoost,case,1.506,0.1813,0.0,21.4076,0.0,,IN
 all,regression,text,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.57,1.9623,708.823,3.5647,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,text,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.5709,0.607,25.3952,3.5077,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,text,CatBoost (Frozen-L),CatBoost,large,1.5766,0.0296,0.0,3.5077,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+all,regression,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.7375,0.8646,0.0,0.8825,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,text,TabPFN-v2 (LightTAR),TabPFN-v2,lighttar,1.7561,2.2363,14.6376,0.8825,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,text,TabPFN-v2 (CASE),TabPFN-v2,case,1.7605,2.3801,0.0,21.4076,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,text,TabFM (TAR-S),TabFM,tar,1.7957,14.1987,182.4143,0.8825,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -4563,6 +4585,7 @@ all,regression,image,TabM (LightTAR-L),TabM,large-lighttar,1.2935,0.0526,29.9682
 all,regression,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.2943,1.4376,39.8537,0.5211,21.7497,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,regression,image,TabFM (Frozen-S),TabFM,frozen,1.3327,11.8144,0.0,0.4908,9.2973,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,image,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.3413,1.8487,72.7432,0.7786,12.952,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,regression,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.4387,0.8435,0.0,0.4908,9.2973,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,image,TabPFN-3.5 (MMView-S),TabPFN-3.5,mmview,1.6266,1.2036,39.8537,0.5211,21.7497,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,image,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.6739,0.518,39.8537,0.5211,21.7497,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,image,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,1.9691,0.498,0.0,0.4908,9.2973,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -4736,6 +4759,7 @@ all,regression,all,TabPFN-v2 (TAR-L),TabPFN-v2,large-tar,1.4172,1.9564,390.7831,
 all,regression,all,TabPFN-v2 (LightTAR),TabPFN-v2,lighttar,1.4634,2.2018,13.7753,0.6867,4.6486,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,all,TabFM (Frozen-S),TabFM,frozen,1.4996,13.1117,0.0,0.6867,4.6486,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,all,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.6485,2.194,27.6817,2.1431,10.5293,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,regression,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.6576,0.856,0.0,0.6867,4.6486,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,all,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.7342,1.6048,102.3195,1.3365,10.8748,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,regression,all,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.871,0.5753,102.3195,1.3365,10.8748,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,regression,all,TabSil 1.5 (Frozen-S),TabSil 1.5,frozen,2.1332,0.5524,0.0,0.6867,4.6486,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -4950,6 +4974,7 @@ all,all,text,TabPFN-v2 (LightTAR),TabPFN-v2,lighttar,1.515,2.7307,16.4212,0.9978
 all,all,text,Kumo-Tabular (CASE),Kumo-Tabular,case,1.5214,0.7352,0.0,24.8611,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,text,Kumo-Tabular (LightTAR),Kumo-Tabular,lighttar,1.5353,0.6322,16.4212,0.9978,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,text,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.5844,0.6293,28.9058,4.4733,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
+all,all,text,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.6349,0.8498,0.0,0.9978,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,text,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.6485,2.7228,28.9058,4.4733,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,text,CatBoost (TAR-L),CatBoost,large-tar,1.7252,0.029,680.0231,4.5081,0.0,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,all,text,TabFM (TF-IDF),TabFM,tfidf,1.8362,16.7459,0.0,0.8105,0.0,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -5156,6 +5181,7 @@ all,all,image,LimiX-2 (Frozen-L),LimiX-2,large,1.3632,16.9861,0.0,0.8543,25.4985
 all,all,image,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.4033,0.0133,32.2908,0.8543,25.4985,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,all,image,TabPFN-4 (MMView-S),TabPFN-4,mmview,1.4035,1.3578,46.8517,0.5266,27.8423,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,all,image,CatBoost (Frozen-L),CatBoost,large,1.512,0.0182,0.0,0.8543,25.4985,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+all,all,image,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5135,0.816,0.0,0.4688,13.439,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,image,Kumo-Tabular (MMView-S),Kumo-Tabular,mmview,1.5201,0.4144,46.8517,0.5266,27.8423,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,image,LimiX-2 (TAR-L),LimiX-2,large-tar,1.6104,17.2243,76.1871,0.8543,17.1506,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,image,TabFM (Frozen-S),TabFM,frozen,1.7314,10.4316,0.0,0.4688,13.439,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
@@ -5329,6 +5355,7 @@ all,all,all,TabPFN-v2 (LightTAR-L),TabPFN-v2,large-lighttar,1.3692,2.2578,30.598
 all,all,all,CatBoost (LightTAR-L),CatBoost,large-lighttar,1.4324,0.0119,30.5983,2.6638,12.7492,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
 all,all,all,Kumo-Tabular (LightTAR-L),Kumo-Tabular,large-lighttar,1.4363,0.4743,30.5983,2.6638,12.7492,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,all,CatBoost (TAR-L),CatBoost,large-tar,1.5179,0.0236,378.1051,2.6812,8.5753,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+all,all,all,Thinkcat-Small (Frozen-S),Thinkcat-Small,frozen,1.5683,0.8327,0.0,0.7333,6.7195,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,all,TabFM (TAR-S),TabFM,tar,1.6469,11.9643,101.5254,0.7333,6.7195,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,all,TabFM (Frozen-S),TabFM,frozen,1.6851,12.0363,0.0,0.7333,6.7195,NVIDIA H100 80GB HBM3,Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz
 all,all,all,CatBoost (Frozen-L),CatBoost,large,1.7632,0.0246,0.0,2.6638,12.7492,,INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz

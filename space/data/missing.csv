@@ -10,3 +10,9 @@ TabSil 1.5 (TILE),TabSil 1.5,tile,,,,,240,Frozen-S only
 TabSil 1.5 (CASE),TabSil 1.5,case,,,,,240,Frozen-S only
 TabSil 1.5 (LightTAR),TabSil 1.5,lighttar,,,,,480,Frozen-S only
 TabSil 1.5 (LightTAR-L),TabSil 1.5,large-lighttar,,,,,480,Frozen-S only
+Thinkcat-Small (Frozen-L),Thinkcat-Small,large,,,,,480,Frozen-S only
+Thinkcat-Small (TF-IDF),Thinkcat-Small,tfidf,,,,,240,Frozen-S only
+Thinkcat-Small (TILE),Thinkcat-Small,tile,,,,,240,Frozen-S only
+Thinkcat-Small (CASE),Thinkcat-Small,case,,,,,240,Frozen-S only
+Thinkcat-Small (LightTAR),Thinkcat-Small,lighttar,,,,,480,Frozen-S only
+Thinkcat-Small (LightTAR-L),Thinkcat-Small,large-lighttar,,,,,480,Frozen-S only
