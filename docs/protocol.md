@@ -34,10 +34,16 @@ worthwhile: once their Frozen-S entry is on or near the Pareto front of Elo agai
 Frozen-S entry, second overall at about 1 s per 1K rows. TabPOINT joined when it was added, ahead of Causilo 1.5 on
 its smoke runs. The Space notes the models outside the set under the board instead of listing missing runs.
 
-Every model that reads embeddings also ran with fine-tuned encoders: `e5-small-tar` on text datasets and
-`dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see [embeddings](embeddings.md)). Those
-runs are in `multabench/leaderboard/models_tar/`, with the same failures. The leaderboard ranks each such model
-as two entries, e.g. `LimiX-2 (Frozen-S)` and `LimiX-2 (TAR-S)`, and rates the encodings against each other.
+TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
+run on new models, maintained or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
+datasets, TAR-S rates below Frozen-S (987 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
+LightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py --official` refuses their encoders.
+
+The models on the board before TabSil 1.5 that read embeddings, TabPFN-4 and TabPOINT also ran with fine-tuned encoders:
+`e5-small-tar` on text datasets and `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see
+[embeddings](embeddings.md)). Those runs are in `multabench/leaderboard/models_tar/`, with the same failures. The
+leaderboard ranks each such model as two entries, e.g. `LimiX-2 (Frozen-S)` and `LimiX-2 (TAR-S)`, and rates the
+encodings against each other.
 
 They also ran with the frozen large encoders, `e5-large` and `dino-large`; image datasets' text uses `e5-large` too.
 Those runs are in `multabench/leaderboard/models_large/`, as a third entry, e.g. `LimiX-2 (Frozen-L)`, and with the

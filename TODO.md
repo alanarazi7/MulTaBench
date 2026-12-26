@@ -52,8 +52,8 @@ file as the PRs that complete them are merged.
 
 ## Submission policy
 
-New models run on Frozen-S only and join `MAINTAINED_MODELS`, which run with every encoder, once on or near the Pareto
-front (see `docs/protocol.md`). Still to decide:
+New models run on Frozen-S only and join `MAINTAINED_MODELS`, which run with every encoder but TAR, once on or near the
+Pareto front (see `docs/protocol.md`). Still to decide:
 
 - [ ] Make "on or near the Pareto front" concrete: on which boards, and how near, once a few new models have been
       through it.

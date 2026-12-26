@@ -4,10 +4,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from multabench.benchmark.maintained import ON_REQUEST_ENCODINGS
 from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, RAW_IMAGE_MODELS, SPACE_DATA_DIR,
-                                           WRAPS_SOME, cost, encoding_leaderboards, leaderboards, load_entries,
-                                           missing, per_dataset)
-from multabench.result_keys import ResultKey
+                                           WRAPS_SOME, _encoding_board, cost, encoding_leaderboards, leaderboards,
+                                           load_entries, missing, per_dataset)
+from multabench.result_keys import ResultKey, RunStatus
 
 
 @pytest.fixture(scope="module")
@@ -37,6 +38,13 @@ def test_the_space_encoding_boards_follow_the_results(runs):
     assert np.allclose(shown["elo"], boards["elo"], atol=1e-3)
 
 
+def test_a_model_without_the_on_request_encodings_stays_on_the_encoding_board(runs):
+    sub = runs[runs[ResultKey.MODEL].isin(["LightGBM", "TabPOINT"]) & (runs[ResultKey.STATUS] == RunStatus.OK)
+               & ~runs["encoding"].isin(WRAPS_SOME)]
+    lacking = sub[(sub[ResultKey.MODEL] != "TabPOINT") | ~sub["encoding"].isin(ON_REQUEST_ENCODINGS)]
+    assert (_encoding_board(lacking, bootstraps=2)["models"] == 2).all()
+
+
 def test_each_model_reading_embeddings_has_an_entry_per_encoding(runs):
     encodings = runs.groupby(ResultKey.MODEL)["encoding"].unique().map(sorted)
     end_to_end = ["ConTextTab", "TabSTAR-v1.1", *RAW_IMAGE_MODELS]
@@ -44,7 +52,7 @@ def test_each_model_reading_embeddings_has_an_entry_per_encoding(runs):
     encodings = encodings.drop(end_to_end)
     not_run = missing(runs).query("reason in [@NOT_RUN, @FROZEN_ONLY]").groupby(ResultKey.MODEL)["encoding"].unique()
     for model, found in encodings.items():
-        expected = [e for e in ENCODINGS if e not in WRAPS_SOME or e in found]
+        expected = [e for e in ENCODINGS if e not in {*WRAPS_SOME, *ON_REQUEST_ENCODINGS} or e in found]
         assert sorted([*found, *not_run.get(model, [])]) == sorted(expected), model
 
 

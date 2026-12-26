@@ -7,7 +7,7 @@ from collections import Counter
 import pandas as pd
 from joblib import Parallel, delayed
 
-from multabench.benchmark.maintained import MAINTAINED_MODELS
+from multabench.benchmark.maintained import MAINTAINED_MODELS, ON_REQUEST_ENCODINGS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
@@ -158,8 +158,10 @@ def leaderboards(runs: pd.DataFrame, bootstraps: int = 1000, n_jobs: int = -1) -
 def _encoding_board(sub: pd.DataFrame, bootstraps: int) -> pd.DataFrame:
     table = sub.groupby([ResultKey.DATASET, ResultKey.MODEL, ResultKey.FOLD, ENCODING])[ResultKey.TEST_ERROR].mean()
     table = table.unstack(ENCODING)
-    # A pair needs every encoding but the text-only ones, which lack the image datasets and some folds or models.
-    table = table.dropna(subset=table.columns.difference(TEXT_ONLY_ENCODINGS)).rename(columns=ENCODINGS)
+    # A pair needs every encoding but the text-only ones, which lack the image datasets and some folds or models, and
+    # those run only on request, which newer models lack.
+    optional = [*TEXT_ONLY_ENCODINGS, *ON_REQUEST_ENCODINGS]
+    table = table.dropna(subset=table.columns.difference(optional)).rename(columns=ENCODINGS)
     pairs = table.index.droplevel(ResultKey.FOLD).unique()
     level = table.index.get_level_values
     table.index = pd.MultiIndex.from_arrays([level(0) + "|" + level(1), level(2)])
@@ -246,7 +248,7 @@ def missing(runs: pd.DataFrame) -> pd.DataFrame:
     ran = set(zip(embedded[ResultKey.MODEL], embedded[ENCODING]))
     rows = []
     for model, encoding in itertools.product(sorted(embedded[ResultKey.MODEL].unique()), ENCODINGS):
-        if encoding in WRAPS_SOME and (model, encoding) not in ran:
+        if encoding in {*WRAPS_SOME, *ON_REQUEST_ENCODINGS} and (model, encoding) not in ran:
             continue
         datasets = encoding_datasets(encoding)
         lacking = Counter(d for d in datasets for f in range(SPLITS) if (model, encoding, d, f) not in done)

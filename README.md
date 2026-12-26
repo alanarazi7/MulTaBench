@@ -100,9 +100,9 @@ every result comes from the same machines and from code anyone can check out. Th
 Use the model's default hyperparameters, pin anything it downloads, and say on which datasets it can't run, e.g. too
 many classes. [Running the benchmark][adding] has the details.
 
-Only a selected set of maintained models runs with every encoder. A new model runs on Frozen-S, frozen `e5-small` and
-`dino-small` embeddings, and joins the set once it is on or near the Pareto front of Elo against time
-([Protocol][protocol]).
+A new model runs on Frozen-S, frozen `e5-small` and `dino-small` embeddings. Only a selected set of maintained models
+runs with the other encoders, and a model joins it once on or near the Pareto front of Elo against time. The fine-tuned
+encoders, TAR-S and TAR-L, stay on the leaderboard but run on new models only on request ([Protocol][protocol]).
 
 ## Citation
 
