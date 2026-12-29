@@ -2,9 +2,10 @@
 (each column's PCA of frozen E5 and its five default feature groups, some read from all columns at once), or on the
 image column (PCA of frozen DINO, neighbors, attention and PLS); it fits the two kinds separately (see its README).
 The -lighttar encoders run 0.2.2's GatedLightTAR, which keeps LightTAR's features or only the frozen PCA, as a small
-LightGBM prefers on inner folds of the training rows; -lighttar-020 runs 0.2.0 without the gate. Their features
+LightGBM prefers on inner folds of the training rows; -lighttar-023 and -lighttar-020 run 0.2.3 and 0.2.0 without the
+gate. Their features
 depend on the fold's training rows and target, not on the model, so they are cached per fold: the training rows'
-out-of-fold features and the test rows' from the fit on all training rows. Needs the lighttar or lighttar-020 extra."""
+out-of-fold features and the test rows' from the fit on all training rows. Needs the encoder's extra (LIGHTTAR_RELEASES)."""
 import math
 from typing import Dict, List, Optional, Tuple
 
@@ -16,7 +17,8 @@ from multabench.constants import SEED
 from multabench.embeddings.hub import CachedEmbeddings
 from multabench.encoders.abstract_encoder import EmbeddingEncoder
 from multabench.encoders.column_encoders import ColumnEncoder, column_texts
-from multabench.encoders.constants import GATED_LIGHTTAR_ENCODERS, ImageEncoder, require_lighttar
+from multabench.encoders.constants import (GATED_LIGHTTAR_ENCODERS, LIGHTTAR_RELEASES, ImageEncoder, TextEncoder,
+                                           require_lighttar)
 from multabench.utils.timing import embedding_step
 
 
@@ -27,11 +29,12 @@ def lighttar_row_keys(x: DataFrame, columns: List[str]) -> List[str]:
 
 
 @embedding_step
-def fit_lighttar(x: DataFrame, y: Series, columns: List[str], is_cls: bool, model_name: str, device,
-                 image_folder: Optional[str] = None, gated: bool = False) -> Tuple:
+def fit_lighttar(x: DataFrame, y: Series, columns: List[str], is_cls: bool, encoder: TextEncoder | ImageEncoder,
+                 model_name: str, device, image_folder: Optional[str] = None) -> Tuple:
     """LightTAR fitted on the training rows (columns sorted, as their order matters), their out-of-fold features, and
-    the gate's decision (empty unless gated). With an image_folder the columns are image paths, else texts."""
-    require_lighttar("0.2.2", extra="lighttar") if gated else require_lighttar("0.2.0", extra="lighttar-020")
+    the gate's decision (empty without one). With an image_folder the columns are image paths, else texts."""
+    release, extra = LIGHTTAR_RELEASES[encoder]
+    require_lighttar(release, extra=extra)
     from lighttar import LightTAR
     columns = sorted(columns)
     images = dict(image_model_name=model_name, image_folder=image_folder)
@@ -39,7 +42,7 @@ def fit_lighttar(x: DataFrame, y: Series, columns: List[str], is_cls: bool, mode
     lighttar = LightTAR(columns=columns, task="classification" if is_cls else "regression", device=str(device),
                         random_state=SEED, **model)
     image_columns = columns if image_folder else []
-    if gated:
+    if encoder in GATED_LIGHTTAR_ENCODERS:
         lighttar, train, gate = gate_lighttar(lighttar, x[columns], y, is_cls)
     else:
         train, gate = lighttar.fit_transform(x[columns], y.to_numpy()), {}
@@ -121,9 +124,8 @@ class LightTAREncoder(EmbeddingEncoder):
             if isinstance(self.name, ImageEncoder) and self.image_folder is None:
                 raise ValueError(f"Image columns {columns} need an image_folder")
             image_folder = self.image_folder if isinstance(self.name, ImageEncoder) else None
-            gated = self.name in GATED_LIGHTTAR_ENCODERS
-            lighttar, train, _ = fit_lighttar(x, y, columns, is_cls, self.spec.encoder_name, self.device, image_folder,
-                                              gated=gated)
+            lighttar, train, _ = fit_lighttar(x, y, columns, is_cls, self.name, self.spec.encoder_name, self.device,
+                                              image_folder)
             first = LightTARBlock(columns[0], columns, names=lighttar.get_feature_names_out(), lighttar=lighttar)
         encoders = {col: LightTARBlock(col) for col in columns}
         encoders[columns[0]] = first

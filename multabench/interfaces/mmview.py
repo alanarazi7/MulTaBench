@@ -8,6 +8,10 @@ else layer L[v - K]; the others read the last layer if v < K, else L[v - K]. Eac
 embeddings do, reduced by PCA per column. The run's --text_encoder and --image_encoder (e5-small and dino-small, or
 e5-large and dino-large) set the encoders' size.
 
+With a LightTAR encoder (LIGHTTAR_FROZEN) for the tuned columns, LightTAR's features take the place of the K LoRA
+copies: views v < K all read the fold's one LightTAR cache, and views v >= K layer L[v - K] of its frozen encoder. So
+nothing is fine-tuned, and MMView's adapter caches are not read.
+
 The models keep their default ensembles, member m reading view m mod 8. Kumo-Tabular takes a table per member, through
 its own estimator in mmview_models.py, so the baseline is unchanged. TabPFN-3.5 fits once per view, each fit building
 TabPFN's whole default ensemble (estimator count, configurations, seeds, feature subsets) and keeping the estimators of
@@ -34,6 +38,12 @@ CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMA
           TextEncoder.E5_LARGE: (MMViewCache.E5_LARGE_LAYERS, MMViewCache.E5_LARGE_MMVIEW),
           ImageEncoder.DINO_SMALL: (MMViewCache.DINO_SMALL_LAYERS, MMViewCache.DINO_SMALL_MMVIEW),
           ImageEncoder.DINO_LARGE: (MMViewCache.DINO_LARGE_LAYERS, MMViewCache.DINO_LARGE_MMVIEW)}
+
+# LightTAR's encoders without the gate, and the frozen encoder each one runs on.
+LIGHTTAR_FROZEN = {TextEncoder.E5_SMALL_LIGHTTAR_023: TextEncoder.E5_SMALL,
+                   TextEncoder.E5_LARGE_LIGHTTAR_023: TextEncoder.E5_LARGE,
+                   ImageEncoder.DINO_SMALL_LIGHTTAR_023: ImageEncoder.DINO_SMALL,
+                   ImageEncoder.DINO_LARGE_LIGHTTAR_023: ImageEncoder.DINO_LARGE}
 
 
 def view_slot(v: int, k: int, tuned: bool, n_layers: int) -> Tuple[bool, int]:
@@ -100,26 +110,35 @@ class MMView(TabularModel):
             raise ValueError("MMView reads its caches per dataset and fold; give the run's dataset, size and fold")
         modality = dataset_modality(self.dataset)
         views, tuned_columns = [{"text": {}, "image": {}} for _ in range(N_VIEWS)], {}
+        encoders = [{} for _ in views]  # the encoders of a view that differ from the run's
         for kind, encoder, present in (("text", self.text_encoder, modality.has_text),
                                        ("image", self.image_encoder, modality.has_images)):
             if not present:
                 continue
-            if encoder not in CACHES:
-                raise ValueError(f"MMView runs with e5-small and dino-small, or e5-large and dino-large; got {encoder}")
             tuned = (kind == "text") == (modality == Modality.TEXT)
-            layers = self._read(CACHES[encoder][0])
-            adapters = self._read(CACHES[encoder][1], per_fold=True) if tuned else None
+            lighttar = tuned and encoder in LIGHTTAR_FROZEN
+            frozen = LIGHTTAR_FROZEN[encoder] if lighttar else encoder
+            if frozen not in CACHES:
+                raise ValueError(f"MMView runs with e5-small and dino-small, or e5-large and dino-large, or LightTAR "
+                                 f"0.2.3 on them for the tuned columns; got {encoder}")
+            layers = self._read(CACHES[frozen][0])
+            adapters = self._read(CACHES[frozen][1], per_fold=True) if tuned and not lighttar else None
             if adapters is not None:
                 tuned_columns[kind] = adapters.meta["features"]
             for v, view in enumerate(views):
                 is_adapter, slot = view_slot(v, K, tuned, n_layers=layers.embeddings.shape[1])
+                if is_adapter and lighttar:
+                    view[kind] = None  # the run's own LightTAR encoder reads its own cache
+                    continue
+                encoders[v][f"{kind}_encoder"] = frozen
                 cache = copy.copy(adapters if is_adapter else layers)  # shares the input index
                 cache.embeddings = cache.embeddings[:, slot]
                 view[kind] = {col: cache for col in (adapters or layers).meta["features"]}
-        models = [self.TABULAR_MODEL(**self.kwargs) for _ in views]
+        models = [self.TABULAR_MODEL(**{**self.kwargs, **of_view}) for of_view in encoders]
         for model, view in zip(models, views):
-            read_view(model.text_embedder, view["text"], tuned_columns.get("text"))
-            read_view(model.image_embedder, view["image"], tuned_columns.get("image"))
+            for kind, embedder in (("text", model.text_embedder), ("image", model.image_embedder)):
+                if view[kind] is not None:
+                    read_view(embedder, view[kind], tuned_columns.get(kind))
         return models
 
     def _read(self, cache: MMViewCache, per_fold: bool = False) -> CachedEmbeddings:

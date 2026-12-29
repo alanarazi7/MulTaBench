@@ -44,6 +44,11 @@ path. A model's validation rows are training rows, so they get out-of-fold featu
 whose attention and PLS read layers by relative depth (two thirds and half of the encoder's layers); like
 `dino-large-tar`, image datasets' text stays frozen `e5-large`.
 
+`e5-small-lighttar-023`, `e5-large-lighttar-023`, `dino-small-lighttar-023` and `dino-large-lighttar-023` run LightTAR
+0.2.3 without the gate, cached the same way; they need the `lighttar-023` extra, which replaces 0.2.2. MMView's models
+also run with them: LightTAR's features, one fit per fold, take the place of the 4 fine-tuned copies, and the other 4
+views read the frozen layers of the same encoder, so nothing is fine-tuned.
+
 `e5-small-lighttar-020` and `dino-small-lighttar-020` are LightTAR
 [0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) without the gate, cached the same way; they need
 the `lighttar-020` extra, which replaces 0.2.2.
