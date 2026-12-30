@@ -1,7 +1,7 @@
 # Omni-Neon V6 Simple (`omnineon-simple`) environment input — Linux x86_64 lock pending.
 #
 # Compile on Linux x86_64 (matching upstream MulTaBench lockfile headers):
-#   uv pip compile pyproject.toml requirements-omnineon-simple.in --extra bench --extra dev \
+#   uv pip compile pyproject.toml requirements-omnineon-simple.in --extra bench --extra lighttar --extra dev \
 #       -o requirements-omnineon-simple.txt --python-version 3.11 --python-platform x86_64-unknown-linux-gnu
 #
 # Why separate ENV ("omnineon-simple"):
