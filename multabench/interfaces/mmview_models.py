@@ -70,7 +70,8 @@ class ViewsKumoEstimator(KumoEstimator):
 
     def _table(self, frames: List[DataFrame]):
         import sdm
-        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=self.stypes, device=self.device) for frame in frames]
+        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=stypes, device=self.device)
+                  for frame, stypes in zip(frames, self.stypes)]
         return sdm.EnsembleTable.from_tables(tables, member_table_ids=[m % len(frames)
                                                                        for m in range(self.num_estimators)])
 
@@ -78,12 +79,15 @@ class ViewsKumoEstimator(KumoEstimator):
         import sdm
         from sdm.cache import Cache
         self.model = sdm.models.KumoTabular(task=self.task, size=self.size, device=self.device)
-        self.stypes = sdm.infer_stypes(frames[0], _low_cardinality="infer")
+        # Views share their column types, unless their columns differ, as LightTAR's and the frozen layers' do.
+        first = sdm.infer_stypes(frames[0], _low_cardinality="infer")
+        self.stypes = [first if frame.columns.equals(frames[0].columns)
+                       else sdm.infer_stypes(frame, _low_cardinality="infer") for frame in frames]
         x_context = self._table(frames)
         target_stype = "numerical" if self.task == "regression" else "categorical"
         y_context = sdm.TableTensor.from_pandas(df=y.rename(TARGET).to_frame(), stypes={TARGET: target_stype},
                                                 device=self.device)
-        rows, cols = frames[0].shape
+        rows, cols = len(frames[0]), max(frame.shape[1] for frame in frames)
         self.batch_size = 1 if rows > 2_000 or rows * cols >= 50_000 else self.num_estimators
         self.context = None
         try:

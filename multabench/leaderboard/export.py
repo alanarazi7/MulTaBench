@@ -17,7 +17,7 @@ from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR
                                         TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
 from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES
-from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, with_tar_encode_times
+from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, LIGHTTAR_SUFFIX, with_tar_encode_times
 from multabench.result_keys import ResultKey, RunStatus
 
 SPACE_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "space", "data")
@@ -199,7 +199,8 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
     encoders would take to embed 1K rows live, from the caches' own encoding time, the tuned caches' for both; TF-IDF,
     fitted in the run, from the run's own; CASE adds its per-fold cache's to the model's own text encoder's; LightTAR
     pays its frozen twin's encoding, and its own fit and transform as fine-tuning; MMView pays both its caches, the
-    layers' and the fine-tuned copies'; models reading raw images pay no image encoding."""
+    layers' and the fine-tuned copies', or, where LightTAR's features replace the copies, the frozen layers' and LightTAR's
+    fit and transform; models reading raw images pay no image encoding."""
     ok = _by_entry(runs[runs[ResultKey.STATUS] == RunStatus.OK])
     ok[ResultKey.TEXT_ENCODER] = ok[ResultKey.TEXT_ENCODER].mask(ok[ENCODING] == TILE, TILE)
     tfidf_encode = (ok[ResultKey.TRAIN_EMBEDDING_TIME_PER_1K] * ok[ResultKey.N_TRAIN]
@@ -214,7 +215,10 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
         return pd.Series([caches[field].get(k, 0.0) for k in keys], index=ok.index)
 
     def per_run(col: str, field: str) -> pd.Series:
-        views = lookup(ok[col] + "-layers", field) + lookup(ok[col] + "-mmview", field)
+        frozen = ok[col].str.replace(LIGHTTAR_SUFFIX, "", regex=True)
+        views = lookup(frozen + "-layers", field) + lookup(ok[col] + "-mmview", field)
+        if field == "finetune_s_per_1k":
+            views += lookup(ok[col], field).where(ok[col] != frozen, 0.0)
         return lookup(ok[col], field).mask(ok[ENCODING].isin(WRAPS_SOME), views)
 
     text_encode = per_run(ResultKey.TEXT_ENCODER, "encode_s_per_1k").mask(ok[ENCODING] == TFIDF, tfidf_encode)

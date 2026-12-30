@@ -12,7 +12,7 @@ from multabench.baselines.preprocessing.feature_types import detect_feature_type
 from multabench.benchmark.load import split_dataset
 from multabench.benchmark.splits import Size
 from multabench.datasets.objects import MultimodalDataset
-from multabench.encoders.constants import (GATED_LIGHTTAR_ENCODERS, LIGHTTAR_ENCODERS, LEGACY_IMAGE_ENCODERS,
+from multabench.encoders.constants import (LIGHTTAR_ENCODERS, LEGACY_IMAGE_ENCODERS,
                                          LEGACY_LAST_LAYER, ImageEncoder, TextEncoder)
 from multabench.encoders.dino.constants import DINO_LORA
 from multabench.encoders.dino.dino_encoder import get_image_encoder, image_urls_to_embeddings
@@ -60,9 +60,8 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
     elif features and encoder in LIGHTTAR_ENCODERS:
         image_folder = dataset.image_folder if isinstance(encoder, ImageEncoder) else None
         model, train, gate = fit_lighttar(_lighttar_inputs(split.x_train, features, encoder), split.y_train, features,
-                                          is_cls=dataset.is_cls, model_name=encoder_spec(encoder).encoder_name,
-                                          device=device, image_folder=image_folder,
-                                          gated=encoder in GATED_LIGHTTAR_ENCODERS)
+                                          is_cls=dataset.is_cls, encoder=encoder, model_name=encoder_spec(encoder).encoder_name,
+                                          device=device, image_folder=image_folder)
         meta.update(names=[str(name) for name in model.get_feature_names_out()], **gate)
     elif features and is_tuned(encoder):
         model, processor, stats = _finetune(encoder, split.x_train, split.y_train, features, dataset, device)
