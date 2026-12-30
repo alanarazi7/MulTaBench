@@ -240,9 +240,11 @@ class MMViewLimiX2(MMViewPerFit):
 
 
 @contextmanager
-def tabpoint_pass(current: int, outputs: Dict[int, object], n_classes: int):
-    """Inside, a TabPOINT prediction computes only its pass `current`, into outputs; the passes before it return their
-    saved outputs, so that the last pass' prediction pools them all by the package's own rule. n_classes is 0 for
+def tabpoint_pass(current: int, outputs: Dict[int, np.ndarray], n_classes: int):
+    """Inside, a TabPOINT prediction computes only its pass `current`, into outputs, and returns the pool of the passes
+    so far by the package's own rule. Regression passes are pooled by the package. A classification pass shuffles the
+    classes by a seed that includes its table's column count, which differs between views, so the package unshuffles
+    each pass alone, the others being uniform, and their log-probabilities are averaged here. n_classes is 0 for
     regression. Yields the list of the prediction's passes."""
     from tabpoint._impl import predict, protocol
     if not n_classes:
@@ -256,15 +258,24 @@ def tabpoint_pass(current: int, outputs: Dict[int, object], n_classes: int):
     def one_pass(*args, **kwargs):
         i = len(passes)
         passes.append(i)
+        if n_classes and i != current:
+            query, k = args[2], args[4]
+            return np.full((len(query), k), 1 / k)
         if i == current:
             outputs[i] = compute(*args, **kwargs)
         return outputs[min(i, current)]
 
-    def restart(*args, **kwargs):
+    def pooled(*args, **kwargs):
         passes.clear()  # the package predicts again from the first pass, with smaller batches, when the GPU runs out
-        return diffusion_predict(*args, **kwargs)
+        y_pred = diffusion_predict(*args, **kwargs)
+        if not n_classes:
+            return y_pred
+        outputs[current] = np.log(y_pred)  # the pass' log-probabilities over the number of passes, up to a constant
+        total = sum(outputs.values())
+        p = np.exp(total - total.max(-1, keepdims=True))
+        return p / p.sum(-1, keepdims=True)
 
-    with patch.object(owner, name, one_pass), patch.object(protocol, "diffusion_predict", restart):
+    with patch.object(owner, name, one_pass), patch.object(protocol, "diffusion_predict", pooled):
         yield passes
 
 
