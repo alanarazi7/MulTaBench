@@ -16,6 +16,7 @@ from multabench.baselines.kumo_tabular import KumoTabular, KumoTabularMedium, Ku
 from multabench.baselines.lgbm import LightGBM
 from multabench.baselines.limix2 import LimiX2
 from multabench.baselines.mitra2 import MitraV2
+from multabench.baselines.omni_neon_simple import OmniNeonSimple
 from multabench.baselines.random_forest import RandomForest
 from multabench.baselines.realmlp import RealMLP
 from multabench.baselines.tabdpt import TabDPT
@@ -58,6 +59,7 @@ BASELINES = [TabSTARv1p1,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
              MitraV2, LimiX2, TabSil15, TabPOINT, ThinkcatSmall,
+             OmniNeonSimple,
              TIAdapter, TIMF,
              *TILE_MODELS, *CASE_MODELS, *MMVIEW_MODELS]
 
