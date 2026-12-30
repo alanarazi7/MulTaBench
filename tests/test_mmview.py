@@ -121,15 +121,34 @@ def test_views_never_add_members(total, expected):
     assert view_members(total) == expected
 
 
-@pytest.mark.parametrize("n_passes, views", [(8, range(8)), (4, (0, 2, 4, 6))])
-@pytest.mark.parametrize("n_classes, name", [(0, "regress_validated"), (3, "classify"), (12, "classify_ecoc")])
-def test_tabpoint_passes_read_their_own_view(monkeypatch, n_passes, views, n_classes, name):
+def _fake_tabpoint(monkeypatch):
     package, predict, protocol = (ModuleType(f"tabpoint{part}") for part in ("", "._impl.predict", "._impl.protocol"))
     package._impl = impl = ModuleType("tabpoint._impl")
     impl.predict, impl.protocol = predict, protocol
     for module in (package, impl, predict, protocol):
         monkeypatch.setitem(sys.modules, module.__name__, module)
-    owner, computed, failures = protocol if name == "classify_ecoc" else predict, [], [3]
+    return predict, protocol
+
+
+def _tabpoint_views(protocol, n_classes):
+    """Eight views predicting through the package, again when it runs out of memory."""
+    def view_predict(view):
+        try:
+            return protocol.diffusion_predict(view)
+        except MemoryError:
+            return protocol.diffusion_predict(view)
+
+    return SimpleNamespace(is_cls=n_classes > 0, views=[SimpleNamespace(
+        d_output=n_classes or 1, predict=lambda x, view=view: view_predict(view)) for view in range(8)])
+
+
+PASS_VIEWS = pytest.mark.parametrize("n_passes, views", [(8, range(8)), (4, (0, 2, 4, 6))])
+
+
+@PASS_VIEWS
+def test_tabpoint_regression_passes_read_their_own_view(monkeypatch, n_passes, views):
+    predict, protocol = _fake_tabpoint(monkeypatch)
+    computed, failures = [], [3]
 
     def compute(view, i):
         if i in failures:
@@ -138,20 +157,45 @@ def test_tabpoint_passes_read_their_own_view(monkeypatch, n_passes, views, n_cla
         computed.append((view, i))
         return 10. ** i * (view + 1)
 
-    setattr(owner, name, compute)
-    protocol.diffusion_predict = lambda view: sum(getattr(owner, name)(view, i) for i in range(n_passes))
-
-    def view_predict(view):
-        try:
-            return protocol.diffusion_predict(view)
-        except MemoryError:
-            return protocol.diffusion_predict(view)
-
-    model = SimpleNamespace(is_cls=n_classes > 0, views=[SimpleNamespace(
-        d_output=n_classes or 1, predict=lambda x, view=view: view_predict(view)) for view in range(8)])
-    pooled = MMViewTabPOINT.predict(model, np.zeros(1))
+    predict.regress_validated = compute
+    protocol.diffusion_predict = lambda view: sum(predict.regress_validated(view, i) for i in range(n_passes))
+    pooled = MMViewTabPOINT.predict(_tabpoint_views(protocol, 0), np.zeros(1))
     assert computed == [(view, i) for i, view in enumerate(views)] and not failures
     assert pooled == sum(10. ** i * (view + 1) for i, view in enumerate(views))
+
+
+@PASS_VIEWS
+@pytest.mark.parametrize("n_classes, name", [(3, "classify"), (12, "classify_ecoc")])
+def test_tabpoint_class_order_follows_each_views_columns(monkeypatch, n_passes, views, n_classes, name):
+    predict, protocol = _fake_tabpoint(monkeypatch)
+    owner = protocol if name == "classify_ecoc" else predict
+    computed, failures = [], [3]
+    probabilities = np.random.default_rng(0).dirichlet(np.ones(n_classes), size=(8, 5))  # of each view, for 5 rows
+    order = lambda view, i: np.random.default_rng([10 + view, i]).permutation(n_classes)  # view has 10 + view columns
+
+    def compute(view, support, query, i, k):
+        if i in failures:
+            failures.remove(i)
+            raise MemoryError
+        computed.append((view, i))
+        return probabilities[view][:, np.argsort(order(view, i))]
+
+    def diffusion_predict(view):
+        passes = [getattr(owner, name)(view, None, np.zeros(5), i, n_classes)[:, order(view, i)]
+                  for i in range(n_passes)]
+        return _pool(passes)
+
+    setattr(owner, name, compute)
+    protocol.diffusion_predict = diffusion_predict
+    pooled = MMViewTabPOINT.predict(_tabpoint_views(protocol, n_classes), np.zeros(1))
+    assert computed == [(view, i) for i, view in enumerate(views)] and not failures
+    np.testing.assert_allclose(pooled, _pool([probabilities[view] for view in views]))
+
+
+def _pool(passes):
+    """TabPOINT's pool of classification passes: the normalized mean of their log-probabilities."""
+    p = np.exp(np.mean(np.log(passes), axis=0))
+    return p / p.sum(-1, keepdims=True)
 
 
 def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):
