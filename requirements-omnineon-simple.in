@@ -1,0 +1,27 @@
+# Omni-Neon V6 Simple (`omnineon-simple`) environment input — Linux x86_64 lock pending.
+#
+# Compile on Linux x86_64 (matching upstream MulTaBench lockfile headers):
+#   uv pip compile pyproject.toml requirements-omnineon-simple.in --extra bench --extra lighttar --extra dev \
+#       -o requirements-omnineon-simple.txt --python-version 3.11 --python-platform x86_64-unknown-linux-gnu
+#
+# Why separate ENV ("omnineon-simple"):
+#   - Omni-Neon V6 Simple pins tabsil==0.2.6, conflicting with MulTaBench's .venv-tabsil (tabsil==0.2.2).
+#
+# Pin notes (verified against PyPI JSON API, 2026-12-30):
+#   - torch>=2.11,<2.14: intersection of tabsil==0.2.6 (>=2.11) and synthefy-nori==0.25.0 (>=2.8,<2.14).
+#   - huggingface-hub>=1.0,<2: required by synthefy-nori==0.25.0 (Py>=3.10); compatible with tabsil==0.2.6 (>=0.34).
+#   - setuptools>=77,<81: intersection of MulTaBench build floor (>=77), [bench] (<82), and synthefy-nori (<81).
+#   - structured-data-models==0.2.0: closest stable PyPI release to local Shipping dev build
+#     (0.2.0rc2.dev241+g46a6f20d2); identical Requires-Dist. Verify runtime parity on Linux.
+#   - synthefy-nori==0.25.0: exact version tested in local V6 smoke (0.26.0/0.27.0 exist on PyPI; untested).
+#
+# Immutable published wheel (verified HTTP 200 OK, 248,553 B, SHA-256 matches local build):
+#   ToxicFIre/Omni @ 6ef460ae7fdf3707d56a76cd553c2c6e5d42aec4
+omni-neon-simple[gpu] @ https://huggingface.co/ToxicFIre/Omni/resolve/6ef460ae7fdf3707d56a76cd553c2c6e5d42aec4/omni_neon_simple-6.0.0-py3-none-any.whl#sha256=5c06bf9b64dc17c50133111b0f9fdb73cda84f8558aad6b7a8b4eb8569f520ee
+torch>=2.11,<2.14
+huggingface-hub>=1.0,<2
+setuptools>=77,<81
+tabsil==0.2.6
+synthefy-nori==0.25.0
+structured-data-models==0.2.0
+kditransform>=1.0

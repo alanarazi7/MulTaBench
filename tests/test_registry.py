@@ -5,7 +5,8 @@ import sys
 import pytest
 
 REPO_DIR = os.path.join(os.path.dirname(__file__), "..")
-MODEL_PACKAGES = ["autogluon.multimodal", "catboost", "causilo", "exaonetabular", "inference", "lightgbm", "pytabkit",
+MODEL_PACKAGES = ["autogluon.multimodal", "catboost", "causilo", "exaonetabular", "inference", "lightgbm", "omni_neon_simple",
+                  "omni_neon_system", "omni_v6", "pytabkit",
                   "sap_rpt_oss", "sdm", "tabarena", "tabdpt", "tabfm", "tabicl", "tabldm", "tabpfn", "tabpfn_client",
                   "tabpfn_extensions", "tabpoint", "tabsil", "tabstar", "thinkcat", "timf", "xgboost"]
 BLOCK_AND_IMPORT = f"""
