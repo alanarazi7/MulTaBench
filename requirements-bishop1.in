@@ -1,7 +1,7 @@
 # Bishop 1.0's venv, locked in requirements-bishop1.txt: lecai_bishop is installed from its repository (it is not
 # on PyPI) and needs torch>=2.9.1, newer than the shared lock's 2.7.1. The pins are the versions its reported runs used.
 # Code and weights: CC BY-NC 4.0, non-commercial.
-lecai_bishop @ git+https://github.com/LEC-AI/bishop-1.git@bef7a98069733807a88f38f611b1a595a979ebb6
+lecai_bishop @ git+https://github.com/LEC-AI/bishop-1.git@769adee84cb7c04fdb3aca06bfd509d98fb4af4f
 torch == 2.9.1
 scikit-learn == 1.6.1
 numpy == 2.4.6

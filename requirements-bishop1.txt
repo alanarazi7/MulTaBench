@@ -92,7 +92,7 @@ kernels==0.19.3
     # via transformers
 kiwisolver==1.5.1
     # via matplotlib
-lecai-bishop @ git+https://github.com/LEC-AI/bishop-1.git@bef7a98069733807a88f38f611b1a595a979ebb6
+lecai-bishop @ git+https://github.com/LEC-AI/bishop-1.git@769adee84cb7c04fdb3aca06bfd509d98fb4af4f
     # via -r requirements-bishop1.in
 lightgbm==4.7.0
     # via multabench (pyproject.toml)
