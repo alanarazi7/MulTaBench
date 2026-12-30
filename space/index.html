@@ -630,7 +630,7 @@ const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
-// Models outside the maintained set run on Frozen-S only, so their other encodings are not missing runs.
+// Inactive models run on Frozen-S only, so their other encodings are not missing runs.
 const FROZEN_ONLY = 'Frozen-S only';
 const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_ONLY && encSel.includes(r.encoding) && modelShown(r.model))
   .map(r => r.model))];
@@ -1034,7 +1034,7 @@ function renderBoard() {
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
     line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
     ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
-      + 'Only the maintained models run with the other encoders, TAR only on request; a new model joins them once on or near the Pareto front. '
+      + 'These models are inactive: only the active ones run with the other encoders, TAR only on request. '
       + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   // The front is over every entry: the Rows choice shapes only the Leaderboard tab's plot and table.
   const front = paretoFront(entries);
