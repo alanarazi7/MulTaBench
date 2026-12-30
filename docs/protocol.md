@@ -32,7 +32,8 @@ more expensive than TabDPT-1.3 and worse than it (28.5 against 0.5 s per 1K rows
 overall Frozen-S board). Models added since, from TabSil 1.5 on, run on Frozen-S only, and join the set only if
 worthwhile: once their Frozen-S entry is on or near the Pareto front of Elo against time. TabPFN-4 joined on its
 Frozen-S entry, second overall at about 1 s per 1K rows. TabPOINT joined when it was added, ahead of Causilo 1.5 on
-its smoke runs. The Space notes the models outside the set under the board instead of listing missing runs.
+its smoke runs. TabPFN-3.5-Fast, Causilo, Xiaomi-TabLDM and EXAONE-Tabular have since left the set, and keep the
+results they have. The Space notes the models outside the set under the board instead of listing missing runs.
 
 TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
 run on new models, maintained or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
