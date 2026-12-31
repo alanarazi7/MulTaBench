@@ -49,6 +49,11 @@ whose attention and PLS read layers by relative depth (two thirds and half of th
 also run with them: LightTAR's features, one fit per fold, take the place of the 4 fine-tuned copies, and the other 4
 views read the frozen layers of the same encoder, so nothing is fine-tuned.
 
+> **Tentative: LightTAR-MMView.** This combination is pending confirmation by MMView's authors at Yandex Research. Its
+> results will not be uploaded to the leaderboard without their consent. If they agree, its entry will link both papers,
+> [LightTAR](https://arxiv.org/abs/2611.17600) and [MMView](https://arxiv.org/abs/2612.40043), and show both logos,
+> [Technion](../space/assets/logos/technion.svg) and [Yandex](../space/assets/logos/yandex.png).
+
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but
 the target and the image column, and its embedding is the row's string cells, one 4096-dimensional vector per string

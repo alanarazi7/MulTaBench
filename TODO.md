@@ -29,6 +29,8 @@ file as the PRs that complete them are merged.
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
 - [ ] Split `benchmark.py` into a few functions in `multabench/benchmark/` (argument parsing,
       encoder resolution, running and writing the result), leaving the script a thin entry point.
+- [ ] Separate LightTAR-MMView from MMView: today it is only an `mmview*` model run with a `-lighttar-023` encoder,
+      through special cases in `MMView._views`. Give it a named encoder that returns its 8 views, and split `_views`.
 - [ ] `sweep.py` takes one `--sbatch`, so a sweep mixing CPU and GPU runs has to be split in two by
       hand. Group its runs by `run_hardware` and take a second set of sbatch arguments for CPU runs.
 - [ ] AutoGluon multimodal, the last end-to-end model, which takes the raw table without our preprocessing; the paper
