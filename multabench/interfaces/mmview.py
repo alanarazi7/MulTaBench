@@ -39,6 +39,9 @@ CACHES = {TextEncoder.E5_SMALL: (MMViewCache.E5_SMALL_LAYERS, MMViewCache.E5_SMA
           ImageEncoder.DINO_SMALL: (MMViewCache.DINO_SMALL_LAYERS, MMViewCache.DINO_SMALL_MMVIEW),
           ImageEncoder.DINO_LARGE: (MMViewCache.DINO_LARGE_LAYERS, MMViewCache.DINO_LARGE_MMVIEW)}
 
+# TODO: LightTAR-MMView, MMView with the encoders below, is tentative, pending confirmation by Yandex Research, MMView's
+# authors: don't upload its results without their consent. If they agree, link both papers and logos:
+# LightTAR (https://arxiv.org/abs/2611.17600, technion.svg) and MMView (https://arxiv.org/abs/2612.40043, yandex.png).
 # LightTAR's encoders without the gate, and the frozen encoder each one runs on.
 LIGHTTAR_FROZEN = {TextEncoder.E5_SMALL_LIGHTTAR_023: TextEncoder.E5_SMALL,
                    TextEncoder.E5_LARGE_LIGHTTAR_023: TextEncoder.E5_LARGE,

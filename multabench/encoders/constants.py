@@ -14,9 +14,6 @@ class Encoder(NamedTuple):
     tune_encoder: bool
 
 
-# TODO: LightTAR-MMView (the -lighttar-023 encoders under MMView) is tentative, pending confirmation by Yandex Research,
-# MMView's authors: don't upload its results without their consent. If they agree, link both papers and logos:
-# LightTAR (https://arxiv.org/abs/2611.17600, technion.svg) and MMView (https://arxiv.org/abs/2612.40043, yandex.png).
 class TextEncoder(StrEnum):
     TFIDF = "tfidf"
     E5_SMALL = "e5-small"
