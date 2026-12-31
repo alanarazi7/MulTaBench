@@ -5,9 +5,9 @@ import pandas as pd
 import pytest
 
 from multabench.benchmark.maintained import ON_REQUEST_ENCODINGS
-from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, RAW_IMAGE_MODELS, SPACE_DATA_DIR,
-                                           WRAPS_SOME, _encoding_board, cost, encoding_leaderboards, leaderboards,
-                                           load_entries, missing, per_dataset)
+from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, PARTLY_RUN, RAW_IMAGE_MODELS,
+                                           SPACE_DATA_DIR, WRAPS_SOME, _encoding_board, cost, encoding_leaderboards,
+                                           leaderboards, load_entries, missing, per_dataset)
 from multabench.result_keys import ResultKey, RunStatus
 
 
@@ -40,7 +40,7 @@ def test_the_space_encoding_boards_follow_the_results(runs):
 
 def test_a_model_without_the_on_request_encodings_stays_on_the_encoding_board(runs):
     sub = runs[runs[ResultKey.MODEL].isin(["LightGBM", "TabPOINT"]) & (runs[ResultKey.STATUS] == RunStatus.OK)
-               & ~runs["encoding"].isin(WRAPS_SOME)]
+               & ~runs["encoding"].isin([*WRAPS_SOME, *PARTLY_RUN])]
     lacking = sub[(sub[ResultKey.MODEL] != "TabPOINT") | ~sub["encoding"].isin(ON_REQUEST_ENCODINGS)]
     assert (_encoding_board(lacking, bootstraps=2)["models"] == 2).all()
 
@@ -110,5 +110,5 @@ def test_every_model_has_a_developer_logo_and_link(runs):
 def test_only_tar_lighttar_and_mmview_entries_pay_fine_tuning(runs):
     """LightTAR pays its fit and transform as fine-tuning, see with_tar_encode_times; MMView its copies' fine-tuning."""
     finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
-    tar = ["tar", "large-tar", "lighttar", "large-lighttar", "mmview", "large-mmview"]
+    tar = [e for e in ENCODINGS if e.endswith("tar") or e in WRAPS_SOME]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()
