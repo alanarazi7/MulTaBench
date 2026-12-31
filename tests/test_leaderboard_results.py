@@ -54,8 +54,8 @@ def test_every_dataset_has_every_fold_once(runs):
 
 
 def test_each_dataset_uses_the_encoders_of_its_columns(runs):
-    """Small or large, frozen, -tar, -lighttar (legacy) or -lighttar-023 for the image column and a text-only dataset's text,
-    or TF-IDF; image datasets' text stays frozen."""
+    """Small or large, frozen, -tar, -lighttar (legacy) or -lighttar-023 for the image column and a text-only dataset's
+    text, or TF-IDF; image datasets' text stays frozen."""
     name, df, encoding = runs
     embeds_text = MODELS[name].USE_TEXT_EMBEDDINGS
     size = "large" if encoding.startswith("large") else "small"
