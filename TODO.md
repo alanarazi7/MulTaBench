@@ -14,7 +14,7 @@ file as the PRs that complete them are merged.
 
 ## Runs
 
-- [ ] LightTAR 0.2.3 and MMView on it: add the other active models once their runs finish, and TabDPT-1.3's image runs.
+- [ ] LightTAR 0.2.3: add the other active models once their runs finish, and TabDPT-1.3's image runs.
       Then drop `PARTLY_RUN`, `TEXT_ONLY_ENTRIES` and TabDPT-1.3's `MISSING_REASONS`.
 - [ ] TILE: LimiX-2 on Melbourne Airbnb, 6 runs, flagged missing. Its 10K × 1,646 training context nearly fills the
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32

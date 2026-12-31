@@ -13,7 +13,7 @@ def test_all_results_have_one_row_per_model_encoding_dataset_and_fold():
     assert not df.duplicated([ResultKey.MODEL, "encoding", ResultKey.DATASET, ResultKey.FOLD]).any()
     assert set(df["encoding"]) == {"frozen", "tar", "large", "large-tar", "tfidf", "tile", "case",
                                   "legacy-lighttar", "large-legacy-lighttar", "lighttar", "large-lighttar", "mmview",
-                                  "large-mmview", "mmview-lighttar", "large-mmview-lighttar", "end-to-end"}
+                                  "large-mmview", "end-to-end"}
 
 
 def test_all_results_have_every_successful_run_in_the_published_csvs():

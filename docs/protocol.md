@@ -96,10 +96,6 @@ ensemble (see Interfaces). Those runs are in `multabench/leaderboard/models_mmvi
 copies' fine-tuning. They also ran MMView on the large encoders, in `multabench/leaderboard/models_large_mmview/`, as an
 eleventh entry, e.g. `TabPFN-3.5 (MMView-L)`.
 
-MMView is also being run with LightTAR 0.2.3's features in place of the 4 fine-tuned copies, in
-`models_mmview_lighttar/` and `models_large_mmview_lighttar/`, e.g. `TabPFN-4 (MMView-LightTAR)` and
-`TabPFN-4 (MMView-LightTAR-L)`.
-
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.
 
