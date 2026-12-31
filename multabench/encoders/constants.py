@@ -20,9 +20,6 @@ class TextEncoder(StrEnum):
     E5_SMALL_TAR = "e5-small-tar"
     E5_LARGE = "e5-large"
     E5_LARGE_TAR = "e5-large-tar"
-    E5_SMALL_LIGHTTAR_LEGACY = "e5-small-lighttar-legacy"
-    E5_LARGE_LIGHTTAR_LEGACY = "e5-large-lighttar-legacy"
-    E5_SMALL_LIGHTTAR_020 = "e5-small-lighttar-020"
     E5_SMALL_LIGHTTAR = "e5-small-lighttar"
     E5_LARGE_LIGHTTAR = "e5-large-lighttar"
     E5_SMALL_LIGHTTAR_023 = "e5-small-lighttar-023"
@@ -34,9 +31,6 @@ class ImageEncoder(StrEnum):
     DINO_SMALL_TAR = "dino-small-tar"
     DINO_LARGE = "dino-large"
     DINO_LARGE_TAR = "dino-large-tar"
-    DINO_SMALL_LIGHTTAR_LEGACY = "dino-small-lighttar-legacy"
-    DINO_LARGE_LIGHTTAR_LEGACY = "dino-large-lighttar-legacy"
-    DINO_SMALL_LIGHTTAR_020 = "dino-small-lighttar-020"
     DINO_SMALL_LIGHTTAR = "dino-small-lighttar"
     DINO_LARGE_LIGHTTAR = "dino-large-lighttar"
     DINO_SMALL_LIGHTTAR_023 = "dino-small-lighttar-023"
@@ -52,52 +46,38 @@ TEXT_ENCODERS = {
     TextEncoder.E5_SMALL_TAR: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_LARGE: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=False),
     TextEncoder.E5_LARGE_TAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
-    TextEncoder.E5_SMALL_LIGHTTAR_LEGACY: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=False),
-    TextEncoder.E5_LARGE_LIGHTTAR_LEGACY: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=False),
     # Not fine-tuned, but cached per fold like the tuned encoders, as LightTAR fits the fold's training rows and target.
-    TextEncoder.E5_SMALL_LIGHTTAR_020: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_SMALL_LIGHTTAR: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_LARGE_LIGHTTAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
     TextEncoder.E5_SMALL_LIGHTTAR_023: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_LARGE_LIGHTTAR_023: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
 }
-# Legacy LightTAR reads the last layer from its frozen encoder's cache; its own cache has only the middle layer.
-LEGACY_LAST_LAYER = {TextEncoder.E5_SMALL_LIGHTTAR_LEGACY: TextEncoder.E5_SMALL,
-                     TextEncoder.E5_LARGE_LIGHTTAR_LEGACY: TextEncoder.E5_LARGE}
 
 IMAGE_ENCODERS = {
     ImageEncoder.DINO_SMALL: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=False),
     ImageEncoder.DINO_SMALL_TAR: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_LARGE: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=False),
     ImageEncoder.DINO_LARGE_TAR: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
-    ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=False),
-    ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=False),
-    ImageEncoder.DINO_SMALL_LIGHTTAR_020: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_SMALL_LIGHTTAR: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_LARGE_LIGHTTAR: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
     ImageEncoder.DINO_SMALL_LIGHTTAR_023: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_LARGE_LIGHTTAR_023: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
 }
-# DINO's frozen cache has its last layer after the final norm, so legacy LightTAR's image cache has both its layers.
-LEGACY_IMAGE_ENCODERS = (ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY)
-# LightTAR 0.2 fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.2 with its
-# gate, on the small or the large encoders (it reads layers by relative depth), -lighttar-023 0.2.3 without one, and
-# -lighttar-020 0.2.0 without one.
+# LightTAR fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.2 with its gate,
+# on the small or the large encoders (it reads layers by relative depth), and -lighttar-023 0.2.3 without one.
 GATED_LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
                            TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR)
-# Each LightTAR 0.2 encoder's release and the extra that installs it.
+# Each LightTAR encoder's release and the extra that installs it.
 LIGHTTAR_RELEASES = {**{encoder: ("0.2.2", "lighttar") for encoder in GATED_LIGHTTAR_ENCODERS},
                      TextEncoder.E5_SMALL_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
                      ImageEncoder.DINO_SMALL_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
                      TextEncoder.E5_LARGE_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
-                     ImageEncoder.DINO_LARGE_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
-                     TextEncoder.E5_SMALL_LIGHTTAR_020: ("0.2.0", "lighttar-020"),
-                     ImageEncoder.DINO_SMALL_LIGHTTAR_020: ("0.2.0", "lighttar-020")}
+                     ImageEncoder.DINO_LARGE_LIGHTTAR_023: ("0.2.3", "lighttar-023")}
 LIGHTTAR_ENCODERS = tuple(LIGHTTAR_RELEASES)
 
 
 def require_lighttar(expected: str, extra: str):
-    """LIGHTTAR_RELEASES' for the LightTAR 0.2 encoders, 0.1.0 (the lighttar-legacy extra) for -lighttar-legacy."""
+    """Raises unless the encoder's release (LIGHTTAR_RELEASES) is the installed one."""
     try:
         installed = version("lighttar")
     except PackageNotFoundError:

@@ -79,8 +79,7 @@ features of each column behind its gate, fitted on each fold's training rows and
 The 22 models then active also ran the same gated LightTAR 0.2.2 on the large encoders, with
 `--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
 runs are in `multabench/leaderboard/models_large_legacy_lighttar/`, as a ninth entry, e.g. `LimiX-2
-(LegacyLightTAR-L)`. "Legacy" on the leaderboard means 0.2.2; the `-lighttar-legacy` encoders are 0.1.0, which is no
-longer on it.
+(LegacyLightTAR-L)`. "Legacy" means 0.2.2.
 
 The active models are being run with LightTAR 0.2.3, which has no gate: `e5-small-lighttar-023` and
 `dino-small-lighttar-023`, and their large twins. These entries take the plain names, e.g. `TabPFN-4 (LightTAR)` and

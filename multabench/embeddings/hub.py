@@ -9,8 +9,7 @@ or image, and a changed dataset raises instead. The TILE interface embeds a stri
 its input is the serialized row, and its embedding all the row's string cells, (features, hidden) in float16. The CASE
 interface embeds whole rows after a context of the fold's training rows, so it is cached per fold, keyed by the row's
 cells, in float16. LightTAR's caches are per fold too, keyed by each row's index and text cells or image path, with its
-features. Legacy LightTAR's text cache has only E5's middle layer, as its frozen E5's cache already has the last; its
-image cache has DINO's last and middle layers' CLS tokens, (inputs, 2, hidden), before DINO's final norm.
+features.
 """
 import json
 import os
@@ -28,8 +27,7 @@ from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.hub import HF_ORG, local_repo_dir
 from multabench.datasets.revisions import revision
-from multabench.encoders.constants import (Encoder, IMAGE_ENCODERS, ImageEncoder, LEGACY_LAST_LAYER, TEXT_ENCODERS,
-                                          TextEncoder)
+from multabench.encoders.constants import Encoder, IMAGE_ENCODERS, ImageEncoder, TEXT_ENCODERS, TextEncoder
 from multabench.encoders.e5.constants import format_e5_passage
 from multabench.interfaces.constants import INTERFACES, Interface
 
@@ -43,9 +41,6 @@ EMBEDDINGS = "embeddings"
 CachedEncoder = TextEncoder | ImageEncoder | Interface
 CACHED_ENCODERS = (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL, TextEncoder.E5_SMALL_TAR, ImageEncoder.DINO_SMALL_TAR,
                    TextEncoder.E5_LARGE, ImageEncoder.DINO_LARGE, TextEncoder.E5_LARGE_TAR, ImageEncoder.DINO_LARGE_TAR,
-                   TextEncoder.E5_SMALL_LIGHTTAR_LEGACY, ImageEncoder.DINO_SMALL_LIGHTTAR_LEGACY,
-                   TextEncoder.E5_LARGE_LIGHTTAR_LEGACY, ImageEncoder.DINO_LARGE_LIGHTTAR_LEGACY,
-                   TextEncoder.E5_SMALL_LIGHTTAR_020, ImageEncoder.DINO_SMALL_LIGHTTAR_020,
                    TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
                    TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR,
                    TextEncoder.E5_SMALL_LIGHTTAR_023, ImageEncoder.DINO_SMALL_LIGHTTAR_023,
@@ -91,7 +86,7 @@ def embeds_dataset(encoder: CachedEncoder, dataset_id: MulTaBenchDatasetID) -> b
     """Whether the benchmark's runs use the encoder on the dataset; a tuned text encoder, LightTAR and an interface only
     run on text datasets."""
     modality = dataset_modality(dataset_id)
-    if isinstance(encoder, Interface) or encoder in LEGACY_LAST_LAYER:
+    if isinstance(encoder, Interface):
         return modality == Modality.TEXT
     if isinstance(encoder, ImageEncoder):
         return modality.has_images

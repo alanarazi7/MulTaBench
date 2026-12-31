@@ -16,12 +16,14 @@ file as the PRs that complete them are merged.
 
 - [ ] LightTAR 0.2.3: add the other active models once their runs finish, and TabDPT-1.3's image runs.
       Then drop `PARTLY_RUN`, `TEXT_ONLY_ENTRIES` and TabDPT-1.3's `MISSING_REASONS`.
+- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR) once every active model has its 0.2.3 entries: its entries and results
+      (`models_legacy_lighttar/`, `models_large_legacy_lighttar/`), the four `-lighttar` encoders, the gate
+      (`gate_lighttar`, `GATED_LIGHTTAR_ENCODERS`), its pins, costs, docs and tests. Make 0.2.3 the `lighttar` extra
+      and update the locks. Inactive models then have no LightTAR entry.
 - [ ] TILE: LimiX-2 on Melbourne Airbnb, 6 runs, flagged missing. Its 10K × 1,646 training context nearly fills the
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR 0.1.0 on the large encoders: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so
-      `log_loss` fails. Other encodings are fine: find which LightTAR features blow up TabM's training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
