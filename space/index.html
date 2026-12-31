@@ -868,8 +868,7 @@ function encodingToggles() {
   const box = document.getElementById('encodingTabs'), all = ENCS.map(e => e[0]), isAll = encSel.length === all.length;
   // The text-only encodings are crossed out elsewhere, and picking one switches Modality to Text.
   const textOnly = sel.modality.length === 1 && sel.modality[0] === 'text';
-  const shown = m => textOnly || !TEXT_ONLY.includes(D.encodingOf[m]);
-  const count = keys => D.meta.entries.filter(m => keys.includes(D.encodingOf[m]) && shown(m)).length;
+  const count = keys => D.boards[filterKey()].filter(r => keys.includes(D.encodingOf[r.entry])).length;
   const pick = keys => { encSel = keys.length ? all.filter(k => keys.includes(k)) : all; store.set('encodings', JSON.stringify(encSel)); render(); };
   box.querySelectorAll('button, .tilenote').forEach(b => b.remove());
   [['all', 'All'], ...ENCS].forEach(([key, label]) => {
