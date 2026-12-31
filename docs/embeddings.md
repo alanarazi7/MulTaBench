@@ -49,6 +49,11 @@ whose attention and PLS read layers by relative depth (two thirds and half of th
 also run with them: LightTAR's features, one fit per fold, take the place of the 4 fine-tuned copies, and the other 4
 views read the frozen layers of the same encoder, so nothing is fine-tuned.
 
+> **Tentative: LightTAR-MMView.** This combination is pending confirmation by MMView's authors at Yandex Research. Its
+> results will not be uploaded to the leaderboard without their consent. If they agree, its entry will link both papers,
+> [LightTAR](https://arxiv.org/abs/2611.17600) and [MMView](https://arxiv.org/abs/2612.40043), and show both logos,
+> [Technion](../space/assets/logos/technion.svg) and [Yandex](../space/assets/logos/yandex.png).
+
 `e5-small-lighttar-020` and `dino-small-lighttar-020` are LightTAR
 [0.2.0](https://github.com/eilamshapira/LightTAR/releases/tag/v0.2.0) without the gate, cached the same way; they need
 the `lighttar-020` extra, which replaces 0.2.2.
