@@ -36,8 +36,7 @@ three. A model whose requirements conflict with that lock declares its own venv 
 `.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, LimiX-2 in `.venv-limix2`, on the
 Python 3.12 its lock names, and TIMF and TI-Adapter, which need TabPFN 10.3, in `.venv-timf`. `sweep.py` writes each
 model's venv python into its jobs, so one sweep covers every model.
-Every lock has LightTAR 0.2.2, the `lighttar` extra, for the `-lighttar` encoders; the `-lighttar-023` ones need 0.2.3,
-the `lighttar-023` extra: `pip install lighttar==0.2.3` in a venv to rebuild their caches.
+Every lock but TabSil's has LightTAR 0.2.3, the `lighttar` extra, for the `-lighttar-023` encoders.
 
 ## One run
 

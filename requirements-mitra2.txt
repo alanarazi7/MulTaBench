@@ -12,17 +12,12 @@ aiohttp-cors==0.8.1
     # via ray
 aiosignal==1.4.0
     # via aiohttp
-altair==6.3.0
-    # via streamlit
 annotated-doc==0.0.5
     # via typer
 annotated-types==0.8.0
     # via pydantic
 anyio==4.15.1
-    # via
-    #   httpx
-    #   starlette
-    #   streamlit
+    # via httpx
 argon2-cffi==25.1.0
     # via minio
 argon2-cffi-bindings==26.1.0
@@ -75,8 +70,6 @@ click==8.5.0
     # via
     #   huggingface-hub
     #   ray
-    #   streamlit
-    #   uvicorn
 cloudpickle==3.1.2
     # via
     #   joblib
@@ -129,9 +122,7 @@ googleapis-common-protos==1.75.5
 grpcio==1.84.0
     # via ray
 h11==0.16.0
-    # via
-    #   httpcore
-    #   uvicorn
+    # via httpcore
 hf-xet==1.7.0
     # via huggingface-hub
 httpcore==1.0.9
@@ -155,12 +146,8 @@ idna==3.20
     #   yarl
 iniconfig==2.3.1
     # via pytest
-itsdangerous==2.2.0
-    # via streamlit
 jinja2==3.1.6
     # via
-    #   altair
-    #   pydeck
     #   skrub
     #   torch
 jmespath==1.1.0
@@ -173,18 +160,14 @@ joblib==1.6.0
     #   scikit-learn
     #   skrub
 jsonschema==4.26.0
-    # via
-    #   altair
-    #   ray
+    # via ray
 jsonschema-specifications==2025.9.1
     # via jsonschema
 kiwisolver==1.5.1
     # via matplotlib
 liac-arff==2.5.0
     # via openml
-lightgbm==4.6.0
-    # via multabench
-lighttar==0.2.2
+lighttar==0.2.3
     # via multabench (pyproject.toml)
 loguru==0.7.3
     # via
@@ -196,7 +179,6 @@ markupsafe==3.0.4
     # via jinja2
 matplotlib==3.11.2
     # via
-    #   multabench (pyproject.toml)
     #   autogluon-core
     #   skrub
 mdurl==0.1.2
@@ -214,9 +196,7 @@ multidict==7.1.0
     #   aiohttp
     #   yarl
 narwhals==2.27.1
-    # via
-    #   altair
-    #   scikit-learn
+    # via scikit-learn
 networkx==3.6.1
     # via
     #   autogluon-core
@@ -224,7 +204,6 @@ networkx==3.6.1
     #   torch
 numpy==2.4.6
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   accelerate
     #   autogluon-common
@@ -234,16 +213,16 @@ numpy==2.4.6
     #   bencheval
     #   contourpy
     #   einx
+    #   lighttar
     #   matplotlib
+    #   mitra-finetune
     #   openml
     #   pandas
     #   peft
-    #   pydeck
     #   safetensors
     #   scikit-learn
     #   scipy
     #   skrub
-    #   streamlit
     #   tabarena
     #   torchvision
     #   transformers
@@ -317,7 +296,6 @@ opentelemetry-semantic-conventions==0.66b1
 packaging==26.3
     # via
     #   accelerate
-    #   altair
     #   autogluon-common
     #   huggingface-hub
     #   matplotlib
@@ -325,29 +303,27 @@ packaging==26.3
     #   peft
     #   pytest
     #   ray
-    #   streamlit
     #   transformers
     #   virtualenv
 pandas==2.3.3
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   autogluon-common
     #   autogluon-core
     #   autogluon-features
     #   autogluon-tabular
     #   bencheval
+    #   lighttar
     #   openml
     #   skrub
-    #   streamlit
     #   tabarena
 peft==0.21.2
     # via multabench (pyproject.toml)
 pillow==12.3.0
     # via
     #   multabench (pyproject.toml)
+    #   lighttar
     #   matplotlib
-    #   streamlit
     #   torchvision
 platformdirs==4.13.3
     # via virtualenv
@@ -370,7 +346,6 @@ protobuf==7.36.2
     #   opentelemetry-proto
     #   proto-plus
     #   ray
-    #   streamlit
 psutil==7.2.2
     # via
     #   multabench (pyproject.toml)
@@ -384,7 +359,6 @@ pyarrow==24.0.0
     #   multabench (pyproject.toml)
     #   autogluon-common
     #   openml
-    #   streamlit
 pyasn1==0.6.4
     # via pyasn1-modules
 pyasn1-modules==0.4.2
@@ -397,8 +371,6 @@ pydantic==2.14.1
     # via ray
 pydantic-core==2.50.1
     # via pydantic
-pydeck==0.9.3
-    # via streamlit
 pydot==4.0.1
     # via skrub
 pygments==2.21.0
@@ -421,8 +393,6 @@ python-discovery==1.6.3
     # via virtualenv
 python-dotenv==1.2.4
     # via multabench (pyproject.toml)
-python-multipart==0.0.32
-    # via streamlit
 pytz==2026.5
     # via pandas
 pyyaml==6.0.3
@@ -451,7 +421,6 @@ requests==2.34.2
     #   openml
     #   ray
     #   skrub
-    #   streamlit
 rich==15.0.0
     # via typer
 rpds-py==2026.9.1
@@ -468,13 +437,14 @@ safetensors==0.8.0
     #   transformers
 scikit-learn==1.9.1
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   autogluon-common
     #   autogluon-core
     #   autogluon-features
     #   autogluon-tabular
     #   bencheval
+    #   lighttar
+    #   mitra-finetune
     #   openml
     #   skrub
 scipy==1.17.1
@@ -500,10 +470,6 @@ skrub==0.11.0
     # via multabench (pyproject.toml)
 smart-open==8.0.3
     # via ray
-starlette==1.8.0
-    # via streamlit
-streamlit==1.66.0
-    # via multabench (pyproject.toml)
 sympy==1.14.0
     # via
     #   einx
@@ -511,7 +477,9 @@ sympy==1.14.0
 tabarena @ git+https://github.com/autogluon/tabarena.git@30f4b10bc54cba2baab39997c8b940ca48e6b3cd#subdirectory=packages/tabarena
     # via -r requirements-mitra2.in
 threadpoolctl==3.7.0
-    # via scikit-learn
+    # via
+    #   lighttar
+    #   scikit-learn
 tokenizers==0.23.3
     # via transformers
 torch==2.13.0
@@ -520,6 +488,8 @@ torch==2.13.0
     #   accelerate
     #   autogluon-tabular
     #   huggingface-hub
+    #   lighttar
+    #   mitra-finetune
     #   peft
     #   safetensors
     #   torchvision
@@ -539,6 +509,7 @@ transformers==5.20.1
     # via
     #   multabench (pyproject.toml)
     #   autogluon-tabular
+    #   lighttar
     #   peft
 triton==3.7.1
     # via torch
@@ -548,7 +519,6 @@ typing-extensions==4.16.0
     # via
     #   aiohttp
     #   aiosignal
-    #   altair
     #   anyio
     #   autogluon-core
     #   bencheval
@@ -561,8 +531,6 @@ typing-extensions==4.16.0
     #   pydantic
     #   pydantic-core
     #   referencing
-    #   starlette
-    #   streamlit
     #   tabarena
     #   torch
     #   typing-inspection
@@ -575,14 +543,8 @@ urllib3==2.8.0
     #   botocore
     #   minio
     #   requests
-uvicorn==0.54.0
-    # via streamlit
 virtualenv==21.14.8
     # via ray
-watchdog==6.0.0
-    # via streamlit
-websockets==17.2
-    # via streamlit
 wrapt==2.5.1
     # via smart-open
 xmltodict==1.0.4

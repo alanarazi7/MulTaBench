@@ -14,10 +14,6 @@ file as the PRs that complete them are merged.
 
 ## Runs
 
-- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR), now that the selected models have 0.2.3 entries: its entries and results
-      (`models_legacy_lighttar/`, `models_large_legacy_lighttar/`), the four `-lighttar` encoders, the gate
-      (`gate_lighttar`, `GATED_LIGHTTAR_ENCODERS`), its pins, costs, docs and tests. Make 0.2.3 the `lighttar` extra
-      and update the locks. The other models then have no LightTAR entry.
 - [ ] TILE: LimiX-2 on Melbourne Airbnb, 6 runs, flagged missing. Its 10K × 1,646 training context nearly fills the
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or

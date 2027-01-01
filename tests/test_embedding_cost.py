@@ -26,7 +26,7 @@ def test_small_and_large_lighttar_caches_take_their_frozen_twins_time():
 
 
 def test_lighttar_caches_take_their_frozen_twins_time_and_keep_their_fit():
-    caches = pd.DataFrame({"dataset": ["A"] * 3, "encoder": ["dino-small", "dino-small-tar", "dino-small-lighttar"],
+    caches = pd.DataFrame({"dataset": ["A"] * 3, "encoder": ["dino-small", "dino-small-tar", "dino-small-lighttar-023"],
                            "fold": [None, 0, 0], "encode_s_per_1k": [9.0, 2.0, 0.5],
                            "finetune_s_per_1k": [0.0, 30.0, 8.0]})
     out = with_tar_encode_times(caches)

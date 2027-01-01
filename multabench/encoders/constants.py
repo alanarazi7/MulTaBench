@@ -20,8 +20,6 @@ class TextEncoder(StrEnum):
     E5_SMALL_TAR = "e5-small-tar"
     E5_LARGE = "e5-large"
     E5_LARGE_TAR = "e5-large-tar"
-    E5_SMALL_LIGHTTAR = "e5-small-lighttar"
-    E5_LARGE_LIGHTTAR = "e5-large-lighttar"
     E5_SMALL_LIGHTTAR_023 = "e5-small-lighttar-023"
     E5_LARGE_LIGHTTAR_023 = "e5-large-lighttar-023"
 
@@ -31,8 +29,6 @@ class ImageEncoder(StrEnum):
     DINO_SMALL_TAR = "dino-small-tar"
     DINO_LARGE = "dino-large"
     DINO_LARGE_TAR = "dino-large-tar"
-    DINO_SMALL_LIGHTTAR = "dino-small-lighttar"
-    DINO_LARGE_LIGHTTAR = "dino-large-lighttar"
     DINO_SMALL_LIGHTTAR_023 = "dino-small-lighttar-023"
     DINO_LARGE_LIGHTTAR_023 = "dino-large-lighttar-023"
 
@@ -47,8 +43,6 @@ TEXT_ENCODERS = {
     TextEncoder.E5_LARGE: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=False),
     TextEncoder.E5_LARGE_TAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
     # Not fine-tuned, but cached per fold like the tuned encoders, as LightTAR fits the fold's training rows and target.
-    TextEncoder.E5_SMALL_LIGHTTAR: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
-    TextEncoder.E5_LARGE_LIGHTTAR: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
     TextEncoder.E5_SMALL_LIGHTTAR_023: Encoder(encoder_name=E5_SMALL_V2, tune_encoder=True),
     TextEncoder.E5_LARGE_LIGHTTAR_023: Encoder(encoder_name=E5_LARGE_V2, tune_encoder=True),
 }
@@ -58,29 +52,21 @@ IMAGE_ENCODERS = {
     ImageEncoder.DINO_SMALL_TAR: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_LARGE: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=False),
     ImageEncoder.DINO_LARGE_TAR: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
-    ImageEncoder.DINO_SMALL_LIGHTTAR: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
-    ImageEncoder.DINO_LARGE_LIGHTTAR: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
     ImageEncoder.DINO_SMALL_LIGHTTAR_023: Encoder(encoder_name=DINOV3_SMALL, tune_encoder=True),
     ImageEncoder.DINO_LARGE_LIGHTTAR_023: Encoder(encoder_name=DINOV3_LARGE, tune_encoder=True),
 }
-# LightTAR fits text and image columns separately, so each kind is its own encoder: -lighttar runs 0.2.2 with its gate,
-# on the small or the large encoders (it reads layers by relative depth), and -lighttar-023 0.2.3 without one.
-GATED_LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
-                           TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR)
-# Each LightTAR encoder's release and the extra that installs it.
-LIGHTTAR_RELEASES = {**{encoder: ("0.2.2", "lighttar") for encoder in GATED_LIGHTTAR_ENCODERS},
-                     TextEncoder.E5_SMALL_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
-                     ImageEncoder.DINO_SMALL_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
-                     TextEncoder.E5_LARGE_LIGHTTAR_023: ("0.2.3", "lighttar-023"),
-                     ImageEncoder.DINO_LARGE_LIGHTTAR_023: ("0.2.3", "lighttar-023")}
-LIGHTTAR_ENCODERS = tuple(LIGHTTAR_RELEASES)
+# LightTAR 0.2.3 fits text and image columns separately, so each kind is its own encoder.
+LIGHTTAR_ENCODERS = (TextEncoder.E5_SMALL_LIGHTTAR_023, ImageEncoder.DINO_SMALL_LIGHTTAR_023,
+                     TextEncoder.E5_LARGE_LIGHTTAR_023, ImageEncoder.DINO_LARGE_LIGHTTAR_023)
+LIGHTTAR_VERSION = "0.2.3"
 
 
-def require_lighttar(expected: str, extra: str):
-    """Raises unless the encoder's release (LIGHTTAR_RELEASES) is the installed one."""
+def require_lighttar():
+    """Raises unless the installed LightTAR is LIGHTTAR_VERSION, as its features change between releases."""
     try:
         installed = version("lighttar")
     except PackageNotFoundError:
         installed = None
-    if installed != expected:
-        raise ImportError(f"The encoder needs lighttar=={expected}, not {installed}: pip install 'multabench[{extra}]'")
+    if installed != LIGHTTAR_VERSION:
+        raise ImportError(f"The encoder needs lighttar=={LIGHTTAR_VERSION}, not {installed}: "
+                          "pip install 'multabench[lighttar]'")
