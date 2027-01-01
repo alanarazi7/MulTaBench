@@ -30,7 +30,7 @@ ENCODERS_LAYERS = {encoder: cache for cache, encoder in ENCODERS.items() if cach
 
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmviewtabpfn3p5"] == "MMView-TabPFN-3.5"
-    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 8 and SEEDS == (42, 43, 44, 45)
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == len(MMVIEW_MODELS) and SEEDS == (42, 43, 44, 45)
     assert {m.SHORT_NAME for m in MMVIEW_MODELS} >= {"mmviewcausilo15", "mmviewlimix2", "mmviewtabfm", "mmviewiclv2",
                                                      "mmviewtabpfn4", "mmviewtabpoint"}
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)

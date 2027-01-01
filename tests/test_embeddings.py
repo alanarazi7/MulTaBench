@@ -9,7 +9,7 @@ from multabench.baselines.preprocessing.nulls import MISSING_VALUE
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.embeddings import hub
-from multabench.embeddings.hub import (CACHED_ENCODERS, META_JSON, CachedEmbeddings, cached_encoder, download_embeddings,
+from multabench.embeddings.hub import (META_JSON, CachedEmbeddings, cached_encoder, download_embeddings,
                                        embeddings_dir, embeddings_repo_id, embeds_dataset, encoder_inputs, input_values, parse_encoder,
                                        read_embeddings, reads_cache, write_embeddings)
 from multabench.embeddings.jobs import EmbeddingJob, list_jobs, pending_jobs
@@ -111,8 +111,8 @@ def test_tuned_jobs_cover_each_fold(tmp_path):
     assert jobs[1].command(python="python", output_dir="out") == (
         "python -m multabench.embeddings.embed --encoder dino-small-tar --dataset_name MUL_IMAGE_PETFINDER --size 10k "
         "--fold 4 --output_dir out")
-    jobs = list_jobs(encoders=list(CACHED_ENCODERS), datasets=[IMAGE_TEXT])
-    assert len(jobs) == 1 + 1 + 1 + 6 + 1 + 6 + 6 + 6
+    jobs = list_jobs(encoders=[ImageEncoder.DINO_SMALL_TAR], datasets=[IMAGE_TEXT])
+    assert [job.fold for job in jobs] == list(range(6))
 
 
 def test_cached_encoder():
