@@ -74,7 +74,7 @@ Every model that embeds text or images, but Mitra-v2 (left out for its cost) and
 whose text stays frozen `e5-small`, as with TAR-S: [LightTAR](https://arxiv.org/abs/2611.17600) 0.2.2's target-aware
 features of each column behind its gate, fitted on each fold's training rows and their target (see
 [embeddings](embeddings.md)). Those runs are in
-`multabench/leaderboard/models_legacy_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LegacyLightTAR)`.
+`multabench/leaderboard/models_legacy_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LegacyLightTAR-S)`.
 
 The 22 models then active also ran the same gated LightTAR 0.2.2 on the large encoders, with
 `--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
@@ -82,7 +82,7 @@ runs are in `multabench/leaderboard/models_large_legacy_lighttar/`, as a ninth e
 (LegacyLightTAR-L)`. "Legacy" means 0.2.2.
 
 The active models also ran with LightTAR 0.2.3, which has no gate: `e5-small-lighttar-023` and
-`dino-small-lighttar-023`, and their large twins. These entries take the plain names, e.g. `TabPFN-4 (LightTAR)` and
+`dino-small-lighttar-023`, and their large twins. These entries take the plain names, e.g. `TabPFN-4 (LightTAR-S)` and
 `TabPFN-4 (LightTAR-L)`, with runs in `multabench/leaderboard/models_lighttar/` and `models_large_lighttar/`.
 
 TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5, TabFM, LimiX-2, TabPFN-4 and TabPOINT also ran wrapped by

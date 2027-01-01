@@ -16,8 +16,8 @@ written by `python -m multabench.leaderboard.export` from `multabench/leaderboar
 `models_large/`, `models_large_tar/`, `models_legacy_lighttar/`, `models_large_legacy_lighttar/`, `models_lighttar/`,
 `models_large_lighttar/`, `models_tfidf/`, `models_tile/`, `models_case/`, `models_mmview/` and
 `models_large_mmview/`: each model that reads embeddings is an entry with Frozen-S, one with TAR-S, one with Frozen-L,
-one with TAR-L, one each with LegacyLightTAR, LegacyLightTAR-L, LightTAR and LightTAR-L, and one each with TF-IDF, TILE
-and CASE on the text datasets; the models MMView wraps have an MMView-S entry too, and some an MMView-L one.
+one with TAR-L, one each with LegacyLightTAR-S, LegacyLightTAR-L, LightTAR-S and LightTAR-L, and one each with TF-IDF,
+TILE and CASE on the text datasets; the models MMView wraps have an MMView-S entry too, and some an MMView-L one.
 
 To update the Space after the results change:
 

@@ -31,8 +31,9 @@ ENCODING, ENTRY = "encoding", "entry"
 # row-aware embeddings, LightTAR's target-aware features on small or large encoders, gated in LegacyLightTAR, MMView's
 # 8 views of the small or large encoders, or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
-             "tile": "TILE", "case": "CASE", "legacy-lighttar": "LegacyLightTAR",
-             "large-legacy-lighttar": "LegacyLightTAR-L", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L",
+             "tile": "TILE", "case": "CASE", "legacy-lighttar": "LegacyLightTAR-S",
+             "large-legacy-lighttar": "LegacyLightTAR-L", "lighttar": "LightTAR-S",
+             "large-lighttar": "LightTAR-L",
              "mmview": "MMView-S", "large-mmview": "MMView-L"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
