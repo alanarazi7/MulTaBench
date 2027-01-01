@@ -41,8 +41,6 @@ EMBEDDINGS = "embeddings"
 CachedEncoder = TextEncoder | ImageEncoder | Interface
 CACHED_ENCODERS = (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL, TextEncoder.E5_SMALL_TAR, ImageEncoder.DINO_SMALL_TAR,
                    TextEncoder.E5_LARGE, ImageEncoder.DINO_LARGE, TextEncoder.E5_LARGE_TAR, ImageEncoder.DINO_LARGE_TAR,
-                   TextEncoder.E5_SMALL_LIGHTTAR, ImageEncoder.DINO_SMALL_LIGHTTAR,
-                   TextEncoder.E5_LARGE_LIGHTTAR, ImageEncoder.DINO_LARGE_LIGHTTAR,
                    TextEncoder.E5_SMALL_LIGHTTAR_023, ImageEncoder.DINO_SMALL_LIGHTTAR_023,
                    TextEncoder.E5_LARGE_LIGHTTAR_023, ImageEncoder.DINO_LARGE_LIGHTTAR_023, Interface.TILE, Interface.CASE)
 # TILE's caches add up to about 66 GB, so they are built, fetched and prefetched only when asked for, as are CASE's,

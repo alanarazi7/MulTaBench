@@ -172,9 +172,9 @@ def test_data_dir_files_skips_encoders_the_dataset_does_not_use():
     assert join(IMAGE.value, "images") not in data_dir_files(IMAGE, encoders=[], with_image_files=False)
 
 
-@pytest.mark.parametrize("image_encoder, reads_files, with_images", [(ImageEncoder.DINO_SMALL_LIGHTTAR, False, False),
-                                                                     (None, False, True),
-                                                                     (ImageEncoder.DINO_SMALL_LIGHTTAR, True, True)])
+@pytest.mark.parametrize("image_encoder, reads_files, with_images", [
+    (ImageEncoder.DINO_SMALL_LIGHTTAR_023, False, False), (None, False, True),
+    (ImageEncoder.DINO_SMALL_LIGHTTAR_023, True, True)])
 def test_the_benchmark_fetches_image_files_only_when_needed(monkeypatch, image_encoder, reads_files, with_images):
     from multabench.baselines.benchmarks import evaluate
     asked = []

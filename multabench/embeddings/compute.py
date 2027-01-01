@@ -36,7 +36,7 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
                        size: Optional[Size] = None, fold: Optional[int] = None):
     """A frozen encoder embeds every row of the dataset. A tuned one is fine-tuned on the fold's training rows, as a run
     would, then embeds the fold's train and test rows; its LoRA adapter is saved next to the embeddings. CASE takes the
-    fold's training rows as its context instead, and LightTAR (or its gate) is fitted on them and their target."""
+    fold's training rows as its context instead, and LightTAR is fitted on them and their target."""
     meta: Dict[str, Any] = {"dataset": dataset.dataset_id.name, "encoder": str(encoder),
                             "model": encoder_spec(encoder).encoder_name}
     if is_tuned(encoder):
@@ -57,10 +57,10 @@ def compute_embeddings(dataset: MultimodalDataset, encoder: CachedEncoder, path:
         model = load_case(split.x_train, split.y_train)
     elif features and encoder in LIGHTTAR_ENCODERS:
         image_folder = dataset.image_folder if isinstance(encoder, ImageEncoder) else None
-        model, train, gate = fit_lighttar(_lighttar_inputs(split.x_train, features, encoder), split.y_train, features,
-                                          is_cls=dataset.is_cls, encoder=encoder, model_name=encoder_spec(encoder).encoder_name,
-                                          device=device, image_folder=image_folder)
-        meta.update(names=[str(name) for name in model.get_feature_names_out()], **gate)
+        model, train = fit_lighttar(_lighttar_inputs(split.x_train, features, encoder), split.y_train, features,
+                                    is_cls=dataset.is_cls, model_name=encoder_spec(encoder).encoder_name,
+                                    device=device, image_folder=image_folder)
+        meta.update(names=[str(name) for name in model.get_feature_names_out()])
     elif features and is_tuned(encoder):
         model, processor, stats = _finetune(encoder, split.x_train, split.y_train, features, dataset, device)
         model.save_pretrained(path)

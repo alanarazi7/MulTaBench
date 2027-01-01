@@ -19,8 +19,6 @@ aiohttp-cors==0.8.1
     # via ray
 aiosignal==1.4.0
     # via aiohttp
-altair==5.5.0
-    # via streamlit
 annotated-types==0.7.0
     # via pydantic
 antlr4-python3-runtime==4.9.3
@@ -49,8 +47,6 @@ beautifulsoup4==4.14.3
     # via gdown
 bencheval==0.1.1.dev20261015010754
     # via multabench (pyproject.toml)
-blinker==1.9.0
-    # via streamlit
 boto3==1.42.86
     # via
     #   autogluon-common
@@ -60,8 +56,6 @@ botocore==1.42.86
     # via
     #   boto3
     #   s3transfer
-cachetools==6.2.2
-    # via streamlit
 catboost==1.2.8
     # via multabench (pyproject.toml)
 certifi==2025.11.12
@@ -77,7 +71,6 @@ click==8.2.1
     #   opendatalab
     #   openmim
     #   ray
-    #   streamlit
 cloudpickle==3.1.2
     # via
     #   hyperopt
@@ -148,10 +141,6 @@ future==1.0.0
     # via hyperopt
 gdown==5.2.1
     # via nlpaug
-gitdb==4.0.12
-    # via gitpython
-gitpython==3.1.45
-    # via streamlit
 google-api-core==2.30.2
     # via opencensus
 google-auth==2.49.1
@@ -200,9 +189,7 @@ jaxtyping==0.2.38
     # via tabfm
 jinja2==3.1.6
     # via
-    #   altair
     #   autogluon-multimodal
-    #   pydeck
     #   skrub
     #   torch
 jmespath==1.1.0
@@ -219,7 +206,6 @@ joblib==1.5.2
     #   tabstar
 jsonschema==4.23.0
     # via
-    #   altair
     #   autogluon-multimodal
     #   ray
 jsonschema-specifications==2025.9.1
@@ -239,7 +225,7 @@ lightning-utilities==0.15.2
     #   lightning
     #   pytorch-lightning
     #   torchmetrics
-lighttar==0.2.2
+lighttar==0.2.3
     # via multabench (pyproject.toml)
 markdown==3.10.2
     # via
@@ -253,7 +239,6 @@ markupsafe==3.0.3
     #   werkzeug
 matplotlib==3.10.7
     # via
-    #   multabench (pyproject.toml)
     #   autogluon-core
     #   catboost
     #   skrub
@@ -275,9 +260,7 @@ multiprocess==0.70.16
     #   datasets
     #   evaluate
 narwhals==2.12.0
-    # via
-    #   altair
-    #   plotly
+    # via plotly
 networkx==3.6
     # via
     #   autogluon-core
@@ -290,7 +273,6 @@ nltk==3.9.4
     # via autogluon-multimodal
 numpy==2.3.5
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   accelerate
     #   autogluon-common
@@ -306,11 +288,11 @@ numpy==2.3.5
     #   hyperopt
     #   imageio
     #   lightgbm
+    #   lighttar
     #   matplotlib
     #   nlpaug
     #   pandas
     #   peft
-    #   pydeck
     #   pytabkit
     #   pytorch-metric-learning
     #   scikit-image
@@ -318,7 +300,6 @@ numpy==2.3.5
     #   scipy
     #   seqeval
     #   skrub
-    #   streamlit
     #   structured-data-models
     #   tabdpt
     #   tabfm
@@ -413,7 +394,6 @@ ordered-set==4.1.0
 packaging==25.0
     # via
     #   accelerate
-    #   altair
     #   datasets
     #   evaluate
     #   faiss-cpu
@@ -429,14 +409,12 @@ packaging==25.0
     #   pytorch-lightning
     #   ray
     #   scikit-image
-    #   streamlit
     #   tensorboard
     #   tensorboardx
     #   torchmetrics
     #   transformers
 pandas==2.3.3
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   autogluon-common
     #   autogluon-core
@@ -446,13 +424,13 @@ pandas==2.3.3
     #   catboost
     #   datasets
     #   evaluate
+    #   lighttar
     #   nlpaug
     #   openmim
     #   pytabkit
     #   ray
     #   sap-rpt-oss
     #   skrub
-    #   streamlit
     #   tabfm
     #   tabpfn
     #   tabpfn-common-utils
@@ -472,11 +450,11 @@ pillow==11.3.0
     #   multabench (pyproject.toml)
     #   autogluon-multimodal
     #   imageio
+    #   lighttar
     #   matplotlib
     #   pdf2image
     #   pytesseract
     #   scikit-image
-    #   streamlit
     #   tensorboard
     #   torchvision
 pip==26.0.1
@@ -509,7 +487,6 @@ protobuf==6.33.1
     #   opentelemetry-proto
     #   proto-plus
     #   ray
-    #   streamlit
     #   tensorboard
     #   tensorboardx
     #   transformers
@@ -534,7 +511,6 @@ pyarrow==20.0.0
     #   datasets
     #   ray
     #   sap-rpt-oss
-    #   streamlit
     #   structured-data-models
 pyasn1==0.6.3
     # via pyasn1-modules
@@ -553,8 +529,6 @@ pydantic-core==2.41.5
     # via pydantic
 pydantic-settings==2.12.0
     # via tabpfn
-pydeck==0.9.1
-    # via streamlit
 pydot==4.0.1
     # via skrub
 pygments==2.19.2
@@ -632,7 +606,6 @@ requests==2.32.5
     #   posthog
     #   ray
     #   skrub
-    #   streamlit
     #   tabpfn-common-utils
     #   transformers
 rich==14.3.3
@@ -660,12 +633,12 @@ scikit-image==0.25.2
     # via autogluon-multimodal
 scikit-learn==1.6.1
     # via
-    #   lighttar
     #   multabench (pyproject.toml)
     #   autogluon-core
     #   autogluon-features
     #   autogluon-multimodal
     #   bencheval
+    #   lighttar
     #   pytabkit
     #   pytorch-metric-learning
     #   sap-rpt-oss
@@ -722,14 +695,10 @@ skrub==0.10.1
     #   tabstar
 smart-open==7.5.1
     # via ray
-smmap==5.0.2
-    # via gitdb
 soupsieve==2.8.3
     # via beautifulsoup4
 stevedore==5.4.1
     # via autogluon-core
-streamlit==1.51.0
-    # via multabench (pyproject.toml)
 structured-data-models @ git+https://github.com/NVIDIA/structured-data-models.git@98f61289c7a4e1bce3b33771223ac2e123b63f19
     # via -r requirements-git.txt
 sympy==1.14.0
@@ -754,8 +723,6 @@ tabulate==0.10.0
     # via
     #   bencheval
     #   openmim
-tenacity==9.1.2
-    # via streamlit
 tensorboard==2.20.0
     # via autogluon-multimodal
 tensorboard-data-server==0.7.2
@@ -765,21 +732,22 @@ tensorboardx==2.6.5
 text-unidecode==1.3
     # via autogluon-multimodal
 threadpoolctl==3.6.0
-    # via scikit-learn
+    # via
+    #   lighttar
+    #   scikit-learn
 tifffile==2026.3.3
     # via scikit-image
 timm==1.0.3
     # via autogluon-multimodal
 tokenizers==0.22.1
     # via transformers
-toml==0.10.2
-    # via streamlit
 torch==2.7.1
     # via
     #   multabench (pyproject.toml)
     #   accelerate
     #   autogluon-multimodal
     #   lightning
+    #   lighttar
     #   peft
     #   pytabkit
     #   pytorch-lightning
@@ -809,8 +777,6 @@ torchvision==0.22.1
     #   multabench (pyproject.toml)
     #   autogluon-multimodal
     #   timm
-tornado==6.5.2
-    # via streamlit
 tqdm==4.67.1
     # via
     #   autogluon-common
@@ -838,6 +804,7 @@ transformers==4.57.3
     # via
     #   multabench (pyproject.toml)
     #   autogluon-multimodal
+    #   lighttar
     #   peft
     #   sap-rpt-oss
     #   tabstar
@@ -848,7 +815,6 @@ typeguard==2.13.3
 typing-extensions==4.15.0
     # via
     #   aiosignal
-    #   altair
     #   beautifulsoup4
     #   bencheval
     #   grpcio
@@ -863,7 +829,6 @@ typing-extensions==4.15.0
     #   pydantic-core
     #   pytorch-lightning
     #   referencing
-    #   streamlit
     #   structured-data-models
     #   tabpfn
     #   tabpfn-common-utils
@@ -884,8 +849,6 @@ virtualenv==21.2.0
     # via ray
 wadler-lindig==0.1.7
     # via jaxtyping
-watchdog==6.0.0
-    # via streamlit
 werkzeug==3.1.8
     # via tensorboard
 wrapt==2.1.2

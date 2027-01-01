@@ -11,11 +11,10 @@ from multabench.benchmark.selected import ON_REQUEST_ENCODINGS, SELECTED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
-from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LEGACY_LIGHTTAR_RESULTS_DIR,
-                                        LARGE_LIGHTTAR_RESULTS_DIR, LARGE_MMVIEW_RESULTS_DIR, LARGE_RESULTS_DIR,
-                                        LARGE_TAR_RESULTS_DIR, LEGACY_LIGHTTAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR,
-                                        MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR, TFIDF_RESULTS_DIR,
-                                        TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
+from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR,
+                                        LARGE_MMVIEW_RESULTS_DIR, LARGE_RESULTS_DIR, LARGE_TAR_RESULTS_DIR,
+                                        LIGHTTAR_RESULTS_DIR, MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR,
+                                        TFIDF_RESULTS_DIR, TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
 from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES
 from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, LIGHTTAR_SUFFIX, with_tar_encode_times
@@ -28,18 +27,15 @@ TASKS = ["classification", "regression"]
 MODALITIES = [Modality.TEXT.value, Modality.IMAGE.value]
 ENCODING, ENTRY = "encoding", "entry"
 # How a model reads text and images: small or large encoders, frozen or fine-tuned (TAR), TF-IDF, TILE's or CASE's
-# row-aware embeddings, LightTAR's target-aware features on small or large encoders, gated in LegacyLightTAR, MMView's
-# 8 views of the small or large encoders, or end-to-end on raw text.
+# row-aware embeddings, LightTAR's target-aware features on small or large encoders, MMView's 8 views of the small or large
+# encoders, or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
-             "tile": "TILE", "case": "CASE", "legacy-lighttar": "LegacyLightTAR-S",
-             "large-legacy-lighttar": "LegacyLightTAR-L", "lighttar": "LightTAR-S",
-             "large-lighttar": "LightTAR-L",
+             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR-S", "large-lighttar": "LightTAR-L",
              "mmview": "MMView-S", "large-mmview": "MMView-L"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
                  "large-tar": LARGE_TAR_RESULTS_DIR, "tfidf": TFIDF_RESULTS_DIR, "tile": TILE_RESULTS_DIR,
-                 "case": CASE_RESULTS_DIR, "legacy-lighttar": LEGACY_LIGHTTAR_RESULTS_DIR,
-                 "large-legacy-lighttar": LARGE_LEGACY_LIGHTTAR_RESULTS_DIR, "lighttar": LIGHTTAR_RESULTS_DIR,
+                 "case": CASE_RESULTS_DIR, "lighttar": LIGHTTAR_RESULTS_DIR,
                  "large-lighttar": LARGE_LIGHTTAR_RESULTS_DIR, "mmview": MMVIEW_RESULTS_DIR,
                  "large-mmview": LARGE_MMVIEW_RESULTS_DIR}
 END_TO_END = "end-to-end"
@@ -292,8 +288,6 @@ if __name__ == "__main__":
     parser.add_argument('--tfidf_results_dir', type=str, default=TFIDF_RESULTS_DIR)
     parser.add_argument('--tile_results_dir', type=str, default=TILE_RESULTS_DIR)
     parser.add_argument('--case_results_dir', type=str, default=CASE_RESULTS_DIR)
-    parser.add_argument('--legacy_lighttar_results_dir', type=str, default=LEGACY_LIGHTTAR_RESULTS_DIR)
-    parser.add_argument('--large_legacy_lighttar_results_dir', type=str, default=LARGE_LEGACY_LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--lighttar_results_dir', type=str, default=LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--large_lighttar_results_dir', type=str, default=LARGE_LIGHTTAR_RESULTS_DIR)
     parser.add_argument('--mmview_results_dir', type=str, default=MMVIEW_RESULTS_DIR)
@@ -303,8 +297,6 @@ if __name__ == "__main__":
     export(args.out_dir, {"frozen": args.results_dir, "tar": args.tar_results_dir, "large": args.large_results_dir,
                           "large-tar": args.large_tar_results_dir, "tfidf": args.tfidf_results_dir,
                           "tile": args.tile_results_dir, "case": args.case_results_dir,
-                          "legacy-lighttar": args.legacy_lighttar_results_dir,
-                          "large-legacy-lighttar": args.large_legacy_lighttar_results_dir,
                           "lighttar": args.lighttar_results_dir,
                           "large-lighttar": args.large_lighttar_results_dir, "mmview": args.mmview_results_dir,
                           "large-mmview": args.large_mmview_results_dir},
