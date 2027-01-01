@@ -15,9 +15,8 @@ The leaderboard of [MulTaBench](https://github.com/alanarazi7/MulTaBench): a sta
 written by `python -m multabench.leaderboard.export` from `multabench/leaderboard/models/`, `models_tar/`,
 `models_large/`, `models_large_tar/`, `models_lighttar/`, `models_large_lighttar/`, `models_tfidf/`, `models_tile/`,
 `models_case/`, `models_mmview/` and `models_large_mmview/`: each model that reads embeddings is an entry with Frozen-S,
-one with TAR-S, one with Frozen-L, one with TAR-L, one with LightTAR and one with LightTAR-L encoders, and one each with
-TF-IDF, TILE and CASE on the text datasets; the models MMView wraps have an MMView-S entry too, and some an MMView-L
-one.
+one with TAR-S, one with Frozen-L, one with TAR-L, one each with LightTAR-S and LightTAR-L, and one each with TF-IDF,
+TILE and CASE on the text datasets; the models MMView wraps have an MMView-S entry too, and some an MMView-L one.
 
 To update the Space after the results change:
 

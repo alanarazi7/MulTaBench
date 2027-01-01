@@ -5,9 +5,8 @@
 To put a model on the leaderboard, open a pull request that adds it. Once it is merged, we run it on the leaderboard's
 hardware from `master` with `sweep.py --official`, commit its runs to `multabench/leaderboard/models/` and update the
 Space. Results run elsewhere are not accepted, so that every row comes from the same hardware and from code anyone can
-check out. A new model runs on Frozen-S only, frozen `e5-small` and `dino-small` embeddings, and with every other
-encoder but the fine-tuned TAR ones once on or near the Pareto front (see [protocol](protocol.md#coverage)). The pull
-request adds:
+check out. A new model runs on Frozen-S, frozen `e5-small` and `dino-small` embeddings, and, if selected, with every
+other encoder but the fine-tuned TAR ones (see [protocol](protocol.md#coverage)). The pull request adds:
 
 1. A wrapper, `multabench/baselines/<model>.py`: a `TabularModel` subclass with `MODEL_NAME` (the leaderboard's
    name), `SHORT_NAME` (for `--model`), `NEEDS_GPU`, and the `USE_*` flags that pick the shared preprocessing it gets,
@@ -22,8 +21,8 @@ request adds:
 
 Use the model's default hyperparameters, since the leaderboard doesn't tune, and pin anything downloaded, such as
 weights, to a version or commit. Check that `benchmark.py` runs it on a text and an image dataset, and say in the pull
-request on which datasets the model can't run, e.g. too many classes, so they go into `EXPECTED_FAILURES` in
-`tests/test_leaderboard_results.py`. Add a row to `space/data/models.csv` with the developer, a small square logo in
+request on which datasets the model can't run, e.g. too many classes, so they go into `MISSING_REASONS` in
+`multabench/leaderboard/export.py`. Add a row to `space/data/models.csv` with the developer, a small square logo in
 `space/assets/logos/` and a link to the paper or technical report.
 
 ## Environments
@@ -37,8 +36,7 @@ three. A model whose requirements conflict with that lock declares its own venv 
 `.venv-causilo`, Mitra-v2, which needs AutoGluon 1.6, in `.venv-mitra2`, LimiX-2 in `.venv-limix2`, on the
 Python 3.12 its lock names, and TIMF and TI-Adapter, which need TabPFN 10.3, in `.venv-timf`. `sweep.py` writes each
 model's venv python into its jobs, so one sweep covers every model.
-Every lock has LightTAR 0.2.0, the `lighttar` extra, for the `-lighttar` encoders; the `-lighttar-legacy` runs used
-0.1.0, the `lighttar-legacy` extra: `pip install lighttar==0.1.0` in a venv to rerun them.
+Every lock but TabSil's has LightTAR 0.2.3, the `lighttar` extra, for the `-lighttar-023` encoders.
 
 ## One run
 
@@ -112,7 +110,7 @@ first, so most models have results early and a sweep stopped to save budget has 
 (`tabfm`) and LimiX-2 (`limix2`) take about 2 to 4 minutes a run on an H100 and the other GPU models under a minute,
 so put those two last.
 
-Only the maintained models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
+Only the selected models run on encodings other than Frozen-S (see [protocol](protocol.md#coverage)): with
 `--official`, a sweep that runs any other model with another encoder or the TILE or CASE interface stops, and so
 does one with the fine-tuned `-tar` encoders, for any model.
 

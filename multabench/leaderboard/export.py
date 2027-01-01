@@ -7,17 +7,17 @@ from collections import Counter
 import pandas as pd
 from joblib import Parallel, delayed
 
-from multabench.benchmark.maintained import MAINTAINED_MODELS, ON_REQUEST_ENCODINGS
+from multabench.benchmark.selected import ON_REQUEST_ENCODINGS, SELECTED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
-from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR, LARGE_MMVIEW_RESULTS_DIR,
-                                        LARGE_RESULTS_DIR, LARGE_TAR_RESULTS_DIR, LIGHTTAR_RESULTS_DIR,
-                                        MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR, TFIDF_RESULTS_DIR,
-                                        TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
+from multabench.leaderboard.elo import (ANCHOR, CASE_RESULTS_DIR, LARGE_LIGHTTAR_RESULTS_DIR,
+                                        LARGE_MMVIEW_RESULTS_DIR, LARGE_RESULTS_DIR, LARGE_TAR_RESULTS_DIR,
+                                        LIGHTTAR_RESULTS_DIR, MMVIEW_RESULTS_DIR, RESULTS_DIR, TAR_RESULTS_DIR,
+                                        TFIDF_RESULTS_DIR, TILE_RESULTS_DIR, error_table, leaderboard, load_runs)
 from multabench.embeddings.hub import CACHED_ENCODERS, is_tuned
 from multabench.interfaces.mmview_hub import ENCODERS as MMVIEW_CACHES
-from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, with_tar_encode_times
+from multabench.leaderboard.embedding_cost import EMBEDDING_COST_CSV, LIGHTTAR_SUFFIX, with_tar_encode_times
 from multabench.result_keys import ResultKey, RunStatus
 
 SPACE_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "space", "data")
@@ -27,10 +27,10 @@ TASKS = ["classification", "regression"]
 MODALITIES = [Modality.TEXT.value, Modality.IMAGE.value]
 ENCODING, ENTRY = "encoding", "entry"
 # How a model reads text and images: small or large encoders, frozen or fine-tuned (TAR), TF-IDF, TILE's or CASE's
-# row-aware embeddings, LightTAR's gated target-aware features on small or large encoders, MMView's 8 views of the
-# small or large encoders, or end-to-end on raw text.
+# row-aware embeddings, LightTAR's target-aware features on small or large encoders, MMView's 8 views of the small or large
+# encoders, or end-to-end on raw text.
 ENCODINGS = {"frozen": "Frozen-S", "tar": "TAR-S", "large": "Frozen-L", "large-tar": "TAR-L", "tfidf": "TF-IDF",
-             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR", "large-lighttar": "LightTAR-L",
+             "tile": "TILE", "case": "CASE", "lighttar": "LightTAR-S", "large-lighttar": "LightTAR-L",
              "mmview": "MMView-S", "large-mmview": "MMView-L"}
 # Each encoding's runs; the end-to-end models are among the frozen ones.
 ENCODING_DIRS = {"frozen": RESULTS_DIR, "tar": TAR_RESULTS_DIR, "large": LARGE_RESULTS_DIR,
@@ -53,9 +53,9 @@ RAW_IMAGE_MODELS = ["TI-Adapter", "TIMF"]
 NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
-# or for a model outside MAINTAINED_MODELS, Frozen-S only.
+# or for a model outside SELECTED_MODELS, Frozen-S only.
 MISSING_REASONS: dict[tuple[str, str, str], str] = {
-    (encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME}
+    **{(encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME}}
 
 
 def dataset_tier(dataset: str) -> str:
@@ -176,7 +176,7 @@ def encoding_leaderboards(runs: pd.DataFrame, bootstraps: int = 1000, n_jobs: in
     """Elo of the encodings themselves: each battle is one model's two runs on a dataset fold, end-to-end models aside.
 
     Bootstrapping draws dataset-model pairs, so the intervals are narrower than if they drew datasets. Encodings that
-    wrap only some models are left out, as a board of their few models would not compare with the others'."""
+    cover only some models are left out, as a board of their few models would not compare with the others'."""
     ok = runs[(runs[ResultKey.STATUS] == RunStatus.OK) & ~runs[ENCODING].isin([END_TO_END, *WRAPS_SOME])]
     return _in_parallel(_encoding_board, list(_filters(ok)), bootstraps, n_jobs)
 
@@ -199,7 +199,8 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
     encoders would take to embed 1K rows live, from the caches' own encoding time, the tuned caches' for both; TF-IDF,
     fitted in the run, from the run's own; CASE adds its per-fold cache's to the model's own text encoder's; LightTAR
     pays its frozen twin's encoding, and its own fit and transform as fine-tuning; MMView pays both its caches, the
-    layers' and the fine-tuned copies'; models reading raw images pay no image encoding."""
+    layers' and the fine-tuned copies', or, where LightTAR's features replace the copies, the frozen layers' and LightTAR's
+    fit and transform; models reading raw images pay no image encoding."""
     ok = _by_entry(runs[runs[ResultKey.STATUS] == RunStatus.OK])
     ok[ResultKey.TEXT_ENCODER] = ok[ResultKey.TEXT_ENCODER].mask(ok[ENCODING] == TILE, TILE)
     tfidf_encode = (ok[ResultKey.TRAIN_EMBEDDING_TIME_PER_1K] * ok[ResultKey.N_TRAIN]
@@ -214,7 +215,10 @@ def cost(runs: pd.DataFrame, embedding_cost_csv: str = EMBEDDING_COST_CSV) -> pd
         return pd.Series([caches[field].get(k, 0.0) for k in keys], index=ok.index)
 
     def per_run(col: str, field: str) -> pd.Series:
-        views = lookup(ok[col] + "-layers", field) + lookup(ok[col] + "-mmview", field)
+        frozen = ok[col].str.replace(LIGHTTAR_SUFFIX, "", regex=True)
+        views = lookup(frozen + "-layers", field) + lookup(ok[col] + "-mmview", field)
+        if field == "finetune_s_per_1k":
+            views += lookup(ok[col], field).where(ok[col] != frozen, 0.0)
         return lookup(ok[col], field).mask(ok[ENCODING].isin(WRAPS_SOME), views)
 
     text_encode = per_run(ResultKey.TEXT_ENCODER, "encode_s_per_1k").mask(ok[ENCODING] == TFIDF, tfidf_encode)
@@ -253,7 +257,7 @@ def missing(runs: pd.DataFrame) -> pd.DataFrame:
         datasets = encoding_datasets(encoding)
         lacking = Counter(d for d in datasets for f in range(SPLITS) if (model, encoding, d, f) not in done)
         if lacking.total() == len(datasets) * SPLITS:
-            reason = NOT_RUN if model in MAINTAINED_MODELS or encoding == "frozen" else FROZEN_ONLY
+            reason = NOT_RUN if model in SELECTED_MODELS or encoding == "frozen" else FROZEN_ONLY
             rows.append((model, encoding, None, lacking.total(), reason))
         else:
             rows += [(model, encoding, d, n, MISSING_REASONS[encoding, model, d]) for d, n in sorted(lacking.items())]

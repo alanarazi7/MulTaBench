@@ -70,7 +70,8 @@ class ViewsKumoEstimator(KumoEstimator):
 
     def _table(self, frames: List[DataFrame]):
         import sdm
-        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=self.stypes, device=self.device) for frame in frames]
+        tables = [sdm.TableTensor.from_pandas(df=frame, stypes=stypes, device=self.device)
+                  for frame, stypes in zip(frames, self.stypes)]
         return sdm.EnsembleTable.from_tables(tables, member_table_ids=[m % len(frames)
                                                                        for m in range(self.num_estimators)])
 
@@ -78,12 +79,15 @@ class ViewsKumoEstimator(KumoEstimator):
         import sdm
         from sdm.cache import Cache
         self.model = sdm.models.KumoTabular(task=self.task, size=self.size, device=self.device)
-        self.stypes = sdm.infer_stypes(frames[0], _low_cardinality="infer")
+        # Views share their column types, unless their columns differ, as LightTAR's and the frozen layers' do.
+        first = sdm.infer_stypes(frames[0], _low_cardinality="infer")
+        self.stypes = [first if frame.columns.equals(frames[0].columns)
+                       else sdm.infer_stypes(frame, _low_cardinality="infer") for frame in frames]
         x_context = self._table(frames)
         target_stype = "numerical" if self.task == "regression" else "categorical"
         y_context = sdm.TableTensor.from_pandas(df=y.rename(TARGET).to_frame(), stypes={TARGET: target_stype},
                                                 device=self.device)
-        rows, cols = frames[0].shape
+        rows, cols = len(frames[0]), max(frame.shape[1] for frame in frames)
         self.batch_size = 1 if rows > 2_000 or rows * cols >= 50_000 else self.num_estimators
         self.context = None
         try:
@@ -236,9 +240,11 @@ class MMViewLimiX2(MMViewPerFit):
 
 
 @contextmanager
-def tabpoint_pass(current: int, outputs: Dict[int, object], n_classes: int):
-    """Inside, a TabPOINT prediction computes only its pass `current`, into outputs; the passes before it return their
-    saved outputs, so that the last pass' prediction pools them all by the package's own rule. n_classes is 0 for
+def tabpoint_pass(current: int, outputs: Dict[int, np.ndarray], n_classes: int):
+    """Inside, a TabPOINT prediction computes only its pass `current`, into outputs, and returns the pool of the passes
+    so far by the package's own rule. Regression passes are pooled by the package. A classification pass shuffles the
+    classes by a seed that includes its table's column count, which differs between views, so the package unshuffles
+    each pass alone, the others being uniform, and their log-probabilities are averaged here. n_classes is 0 for
     regression. Yields the list of the prediction's passes."""
     from tabpoint._impl import predict, protocol
     if not n_classes:
@@ -252,15 +258,24 @@ def tabpoint_pass(current: int, outputs: Dict[int, object], n_classes: int):
     def one_pass(*args, **kwargs):
         i = len(passes)
         passes.append(i)
+        if n_classes and i != current:
+            query, k = args[2], args[4]
+            return np.full((len(query), k), 1 / k)
         if i == current:
             outputs[i] = compute(*args, **kwargs)
         return outputs[min(i, current)]
 
-    def restart(*args, **kwargs):
+    def pooled(*args, **kwargs):
         passes.clear()  # the package predicts again from the first pass, with smaller batches, when the GPU runs out
-        return diffusion_predict(*args, **kwargs)
+        y_pred = diffusion_predict(*args, **kwargs)
+        if not n_classes:
+            return y_pred
+        outputs[current] = np.log(y_pred)  # the pass' log-probabilities over the number of passes, up to a constant
+        total = sum(outputs.values())
+        p = np.exp(total - total.max(-1, keepdims=True))
+        return p / p.sum(-1, keepdims=True)
 
-    with patch.object(owner, name, one_pass), patch.object(protocol, "diffusion_predict", restart):
+    with patch.object(owner, name, one_pass), patch.object(protocol, "diffusion_predict", pooled):
         yield passes
 
 

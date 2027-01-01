@@ -24,20 +24,21 @@ output coding, and Mitra-v2 mitra-finetune's class hierarchy; TabArena leaves th
 v2.5 instead. Mitra-v2 halves its context on MUL_TEXT_MELBOURNE_AIRBNB, whose 680 features run it out of GPU memory.
 Mitra-v2, TabPFN-v2 and v2.5 failed on these datasets at 1ae2320, and were rerun from b71ecb7.
 
-Every model runs on Frozen-S, the frozen small encoders above, but only the maintained models, `MAINTAINED_MODELS`
-in `multabench/benchmark/maintained.py`, also run on the other encodings below and on any added later. They are the
-models that embed text and images on the board before TabSil 1.5, but two left out, which keep the results they have:
-Mitra-v2, by far the most expensive model (about 25 minutes a run on an H100, 146 s per 1K rows), and TabDPT, far
-more expensive than TabDPT-1.3 and worse than it (28.5 against 0.5 s per 1K rows; 1162 against 1373 Elo on the
-overall Frozen-S board). Models added since, from TabSil 1.5 on, run on Frozen-S only, and join the set only if
-worthwhile: once their Frozen-S entry is on or near the Pareto front of Elo against time. TabPFN-4 joined on its
-Frozen-S entry, second overall at about 1 s per 1K rows. TabPOINT joined when it was added, ahead of Causilo 1.5 on
-its smoke runs. The Space notes the models outside the set under the board instead of listing missing runs.
+Every model that reads embeddings runs on Frozen-S, the frozen small encoders above. Only the selected models,
+`SELECTED_MODELS` in `multabench/benchmark/selected.py`, also run on the other encodings below and on any added later.
+The others keep the results they have:
+
+- A new model that does not stand out from the existing ones may run on Frozen-S only, and is then not selected.
+- A model that ran on every encoding may leave the selection later. Some reasons are objective, such as its cost. Others
+  are relative to the other models, to keep the selection diverse.
+
+The end-to-end models (`END_TO_END_MODELS`) are selected too, though they take no other encoding. The Selected button
+in the Space's Models menu shows only the selected models, from the `selected` column of `space/data/models.csv`.
 
 TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
-run on new models, maintained or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
-datasets, TAR-S rates below Frozen-S (987 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
-LightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py --official` refuses their encoders.
+run on new models, selected or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
+datasets, TAR-S rates below Frozen-S (994 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
+LightTAR-L (1141 against 1242) at about 9 times its time. `sweep.py --official` refuses their encoders.
 
 The models on the board before TabSil 1.5 that read embeddings, TabPFN-4 and TabPOINT also ran with fine-tuned encoders:
 `e5-small-tar` on text datasets and `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see
@@ -71,16 +72,13 @@ On the text datasets, every model also ran wrapped by the CASE interface (see [r
 are in `multabench/leaderboard/models_case/`, as a seventh entry, e.g. `LimiX-2 (CASE)`, rated only on boards that show
 no image datasets.
 
-Every model that embeds text or images, but Mitra-v2 (left out for its cost) and TabSil 1.5, also ran with
-`--text_encoder e5-small-lighttar` on the text datasets and `--image_encoder dino-small-lighttar` on the image ones,
-whose text stays frozen `e5-small`, as with TAR-S: [LightTAR](https://arxiv.org/abs/2611.17600) 0.2.2's target-aware
-features of each column behind its gate, fitted on each fold's training rows and their target (see
-[embeddings](embeddings.md)). Those runs are in
-`multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR)`.
-
-The 22 maintained models also ran the same gated LightTAR 0.2.2 on the large encoders, with
-`--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
-runs are in `multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`.
+The selected models that read embeddings also ran with LightTAR, with `--text_encoder e5-small-lighttar-023` on the text
+datasets and `--image_encoder dino-small-lighttar-023` on the image ones, whose text stays frozen `e5-small`, as with
+TAR-S: [LightTAR](https://arxiv.org/abs/2611.17600) 0.2.3's target-aware features of each column, fitted on each fold's
+training rows and their target (see [embeddings](embeddings.md)). Those runs are in
+`multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR-S)`. They also ran it on the large
+encoders, `e5-large-lighttar-023` and `dino-large-lighttar-023`, whose text stays frozen `e5-large`, in
+`multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`.
 
 TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5, TabFM, LimiX-2, TabPFN-4 and TabPOINT also ran wrapped by
 [MMView](https://arxiv.org/abs/2612.40043) (see [embeddings](embeddings.md)), whose 8 views of the small encoders are 4

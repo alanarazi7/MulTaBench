@@ -5,18 +5,19 @@ import sys
 import time
 
 from benchmark import BASELINES, SHORT2MODELS
-from multabench.benchmark.maintained import MAINTAINED_MODELS
+from multabench.benchmark.selected import END_TO_END_MODELS, SELECTED_MODELS
 from multabench.benchmark.splits import DEFAULT_SIZE, SPLITS, Size
 from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENCODERS, csv_arg, list_runs,
                                         on_request_encoders, pending_runs, prefetch, run_local, sbatch_commands,
-                                        select_datasets, unmaintained_runs, venv_python, write_jobs_file,
+                                        select_datasets, unselected_runs, venv_python, write_jobs_file,
                                         write_slurm_script)
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID
 from multabench.encoders.constants import ImageEncoder, TextEncoder
 
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-# Short names of the models kept on every encoding (MAINTAINED_MODELS), and of the TILE and CASE interfaces.
-MAINTAINED = {m.SHORT_NAME for m in BASELINES if getattr(m, "TABULAR_MODEL", m).MODEL_NAME in MAINTAINED_MODELS}
+# Short names of the selected models that run on every encoding, and of the TILE and CASE interfaces.
+EVERY_ENCODING = {m.SHORT_NAME for m in BASELINES
+                  if getattr(m, "TABULAR_MODEL", m).MODEL_NAME in SELECTED_MODELS - END_TO_END_MODELS}
 INTERFACES = {m.SHORT_NAME for m in BASELINES if hasattr(m, "TABULAR_MODEL")}
 
 
@@ -54,7 +55,7 @@ if __name__ == "__main__":
     runs = list_runs(models=args.models, datasets=datasets, text_encoders=args.text_encoders,
                      image_encoders=args.image_encoders, folds=[int(f) for f in args.folds], size=args.size,
                      raw_text_models={m.SHORT_NAME for m in BASELINES if not m.USE_TEXT_EMBEDDINGS})
-    frozen_only = sorted({run.model for run in unmaintained_runs(runs, maintained=MAINTAINED, interfaces=INTERFACES)})
+    frozen_only = sorted({run.model for run in unselected_runs(runs, selected=EVERY_ENCODING, interfaces=INTERFACES)})
     if args.official and frozen_only:
         parser.error(f"{frozen_only} run on Frozen-S only: e5-small, dino-small, no interface (docs/protocol.md)")
     if args.official and on_request_encoders(runs):

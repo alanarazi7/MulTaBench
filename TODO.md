@@ -18,13 +18,13 @@ file as the PRs that complete them are merged.
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR-L Legacy: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss` fails.
-      Other encodings are fine: find which LightTAR features blow up TabM's training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
 - [ ] Split `benchmark.py` into a few functions in `multabench/benchmark/` (argument parsing,
       encoder resolution, running and writing the result), leaving the script a thin entry point.
+- [ ] Separate LightTAR-MMView from MMView: today it is only an `mmview*` model run with a `-lighttar-023` encoder,
+      through special cases in `MMView._views`. Give it a named encoder that returns its 8 views, and split `_views`.
 - [ ] `sweep.py` takes one `--sbatch`, so a sweep mixing CPU and GPU runs has to be split in two by
       hand. Group its runs by `run_hardware` and take a second set of sbatch arguments for CPU runs.
 - [ ] AutoGluon multimodal, the last end-to-end model, which takes the raw table without our preprocessing; the paper
@@ -52,11 +52,9 @@ file as the PRs that complete them are merged.
 
 ## Submission policy
 
-New models run on Frozen-S only and join `MAINTAINED_MODELS`, which run with every encoder but TAR, once on or near the
-Pareto front (see `docs/protocol.md`). Still to decide:
+Every model runs on Frozen-S, and only the selected ones, `SELECTED_MODELS`, with the other encoders but TAR (see
+`docs/protocol.md`). Still to decide:
 
-- [ ] Make "on or near the Pareto front" concrete: on which boards, and how near, once a few new models have been
-      through it.
 - [ ] Check on the original grid how well a model's Frozen-S rank predicts its rank with the other encoders, i.e. what
       running Frozen-S only loses.
 - [ ] New encoding methods, such as multi-view ensembles, LLM encoders or interfaces like TILE and CASE: run them on a

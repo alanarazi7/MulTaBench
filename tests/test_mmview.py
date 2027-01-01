@@ -5,13 +5,19 @@ from types import ModuleType, SimpleNamespace
 import numpy as np
 import pytest
 import torch
+from pandas import DataFrame, Series
 
+from multabench.baselines.abstract_model import TabularModel
 from multabench.datasets.all_datasets import MulTaBenchDatasetID
-from multabench.embeddings.hub import CACHED_ENCODERS, encoder_inputs, is_tuned
+from multabench.datasets.objects import SupervisedTask
+from multabench.embeddings.hub import CACHED_ENCODERS, CachedEmbeddings, encoder_inputs, is_tuned
+from multabench.encoders import column_encoders
+from multabench.encoders.constants import ImageEncoder, TextEncoder
+from multabench.encoders.lighttar_encoder import lighttar_row_keys
 from multabench.finetune.lora import TunableEncoder
 from multabench.finetune.packed_lora import IMAGE, TEXT, PrefixCache, build_packed, embed_packed, fit_packed
 from multabench.finetune.train_args import LoraArgs
-from multabench.interfaces.mmview import view_slot
+from multabench.interfaces.mmview import MMView, view_slot
 from multabench.interfaces.mmview_models import (MMVIEW_MODELS, MMViewKumoTabular, MMViewTabPOINT, patched_init,
                                                   view_members)
 from multabench.interfaces.mmview_caches import LAYERS, SEEDS, list_mmview_jobs
@@ -19,11 +25,12 @@ from multabench.interfaces.mmview_hub import CACHE_DIR_ENV, ENCODERS, MMViewCach
 
 TEXT_DATASET, IMAGE_TEXT = MulTaBenchDatasetID.BIN_TEXT_FAKE_JOB_POSTING, MulTaBenchDatasetID.MUL_IMAGE_PETFINDER
 CPU = torch.device("cpu")
+ENCODERS_LAYERS = {encoder: cache for cache, encoder in ENCODERS.items() if cache.endswith("-layers")}
 
 
 def test_systems_and_caches():
     assert {m.SHORT_NAME: m.MODEL_NAME for m in MMVIEW_MODELS}["mmviewtabpfn3p5"] == "MMView-TabPFN-3.5"
-    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == 8 and SEEDS == (42, 43, 44, 45)
+    assert len({m.SHORT_NAME for m in MMVIEW_MODELS}) == len(MMVIEW_MODELS) and SEEDS == (42, 43, 44, 45)
     assert {m.SHORT_NAME for m in MMVIEW_MODELS} >= {"mmviewcausilo15", "mmviewlimix2", "mmviewtabfm", "mmviewiclv2",
                                                      "mmviewtabpfn4", "mmviewtabpoint"}
     assert all(c not in CACHED_ENCODERS and is_tuned(ENCODERS[c]) == c.endswith("-mmview") for c in MMViewCache)
@@ -41,6 +48,59 @@ def test_views_take_k_adapters_then_layers(k):
                                                                                              range(8 - k)]
     assert [view_slot(v, k, True, 2) for v in range(8)][k:] == [(False, i % 2) for i in range(8 - k)]
     assert [view_slot(v, k, False, 8) for v in range(8)][:k] == [(False, 0)] * k
+
+
+class _Table(TabularModel):
+    """A model that only keeps the table it is given."""
+    MODEL_NAME, SHORT_NAME = "Table", "table"
+    USE_VAL_SPLIT = USE_MEDIAN_FILLING = USE_CATEGORICAL_ENCODING = USE_TARGET_ENCODER = False
+    USE_TEXT_EMBEDDINGS = True
+
+    def initialize_model(self):
+        return None
+
+    def fit_internal(self, x_train, y_train, x_val=None, y_val=None):
+        self.table = x_train
+
+
+class _MMViewTable(MMView):
+    TABULAR_MODEL = _Table
+
+    def fit_views(self, x, y):
+        for model in self.views:
+            model.fit(x.copy(), y.copy())
+
+
+@pytest.mark.parametrize("dataset, column, kind, encoder, n_layers", [
+    (TEXT_DATASET, "title", "text", TextEncoder.E5_SMALL_LIGHTTAR_023, 8),
+    (IMAGE_TEXT, "photo", "image", ImageEncoder.DINO_SMALL_LIGHTTAR_023, 2)])
+def test_lighttar_takes_the_place_of_the_adapters(monkeypatch, dataset, column, kind, encoder, n_layers):
+    """Views 0 to 3 read LightTAR's features, the others the frozen layers; no adapter cache is read."""
+    rng = np.random.default_rng(0)
+    cells = [f"{kind} number {i} of a column of its own" for i in range(60)]
+    x, y = DataFrame({column: cells, "n": np.arange(60.0)}), Series(rng.integers(0, 2, size=60))
+    names, features = [f"{column}__pca_0", f"{column}__pls_0"], rng.normal(size=(60, 2)).astype(np.float32)
+    lighttar = CachedEmbeddings(inputs=lighttar_row_keys(x, [column]), embeddings=features,
+                                meta={"features": [column], "names": names})
+    frozen = TextEncoder.E5_SMALL if kind == "text" else ImageEncoder.DINO_SMALL
+    layers = CachedEmbeddings(inputs=encoder_inputs(frozen, column, cells), meta={"features": [column]},
+                              embeddings=rng.normal(size=(60, n_layers, 40)).astype(np.float32))
+    monkeypatch.setattr(column_encoders, "cached_embeddings", lambda name, dataset, size, fold: {encoder: lighttar}[name])
+    text_layers = CachedEmbeddings(inputs=[], embeddings=layers.embeddings[:0], meta={"features": []})
+    caches = {ENCODERS_LAYERS[frozen]: layers, MMViewCache.E5_SMALL_LAYERS: layers if kind == "text" else text_layers}
+    monkeypatch.setattr(MMView, "_read", lambda self, cache, per_fold=False: caches[cache])
+    model = _MMViewTable(problem_type=SupervisedTask.BINARY, device=CPU, dataset=dataset, size="10k", fold=0, image_folder="images",
+                         image_column=column if kind == "image" else None, **{f"{kind}_encoder": encoder})
+    views = model._views()
+    own = [getattr(view, f"{kind}_encoder") for view in views]
+    assert own == [encoder] * 4 + [frozen] * 4
+    fitted = []
+    for view in views:
+        blocks, embeddings = getattr(view, f"{kind}_embedder").fit(x, columns=[column], y=y)
+        fitted.append(embeddings[column])
+    for v in range(4):
+        np.testing.assert_array_equal(fitted[v], features)
+        np.testing.assert_array_equal(fitted[4 + v], layers.embeddings[:, v % n_layers])
 
 
 def test_patched_init_changes_the_arguments_then_restores():
@@ -61,15 +121,34 @@ def test_views_never_add_members(total, expected):
     assert view_members(total) == expected
 
 
-@pytest.mark.parametrize("n_passes, views", [(8, range(8)), (4, (0, 2, 4, 6))])
-@pytest.mark.parametrize("n_classes, name", [(0, "regress_validated"), (3, "classify"), (12, "classify_ecoc")])
-def test_tabpoint_passes_read_their_own_view(monkeypatch, n_passes, views, n_classes, name):
+def _fake_tabpoint(monkeypatch):
     package, predict, protocol = (ModuleType(f"tabpoint{part}") for part in ("", "._impl.predict", "._impl.protocol"))
     package._impl = impl = ModuleType("tabpoint._impl")
     impl.predict, impl.protocol = predict, protocol
     for module in (package, impl, predict, protocol):
         monkeypatch.setitem(sys.modules, module.__name__, module)
-    owner, computed, failures = protocol if name == "classify_ecoc" else predict, [], [3]
+    return predict, protocol
+
+
+def _tabpoint_views(protocol, n_classes):
+    """Eight views predicting through the package, again when it runs out of memory."""
+    def view_predict(view):
+        try:
+            return protocol.diffusion_predict(view)
+        except MemoryError:
+            return protocol.diffusion_predict(view)
+
+    return SimpleNamespace(is_cls=n_classes > 0, views=[SimpleNamespace(
+        d_output=n_classes or 1, predict=lambda x, view=view: view_predict(view)) for view in range(8)])
+
+
+PASS_VIEWS = pytest.mark.parametrize("n_passes, views", [(8, range(8)), (4, (0, 2, 4, 6))])
+
+
+@PASS_VIEWS
+def test_tabpoint_regression_passes_read_their_own_view(monkeypatch, n_passes, views):
+    predict, protocol = _fake_tabpoint(monkeypatch)
+    computed, failures = [], [3]
 
     def compute(view, i):
         if i in failures:
@@ -78,20 +157,45 @@ def test_tabpoint_passes_read_their_own_view(monkeypatch, n_passes, views, n_cla
         computed.append((view, i))
         return 10. ** i * (view + 1)
 
-    setattr(owner, name, compute)
-    protocol.diffusion_predict = lambda view: sum(getattr(owner, name)(view, i) for i in range(n_passes))
-
-    def view_predict(view):
-        try:
-            return protocol.diffusion_predict(view)
-        except MemoryError:
-            return protocol.diffusion_predict(view)
-
-    model = SimpleNamespace(is_cls=n_classes > 0, views=[SimpleNamespace(
-        d_output=n_classes or 1, predict=lambda x, view=view: view_predict(view)) for view in range(8)])
-    pooled = MMViewTabPOINT.predict(model, np.zeros(1))
+    predict.regress_validated = compute
+    protocol.diffusion_predict = lambda view: sum(predict.regress_validated(view, i) for i in range(n_passes))
+    pooled = MMViewTabPOINT.predict(_tabpoint_views(protocol, 0), np.zeros(1))
     assert computed == [(view, i) for i, view in enumerate(views)] and not failures
     assert pooled == sum(10. ** i * (view + 1) for i, view in enumerate(views))
+
+
+@PASS_VIEWS
+@pytest.mark.parametrize("n_classes, name", [(3, "classify"), (12, "classify_ecoc")])
+def test_tabpoint_class_order_follows_each_views_columns(monkeypatch, n_passes, views, n_classes, name):
+    predict, protocol = _fake_tabpoint(monkeypatch)
+    owner = protocol if name == "classify_ecoc" else predict
+    computed, failures = [], [3]
+    probabilities = np.random.default_rng(0).dirichlet(np.ones(n_classes), size=(8, 5))  # of each view, for 5 rows
+    order = lambda view, i: np.random.default_rng([10 + view, i]).permutation(n_classes)  # view has 10 + view columns
+
+    def compute(view, support, query, i, k):
+        if i in failures:
+            failures.remove(i)
+            raise MemoryError
+        computed.append((view, i))
+        return probabilities[view][:, np.argsort(order(view, i))]
+
+    def diffusion_predict(view):
+        passes = [getattr(owner, name)(view, None, np.zeros(5), i, n_classes)[:, order(view, i)]
+                  for i in range(n_passes)]
+        return _pool(passes)
+
+    setattr(owner, name, compute)
+    protocol.diffusion_predict = diffusion_predict
+    pooled = MMViewTabPOINT.predict(_tabpoint_views(protocol, n_classes), np.zeros(1))
+    assert computed == [(view, i) for i, view in enumerate(views)] and not failures
+    np.testing.assert_allclose(pooled, _pool([probabilities[view] for view in views]))
+
+
+def _pool(passes):
+    """TabPOINT's pool of classification passes: the normalized mean of their log-probabilities."""
+    p = np.exp(np.mean(np.log(passes), axis=0))
+    return p / p.sum(-1, keepdims=True)
 
 
 def test_runs_read_the_cache_directory_if_set(monkeypatch, tmp_path):

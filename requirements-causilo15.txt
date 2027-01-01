@@ -72,9 +72,7 @@ joblib==1.5.2
     #   skrub
 kiwisolver==1.4.9
     # via matplotlib
-lightgbm==4.6.0
-    # via multabench
-lighttar==0.2.2
+lighttar==0.2.3
     # via multabench (pyproject.toml)
 markupsafe==3.0.3
     # via jinja2
@@ -169,6 +167,7 @@ peft==0.18.0
 pillow==11.3.0
     # via
     #   multabench (pyproject.toml)
+    #   lighttar
     #   matplotlib
     #   torchvision
 pluggy==1.6.0
@@ -252,7 +251,9 @@ skrub==0.10.1
 sympy==1.14.0
     # via torch
 threadpoolctl==3.6.0
-    # via scikit-learn
+    # via
+    #   lighttar
+    #   scikit-learn
 tokenizers==0.22.1
     # via transformers
 torch==2.14.1
@@ -260,6 +261,7 @@ torch==2.14.1
     #   multabench (pyproject.toml)
     #   accelerate
     #   causilo
+    #   lighttar
     #   peft
     #   torchvision
 torchvision==0.29.1
@@ -274,6 +276,7 @@ tqdm==4.67.1
 transformers==4.57.3
     # via
     #   multabench (pyproject.toml)
+    #   lighttar
     #   peft
 triton==3.8.0
     # via torch

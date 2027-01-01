@@ -1,34 +1,34 @@
-model,developer,logo,link
-CatBoost,Yandex,yandex.png,https://arxiv.org/abs/1706.09516
-LightGBM,Microsoft,microsoft.png,https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
-XGBoost,University of Washington,uw.svg,https://arxiv.org/abs/1603.02754
-RandomForest,UC Berkeley,berkeley.png,https://doi.org/10.1023/A:1010933404324
-RealMLP,University of Stuttgart & Inria,inria.png,https://arxiv.org/abs/2407.04491
-TabM,Yandex Research,yandex.png,https://arxiv.org/abs/2410.24210
-TabPFN-v2,Prior Labs,priorlabs.jpg,https://www.nature.com/articles/s41586-024-08328-6
-TabPFN-v2.5,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2511.08667
-TabPFN-3,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2605.13986
-TabPFN-3.5,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2609.17895
-TabPFN-3.5-Fast,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2609.17895
-TabPFN-4,Prior Labs,priorlabs.jpg,https://github.com/PriorLabs/tabpfn-client
-TabDPT,Layer 6 AI,layer6.png,https://arxiv.org/abs/2410.18164
-TabDPT-1.3,Layer 6 AI,layer6.png,https://github.com/layer6ai-labs/TabDPT-inference/releases/tag/v1.3.0
-TabICLv2,Inria (SODA),soda-inria.png,https://arxiv.org/abs/2602.11139
-ConTextTab,SAP,sap.png,https://arxiv.org/abs/2506.10707
-TabSTAR-v1.1,Technion,technion.svg,https://github.com/alanarazi7/TabSTAR#tabstar-v11
-Mitra-v2,Amazon,amazon.png,https://arxiv.org/abs/2609.04540
-LimiX-2,Stable AI & Tsinghua University,limix.png,https://arxiv.org/abs/2609.17488
-Kumo-Tabular,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001
-Kumo-Tabular-M,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001
-Kumo-Tabular-S,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001
-EXAONE-Tabular,LG AI Research,lg.svg,https://arxiv.org/abs/2608.25774
-Causilo,Nums AI,nums-ai.png,https://arxiv.org/abs/2609.22866
-Causilo 1.5,Nums AI,nums-ai.png,https://arxiv.org/abs/2609.22866
-TabFM,Google Research,google.png,https://arxiv.org/abs/2609.37959
-Xiaomi-TabLDM,Xiaomi,xiaomi.png,https://arxiv.org/abs/2609.03880
-TabSil 1.5,Aiden-Jeon,tabsil.png,https://huggingface.co/aiden-jeon/tabsil-1-5
-TI-Adapter,Soochow University,soochow.png,https://github.com/Luojiaqimath/TIMF-TabPFN-integrated-Multimodal-Framework
-TIMF,Soochow University,soochow.png,https://github.com/Luojiaqimath/TIMF-TabPFN-integrated-Multimodal-Framework
-TabPOINT,UofT RGK Lab,rgk-lab.png,https://github.com/rgklab/tabpoint
-Thinkcat-Small,Thinkcat Labs,thinkcat.png,https://github.com/Thinkcat-Labs/Thinkcat
-Bishop 1.0,LEC AI,lecai.png,https://github.com/LEC-AI/bishop-1
+model,developer,logo,link,selected
+CatBoost,Yandex,yandex.png,https://arxiv.org/abs/1706.09516,yes
+LightGBM,Microsoft,microsoft.png,https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html,yes
+XGBoost,University of Washington,uw.svg,https://arxiv.org/abs/1603.02754,yes
+RandomForest,UC Berkeley,berkeley.png,https://doi.org/10.1023/A:1010933404324,yes
+RealMLP,University of Stuttgart & Inria,inria.png,https://arxiv.org/abs/2407.04491,yes
+TabM,Yandex Research,yandex.png,https://arxiv.org/abs/2410.24210,yes
+TabPFN-v2,Prior Labs,priorlabs.jpg,https://www.nature.com/articles/s41586-024-08328-6,yes
+TabPFN-v2.5,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2511.08667,yes
+TabPFN-3,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2605.13986,yes
+TabPFN-3.5,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2609.17895,yes
+TabPFN-3.5-Fast,Prior Labs,priorlabs.jpg,https://arxiv.org/abs/2609.17895,no
+TabPFN-4,Prior Labs,priorlabs.jpg,https://github.com/PriorLabs/tabpfn-client,yes
+TabDPT,Layer 6 AI,layer6.png,https://arxiv.org/abs/2410.18164,no
+TabDPT-1.3,Layer 6 AI,layer6.png,https://github.com/layer6ai-labs/TabDPT-inference/releases/tag/v1.3.0,yes
+TabICLv2,Inria (SODA),soda-inria.png,https://arxiv.org/abs/2602.11139,yes
+ConTextTab,SAP,sap.png,https://arxiv.org/abs/2506.10707,yes
+TabSTAR-v1.1,Technion,technion.svg,https://github.com/alanarazi7/TabSTAR#tabstar-v11,yes
+Mitra-v2,Amazon,amazon.png,https://arxiv.org/abs/2609.04540,no
+LimiX-2,Stable AI & Tsinghua University,limix.png,https://arxiv.org/abs/2609.17488,yes
+Kumo-Tabular,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001,yes
+Kumo-Tabular-M,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001,yes
+Kumo-Tabular-S,NVIDIA,nvidia.png,https://arxiv.org/abs/2611.23001,yes
+EXAONE-Tabular,LG AI Research,lg.svg,https://arxiv.org/abs/2608.25774,no
+Causilo,Nums AI,nums-ai.png,https://arxiv.org/abs/2609.22866,no
+Causilo 1.5,Nums AI,nums-ai.png,https://arxiv.org/abs/2609.22866,yes
+TabFM,Google Research,google.png,https://arxiv.org/abs/2609.37959,yes
+Xiaomi-TabLDM,Xiaomi,xiaomi.png,https://arxiv.org/abs/2609.03880,no
+TabSil 1.5,Aiden-Jeon,tabsil.png,https://huggingface.co/aiden-jeon/tabsil-1-5,no
+TI-Adapter,Soochow University,soochow.png,https://github.com/Luojiaqimath/TIMF-TabPFN-integrated-Multimodal-Framework,yes
+TIMF,Soochow University,soochow.png,https://github.com/Luojiaqimath/TIMF-TabPFN-integrated-Multimodal-Framework,yes
+TabPOINT,UofT RGK Lab,rgk-lab.png,https://github.com/rgklab/tabpoint,yes
+Thinkcat-Small,Thinkcat Labs,thinkcat.png,https://github.com/Thinkcat-Labs/Thinkcat,no
+Bishop 1.0,LEC AI,lecai.png,https://huggingface.co/lec-ai/bishop-1.0,no

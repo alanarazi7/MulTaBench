@@ -216,7 +216,7 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
           <li><b class="enc tfidf">TF-IDF</b> 🔤: TF-IDF reduced with SVD (<a href="https://skrub-data.org/stable/reference/generated/skrub.StringEncoder.html">skrub</a>). Text only.</li>
           <li><b class="enc tile">TILE</b> 📝 (<a href="https://github.com/soda-inria/tile">Lefebvre et al., 2026</a>): Llama-3.1-8B embeds each cell in the context of its row. Text only, run with its defaults.</li>
           <li><b class="enc case">CASE</b> 💼 (<a href="https://github.com/SAP-samples/case">Schindler et al., 2026</a>): <a href="https://huggingface.co/SAP/CASE">Gemma-3-12B</a> embeds each row, given 128 labeled rows as context, and adds 32 PCA dimensions to Frozen-S. Text only.</li>
-          <li><b class="enc lighttar">LightTAR</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>): target-aware features on the frozen small encoders, kept for a column only where they beat its 30 PCA.</li>
+          <li><b class="enc lighttar">LightTAR-S</b> 🪶 (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a>): target-aware features on the frozen small encoders (version 0.2.3).</li>
           <li><b class="enc large-lighttar">LightTAR-L</b> 🪽: LightTAR on the frozen large encoders.</li>
           <li><b class="enc mmview">MMView-S</b> 🔭 (<a href="https://arxiv.org/abs/2612.40043">Sergazinov et al., 2026</a>): the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
           <li><b class="enc large-mmview">MMView-L</b> 🔬: MMView on the large encoders (4 TAR-L seeds, 4 frozen layers).</li>
@@ -623,20 +623,20 @@ load().then(start).catch(err => {
 function start(D) {
 
 const modelName = m => { const i = D.info[m]; return i ? `<img class="mlogo" src="assets/logos/${i.logo}" alt="" title="${i.developer}"><a href="${i.link}" title="${i.developer}: paper or report">${m}</a>` : m; };
-const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR', 'large-lighttar': 'LightTAR-L', mmview: 'MMView-S', 'large-mmview': 'MMView-L', 'end-to-end': 'E2E' };
+const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR-S', 'large-lighttar': 'LightTAR-L', mmview: 'MMView-S', 'large-mmview': 'MMView-L', 'end-to-end': 'E2E' };
 const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-tuned on each fold', large: 'Frozen large encoders', 'large-tar': 'Large encoders fine-tuned on each fold', tfidf: 'TF-IDF and SVD fitted on each fold, on text datasets', tile: 'Each string cell embedded in the context of its row, on text datasets', case: 'Each row embedded with training rows as context, on text datasets', lighttar: 'Frozen small encoders with target-aware features of the training rows', 'large-lighttar': 'Frozen large encoders with target-aware features of the training rows', mmview: 'The model\'s ensemble split over fine-tuned copies and frozen layers of the small encoders', 'large-mmview': 'The model\'s ensemble split over fine-tuned copies and frozen layers of the large encoders', 'end-to-end': 'Reads raw text or images itself' };
 const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 // A short mark for the encoding, in place of the "(Frozen-S)" or "(TAR-S)" of an entry's name.
 const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
-// Models outside the maintained set run on Frozen-S only, so their other encodings are not missing runs.
+// Models that are not selected run on Frozen-S only, so their other encodings are not missing runs.
 const FROZEN_ONLY = 'Frozen-S only';
 const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_ONLY && encSel.includes(r.encoding) && modelShown(r.model))
   .map(r => r.model))];
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
-const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬']];
+const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬']];
 const ENC_HINTS = { frozen: 'Small encoders as they are', tar: 'Small encoders fine-tuned on the labels',
   large: 'Large encoders as they are', 'large-tar': 'Large encoders fine-tuned on the labels',
   tfidf: 'TF-IDF + SVD per text column', tile: 'Each cell embedded in its row by Llama-3.1-8B',
@@ -686,7 +686,7 @@ function setTheme(t) {
 setTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 // The multabench package version the board is built with.
-const LATEST = { version: 'v0.2.4', date: D.updated };
+const LATEST = { version: 'v0.2.5', date: D.updated };
 document.getElementById('version').innerHTML = `<span class="tag">${LATEST.version}</span>`;
 // Page tabs follow the URL hash, so each can be linked to; the filters only show where they apply.
 const TABS = [...document.querySelectorAll('#pageTabs a')].map(a => a.dataset.tab);
@@ -718,7 +718,7 @@ function drawEncTabs() {
     showNames = !showNames; store.set('pareto_names', showNames ? '1' : '0'); drawEncTabs(); render();
   } }, 'Show names');
   n.setAttribute('aria-pressed', showNames);
-  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR, 🪽 for LightTAR-L, 🔭 for MMView-S, 🔬 for MMView-L and 🔚 for E2E, as the points', onclick: () => {
+  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR-S, 🪽 for LightTAR-L, 🔭 for MMView-S, 🔬 for MMView-L and 🔚 for E2E, as the points', onclick: () => {
     withEmojis = !withEmojis; store.set('pareto_emojis', withEmojis ? '1' : '0'); drawEncTabs(); render();
   } }, 'With emojis');
   m.setAttribute('aria-pressed', withEmojis);
@@ -832,6 +832,7 @@ let encSel = restore('encodings', ENCS.map(e => e[0]));
 const MODELS = [...new Set(Object.values(D.boards).flat().map(r => r.model))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 let modelsOff = new Set(restore('models_hidden', MODELS, []));
 // Hiding every model shows them all, as with the encodings.
+const UNSELECTED = MODELS.filter(m => D.info[m]?.selected !== 'yes');
 const modelShown = m => modelsOff.size === MODELS.length || !modelsOff.has(m);
 // Each board rates every entry; the encodings and models picked only choose which of them are shown.
 const slice = board => board.filter(r => (r.encoding === 'end-to-end' || encSel.includes(r.encoding)) && modelShown(r.model));
@@ -858,8 +859,7 @@ function encodingToggles() {
   const box = document.getElementById('encodingTabs'), all = ENCS.map(e => e[0]), isAll = encSel.length === all.length;
   // The text-only encodings are crossed out elsewhere, and picking one switches Modality to Text.
   const textOnly = sel.modality.length === 1 && sel.modality[0] === 'text';
-  const shown = m => textOnly || !TEXT_ONLY.includes(D.encodingOf[m]);
-  const count = keys => D.meta.entries.filter(m => keys.includes(D.encodingOf[m]) && shown(m)).length;
+  const count = keys => D.boards[filterKey()].filter(r => keys.includes(D.encodingOf[r.entry])).length;
   const pick = keys => { encSel = keys.length ? all.filter(k => keys.includes(k)) : all; store.set('encodings', JSON.stringify(encSel)); render(); };
   box.querySelectorAll('button, .tilenote').forEach(b => b.remove());
   [['all', 'All'], ...ENCS].forEach(([key, label]) => {
@@ -880,7 +880,7 @@ function encodingToggles() {
   if (picked.length && !textOnly) box.appendChild(note);
 }
 
-// A button opening a list of every model with a checkbox, a search box, and All and None.
+// A button opening a list of every model with a checkbox, a search box, and All, Selected and None.
 function modelPicker() {
   const box = document.getElementById('modelPick');
   if (!box.querySelector('.modelmenu')) {
@@ -890,6 +890,8 @@ function modelPicker() {
     const search = el('input', { type: 'search', placeholder: 'Search models', 'aria-label': 'Search models' });
     const set = off => { modelsOff = new Set(off); store.set('models_hidden', JSON.stringify([...modelsOff])); render(); };
     const all = el('button', { type: 'button', onclick: () => set([]) }, 'All');
+    const selected = el('button', { type: 'button', onclick: () => set(UNSELECTED),
+      title: 'A diverse set of models, run with every encoder or end-to-end' }, 'Selected');
     const none = el('button', { type: 'button', onclick: () => set(MODELS), title: 'Untick every model, to then tick a few' }, 'None');
     const list = el('div', { className: 'list' });
     MODELS.forEach(m => {
@@ -903,7 +905,7 @@ function modelPicker() {
     });
     search.oninput = () => list.querySelectorAll('label').forEach(l => { l.hidden = !l.dataset.name.includes(search.value.trim().toLowerCase()); });
     menu.append(search, el('div', { className: 'row' }), list);
-    menu.querySelector('.row').append(all, none);
+    menu.querySelector('.row').append(all, selected, none);
     const open = v => { menu.hidden = !v; toggle.setAttribute('aria-expanded', v); if (v) search.focus(); };
     toggle.onclick = () => open(menu.hidden);
     document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
@@ -912,7 +914,9 @@ function modelPicker() {
     open(false);
   }
   const shown = MODELS.filter(modelShown).length;
-  const label = modelsOff.size === MODELS.length ? 'Tick models' : shown === MODELS.length ? 'All' : `${shown} of ${MODELS.length}`;
+  const onlySelected = modelsOff.size === UNSELECTED.length && UNSELECTED.every(m => modelsOff.has(m));
+  const label = modelsOff.size === MODELS.length ? 'Tick models' : shown === MODELS.length ? 'All'
+    : onlySelected ? 'Selected' : `${shown} of ${MODELS.length}`;
   box.querySelector('.modeltoggle').innerHTML = `${label}<span class="n">▾</span>`;
   box.querySelector('.modeltoggle').setAttribute('aria-pressed', shown < MODELS.length);
   box.querySelectorAll('.list input').forEach(cb => { cb.checked = !modelsOff.has(cb.value); });
@@ -1034,7 +1038,7 @@ function renderBoard() {
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
     line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
     ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
-      + 'Only the maintained models run with the other encoders, TAR only on request; a new model joins them once on or near the Pareto front. '
+      + 'These models are not selected: only the selected ones run with the other encoders, TAR only on request. '
       + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   // The front is over every entry: the Rows choice shapes only the Leaderboard tab's plot and table.
   const front = paretoFront(entries);
@@ -1060,8 +1064,11 @@ function drawMissing() {
   t.appendChild(tb);
 }
 
-// The overall board's order, then the text-only entries the text board adds.
-const orderOf = () => slice([...D.boards['all|all|all'], ...D.boards['all|all|text'].filter(r => TEXT_ONLY.includes(r.encoding))]).map(r => r.entry);
+// The overall board's order, then the entries only the text board has.
+const orderOf = () => {
+  const all = D.boards['all|all|all'], rated = new Set(all.map(r => r.entry));
+  return slice([...all, ...D.boards['all|all|text'].filter(r => !rated.has(r.entry))]).map(r => r.entry);
+};
 function render() {
   toggles(document.getElementById('tierTabs'), TIERS, 'tier', 'tiers');
   toggles(document.getElementById('taskTabs'), TASKS, 'task', 'tasks');
