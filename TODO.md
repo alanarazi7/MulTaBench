@@ -14,9 +14,7 @@ file as the PRs that complete them are merged.
 
 ## Runs
 
-- [ ] LightTAR 0.2.3: add the other active models once their runs finish, and TabDPT-1.3's image runs.
-      Then drop `PARTLY_RUN`, `TEXT_ONLY_ENTRIES` and TabDPT-1.3's `MISSING_REASONS`.
-- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR) once every active model has its 0.2.3 entries: its entries and results
+- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR), now that every active model has its 0.2.3 entries: its entries and results
       (`models_legacy_lighttar/`, `models_large_legacy_lighttar/`), the four `-lighttar` encoders, the gate
       (`gate_lighttar`, `GATED_LIGHTTAR_ENCODERS`), its pins, costs, docs and tests. Make 0.2.3 the `lighttar` extra
       and update the locks. Inactive models then have no LightTAR entry.

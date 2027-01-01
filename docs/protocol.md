@@ -34,8 +34,8 @@ inactive, and keep the results they have:
 
 TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
 run on new models, active or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
-datasets, TAR-S rates below Frozen-S (987 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
-LegacyLightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py --official` refuses their encoders.
+datasets, TAR-S rates below Frozen-S (989 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
+LegacyLightTAR-L (1133 against 1251) at about 6 times its time. `sweep.py --official` refuses their encoders.
 
 The models on the board before TabSil 1.5 that read embeddings, TabPFN-4 and TabPOINT also ran with fine-tuned encoders:
 `e5-small-tar` on text datasets and `dino-small-tar` on image datasets, LoRA-tuned on each fold's training rows (see
@@ -81,11 +81,9 @@ The 22 models then active also ran the same gated LightTAR 0.2.2 on the large en
 runs are in `multabench/leaderboard/models_large_legacy_lighttar/`, as a ninth entry, e.g. `LimiX-2
 (LegacyLightTAR-L)`. "Legacy" means 0.2.2.
 
-The active models are being run with LightTAR 0.2.3, which has no gate: `e5-small-lighttar-023` and
+The active models also ran with LightTAR 0.2.3, which has no gate: `e5-small-lighttar-023` and
 `dino-small-lighttar-023`, and their large twins. These entries take the plain names, e.g. `TabPFN-4 (LightTAR)` and
-`TabPFN-4 (LightTAR-L)`, with runs in `multabench/leaderboard/models_lighttar/` and `models_large_lighttar/`. A model is
-added once it has all 240 runs of the text or the image datasets, and is rated only on text boards until it has both
-(`TEXT_ONLY_ENTRIES`). The encodings' own board leaves both out until every active model has them (`PARTLY_RUN`).
+`TabPFN-4 (LightTAR-L)`, with runs in `multabench/leaderboard/models_lighttar/` and `models_large_lighttar/`.
 
 TabPFN-3.5, Kumo-Tabular, TabICLv2, Causilo 1.5, TabFM, LimiX-2, TabPFN-4 and TabPOINT also ran wrapped by
 [MMView](https://arxiv.org/abs/2612.40043) (see [embeddings](embeddings.md)), whose 8 views of the small encoders are 4

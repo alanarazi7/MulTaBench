@@ -49,22 +49,16 @@ TFIDF, TILE, CASE, MMVIEW, LARGE_MMVIEW = "tfidf", "tile", "case", "mmview", "la
 PREFIXES = {TILE: "TILE-", CASE: "CASE-", MMVIEW: "MMView-", LARGE_MMVIEW: "MMView-"}
 # MMView wraps a few models only, so its entries are listed, and its runs required, only for the models it ran.
 WRAPS_SOME = [MMVIEW, LARGE_MMVIEW]
-# Encodings only some of the active models have run so far, left out of the encodings' own board until all have.
-PARTLY_RUN = ["lighttar", "large-lighttar"]
 # TF-IDF, TILE and CASE run on the text datasets only, so they are rated only where the board shows no image datasets.
 TEXT_ONLY_ENCODINGS = [TFIDF, TILE, CASE]
 # Models that read the image files themselves, run on the image datasets only: end-to-end, rated only on image boards.
 RAW_IMAGE_MODELS = ["TI-Adapter", "TIMF"]
-# Entries whose image runs are not finished, rated like the text-only encodings until they are.
-TEXT_ONLY_ENTRIES = [f"TabDPT-1.3 ({ENCODINGS[encoding]})" for encoding in PARTLY_RUN]
 NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
 # or for a model outside MAINTAINED_MODELS, Frozen-S only.
 MISSING_REASONS: dict[tuple[str, str, str], str] = {
-    **{(encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME},
-    **{(encoding, "TabDPT-1.3", d.name): "Image runs not finished" for encoding in PARTLY_RUN
-       for d in MulTaBenchDatasetID if dataset_modality(d).has_images}}
+    **{(encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME}}
 
 
 def dataset_tier(dataset: str) -> str:
@@ -120,7 +114,7 @@ def _filters(runs: pd.DataFrame):
     for tiers, tasks, modalities in itertools.product(subsets(TIERS), subsets(TASKS), subsets(MODALITIES)):
         keep = tier.isin(tiers) & task.isin(tasks) & modality.isin(modalities)
         if modalities != [Modality.TEXT.value]:
-            keep &= ~runs[ENCODING].isin(TEXT_ONLY_ENCODINGS) & ~runs[ENTRY].isin(TEXT_ONLY_ENTRIES)
+            keep &= ~runs[ENCODING].isin(TEXT_ONLY_ENCODINGS)
         if modalities != [Modality.IMAGE.value]:
             keep &= ~runs[ResultKey.MODEL].isin(RAW_IMAGE_MODELS)
         keys = {"tier": _subset_key(tiers, TIERS), "task": _subset_key(tasks, TASKS),
@@ -186,7 +180,7 @@ def encoding_leaderboards(runs: pd.DataFrame, bootstraps: int = 1000, n_jobs: in
 
     Bootstrapping draws dataset-model pairs, so the intervals are narrower than if they drew datasets. Encodings that
     cover only some models are left out, as a board of their few models would not compare with the others'."""
-    ok = runs[(runs[ResultKey.STATUS] == RunStatus.OK) & ~runs[ENCODING].isin([END_TO_END, *WRAPS_SOME, *PARTLY_RUN])]
+    ok = runs[(runs[ResultKey.STATUS] == RunStatus.OK) & ~runs[ENCODING].isin([END_TO_END, *WRAPS_SOME])]
     return _in_parallel(_encoding_board, list(_filters(ok)), bootstraps, n_jobs)
 
 
