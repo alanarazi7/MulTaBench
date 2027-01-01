@@ -12,7 +12,7 @@
 :root {
   --bg: #F3F5F2; --surface: #FFFFFF; --ink: #1C2228; --muted: #5C666F; --line: #D9DED7; --soft: #EBEEE9;
   --accent: #2C5C8A; --text-mod: #A4581B; --image-mod: #2D7653; --best: #2C5C8A; --warn: #A33A2A;
-  --frozen: #7E8A94; --tar: #2C5C8A; --large: #2F7F8C; --large-tar: #B0466E; --tfidf: #4F7A3A; --tile: #8C6D1F; --case: #5560B0; --lighttar: #B85C2C; --large-lighttar: #7F3F1D; --mmview: #2E7D5B; --large-mmview: #1F5A6B; --e2e: #8A5FA8;
+  --frozen: #7E8A94; --tar: #2C5C8A; --large: #2F7F8C; --large-tar: #B0466E; --tfidf: #4F7A3A; --tile: #8C6D1F; --case: #5560B0; --lighttar: #B85C2C; --large-lighttar: #7F3F1D; --mmview: #2E7D5B; --large-mmview: #1F5A6B; --lighttar-mmview: #A03A3A; --large-lighttar-mmview: #6B2A4A; --e2e: #8A5FA8;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -21,14 +21,14 @@
   :root:not([data-theme="light"]) {
     --bg: #111519; --surface: #181E24; --ink: #E4E9E3; --muted: #97A1A9; --line: #2B333A; --soft: #20272E;
     --accent: #84B3E0; --text-mod: #E39B5C; --image-mod: #6FC79D; --best: #5E97CF; --warn: #E07A68;
-    --frozen: #8F9BA5; --tar: #84B3E0; --large: #74C2CE; --large-tar: #E68AAE; --tfidf: #9CC97F; --tile: #D9B45C; --case: #9AA3E6; --lighttar: #EB9A6E; --large-lighttar: #F6C7A4; --mmview: #7FD1A8; --large-mmview: #6FB8CC; --e2e: #C29BDF;
+    --frozen: #8F9BA5; --tar: #84B3E0; --large: #74C2CE; --large-tar: #E68AAE; --tfidf: #9CC97F; --tile: #D9B45C; --case: #9AA3E6; --lighttar: #EB9A6E; --large-lighttar: #F6C7A4; --mmview: #7FD1A8; --large-mmview: #6FB8CC; --lighttar-mmview: #F08A8A; --large-lighttar-mmview: #D99ABF; --e2e: #C29BDF;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111519; --surface: #181E24; --ink: #E4E9E3; --muted: #97A1A9; --line: #2B333A; --soft: #20272E;
   --accent: #84B3E0; --text-mod: #E39B5C; --image-mod: #6FC79D; --best: #5E97CF; --warn: #E07A68;
-    --frozen: #8F9BA5; --tar: #84B3E0; --large: #74C2CE; --large-tar: #E68AAE; --tfidf: #9CC97F; --tile: #D9B45C; --case: #9AA3E6; --lighttar: #EB9A6E; --large-lighttar: #F6C7A4; --mmview: #7FD1A8; --large-mmview: #6FB8CC; --e2e: #C29BDF;
+    --frozen: #8F9BA5; --tar: #84B3E0; --large: #74C2CE; --large-tar: #E68AAE; --tfidf: #9CC97F; --tile: #D9B45C; --case: #9AA3E6; --lighttar: #EB9A6E; --large-lighttar: #F6C7A4; --mmview: #7FD1A8; --large-mmview: #6FB8CC; --lighttar-mmview: #F08A8A; --large-lighttar-mmview: #D99ABF; --e2e: #C29BDF;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -82,7 +82,7 @@ select { font: 13px var(--body); color: var(--ink); background: var(--surface); 
 .flag { color: var(--warn); }
 .chip { display: inline-block; font: 600 11.5px/1 var(--mono); letter-spacing: 0.03em; padding: 4px 8px; border-radius: 999px;
   color: var(--c); background: color-mix(in oklab, var(--c) 14%, var(--surface)); }
-.frozen { --c: var(--frozen); } .tar { --c: var(--tar); } .large { --c: var(--large); } .large-tar { --c: var(--large-tar); } .tfidf { --c: var(--tfidf); } .tile { --c: var(--tile); } .case { --c: var(--case); } .lighttar { --c: var(--lighttar); } .large-lighttar { --c: var(--large-lighttar); } .mmview { --c: var(--mmview); } .large-mmview { --c: var(--large-mmview); } .end-to-end { --c: var(--e2e); }
+.frozen { --c: var(--frozen); } .tar { --c: var(--tar); } .large { --c: var(--large); } .large-tar { --c: var(--large-tar); } .tfidf { --c: var(--tfidf); } .tile { --c: var(--tile); } .case { --c: var(--case); } .lighttar { --c: var(--lighttar); } .large-lighttar { --c: var(--large-lighttar); } .mmview { --c: var(--mmview); } .large-mmview { --c: var(--large-mmview); } .lighttar-mmview { --c: var(--lighttar-mmview); } .large-lighttar-mmview { --c: var(--large-lighttar-mmview); } .end-to-end { --c: var(--e2e); }
 b.enc { color: var(--c); }
 
 .selectors { border-bottom: 1px solid var(--line); }
@@ -220,6 +220,8 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
           <li><b class="enc large-lighttar">LightTAR-L</b> 🪽: LightTAR on the frozen large encoders.</li>
           <li><b class="enc mmview">MMView-S</b> 🔭 (<a href="https://arxiv.org/abs/2612.40043">Sergazinov et al., 2026</a>): the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
           <li><b class="enc large-mmview">MMView-L</b> 🔬: MMView on the large encoders (4 TAR-L seeds, 4 frozen layers).</li>
+          <li><b class="enc lighttar-mmview">LightTAR-MMView-S</b> 🐦 (<img class="mlogo" src="assets/logos/technion.svg" alt="Technion"> <a href="https://arxiv.org/abs/2611.17600">LightTAR</a>, <img class="mlogo" src="assets/logos/yandex.png" alt="Yandex"> <a href="https://arxiv.org/abs/2612.40043">MMView</a>): MMView-S with LightTAR's features in place of the 4 TAR-S seeds, so nothing is fine-tuned.</li>
+          <li><b class="enc large-lighttar-mmview">LightTAR-MMView-L</b> 🦅: the same on the large encoders.</li>
         </ul>
         </details>
       </div>
@@ -623,11 +625,11 @@ load().then(start).catch(err => {
 function start(D) {
 
 const modelName = m => { const i = D.info[m]; return i ? `<img class="mlogo" src="assets/logos/${i.logo}" alt="" title="${i.developer}"><a href="${i.link}" title="${i.developer}: paper or report">${m}</a>` : m; };
-const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR-S', 'large-lighttar': 'LightTAR-L', mmview: 'MMView-S', 'large-mmview': 'MMView-L', 'end-to-end': 'E2E' };
-const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-tuned on each fold', large: 'Frozen large encoders', 'large-tar': 'Large encoders fine-tuned on each fold', tfidf: 'TF-IDF and SVD fitted on each fold, on text datasets', tile: 'Each string cell embedded in the context of its row, on text datasets', case: 'Each row embedded with training rows as context, on text datasets', lighttar: 'Frozen small encoders with target-aware features of the training rows', 'large-lighttar': 'Frozen large encoders with target-aware features of the training rows', mmview: 'The model\'s ensemble split over fine-tuned copies and frozen layers of the small encoders', 'large-mmview': 'The model\'s ensemble split over fine-tuned copies and frozen layers of the large encoders', 'end-to-end': 'Reads raw text or images itself' };
+const ENC_LABEL = { frozen: 'Frozen-S', tar: 'TAR-S', large: 'Frozen-L', 'large-tar': 'TAR-L', tfidf: 'TF-IDF', tile: 'TILE', case: 'CASE', lighttar: 'LightTAR-S', 'large-lighttar': 'LightTAR-L', mmview: 'MMView-S', 'large-mmview': 'MMView-L', 'lighttar-mmview': 'LightTAR-MMView-S', 'large-lighttar-mmview': 'LightTAR-MMView-L', 'end-to-end': 'E2E' };
+const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-tuned on each fold', large: 'Frozen large encoders', 'large-tar': 'Large encoders fine-tuned on each fold', tfidf: 'TF-IDF and SVD fitted on each fold, on text datasets', tile: 'Each string cell embedded in the context of its row, on text datasets', case: 'Each row embedded with training rows as context, on text datasets', lighttar: 'Frozen small encoders with target-aware features of the training rows', 'large-lighttar': 'Frozen large encoders with target-aware features of the training rows', mmview: 'The model\'s ensemble split over fine-tuned copies and frozen layers of the small encoders', 'large-mmview': 'The model\'s ensemble split over fine-tuned copies and frozen layers of the large encoders', 'lighttar-mmview': 'The model\'s ensemble split over LightTAR\'s features and frozen layers of the small encoders', 'large-lighttar-mmview': 'The model\'s ensemble split over LightTAR\'s features and frozen layers of the large encoders', 'end-to-end': 'Reads raw text or images itself' };
 const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 // A short mark for the encoding, in place of the "(Frozen-S)" or "(TAR-S)" of an entry's name.
-const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'end-to-end': '🔚' };
+const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'lighttar-mmview': '🐦', 'large-lighttar-mmview': '🦅', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
 // Models that are not selected run on Frozen-S only, so their other encodings are not missing runs.
@@ -636,13 +638,15 @@ const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_
   .map(r => r.model))];
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
-const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬']];
+const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬'], ['lighttar-mmview', 'LightTAR-MMView-S 🐦'], ['large-lighttar-mmview', 'LightTAR-MMView-L 🦅']];
 const ENC_HINTS = { frozen: 'Small encoders as they are', tar: 'Small encoders fine-tuned on the labels',
   large: 'Large encoders as they are', 'large-tar': 'Large encoders fine-tuned on the labels',
   tfidf: 'TF-IDF + SVD per text column', tile: 'Each cell embedded in its row by Llama-3.1-8B',
   case: 'Row embeddings from CASE (Gemma-3-12B), added to Frozen-S', lighttar: 'Target-aware features on frozen small encoders',
   'large-lighttar': 'Target-aware features on frozen large encoders', mmview: "The model's ensemble split over 8 views of the small encoders",
-  'large-mmview': "The model's ensemble split over 8 views of the large encoders" };
+  'large-mmview': "The model's ensemble split over 8 views of the large encoders",
+  'lighttar-mmview': "MMView-S with LightTAR's features in place of the fine-tuned copies",
+  'large-lighttar-mmview': "MMView-L with LightTAR's features in place of the fine-tuned copies" };
 // The encodings run on text datasets only.
 const TEXT_ONLY = ['tfidf', 'tile', 'case'];
 const encoderCells = (e5, dino) => `<td class="model"><a href="https://huggingface.co/intfloat/${e5}-v2">${e5}</a></td>`
@@ -659,7 +663,11 @@ const ENCODERS = { frozen: encoderCells('e5-small', ['s', 'small']), tar: encode
   mmview: '<td class="model"><a href="https://huggingface.co/intfloat/e5-small-v2">e5-small</a> × 8 views</td>'
     + '<td class="model"><a href="https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m">DINOv3-small</a> × 8 views</td>',
   'large-mmview': '<td class="model"><a href="https://huggingface.co/intfloat/e5-large-v2">e5-large</a> × 8 views</td>'
-    + '<td class="model"><a href="https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m">DINOv3-large</a> × 8 views</td>' };
+    + '<td class="model"><a href="https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m">DINOv3-large</a> × 8 views</td>',
+  'lighttar-mmview': '<td class="model"><a href="https://huggingface.co/intfloat/e5-small-v2">e5-small</a> + <a href="https://github.com/eilamshapira/LightTAR">LightTAR</a> × 8 views</td>'
+    + '<td class="model"><a href="https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m">DINOv3-small</a> + <a href="https://github.com/eilamshapira/LightTAR">LightTAR</a> × 8 views</td>',
+  'large-lighttar-mmview': '<td class="model"><a href="https://huggingface.co/intfloat/e5-large-v2">e5-large</a> + <a href="https://github.com/eilamshapira/LightTAR">LightTAR</a> × 8 views</td>'
+    + '<td class="model"><a href="https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m">DINOv3-large</a> + <a href="https://github.com/eilamshapira/LightTAR">LightTAR</a> × 8 views</td>' };
 // The encodings board names each encoding by its label.
 const ENC_KEY = Object.fromEntries(Object.entries(ENC_LABEL).map(([k, v]) => [v, k]));
 const taskOf = d => d.startsWith('REG_') ? 'regression' : 'classification';
@@ -718,7 +726,7 @@ function drawEncTabs() {
     showNames = !showNames; store.set('pareto_names', showNames ? '1' : '0'); drawEncTabs(); render();
   } }, 'Show names');
   n.setAttribute('aria-pressed', showNames);
-  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR-S, 🪽 for LightTAR-L, 🔭 for MMView-S, 🔬 for MMView-L and 🔚 for E2E, as the points', onclick: () => {
+  const m = el('button', { type: 'button', title: '❄️ for Frozen-S, 🎯 for TAR-S, 🧊 for Frozen-L, 🏹 for TAR-L, 🔤 for TF-IDF, 🧱 for TILE, 💼 for CASE, 🪶 for LightTAR-S, 🪽 for LightTAR-L, 🔭 for MMView-S, 🔬 for MMView-L, 🐦 for LightTAR-MMView-S, 🦅 for LightTAR-MMView-L and 🔚 for E2E, as the points', onclick: () => {
     withEmojis = !withEmojis; store.set('pareto_emojis', withEmojis ? '1' : '0'); drawEncTabs(); render();
   } }, 'With emojis');
   m.setAttribute('aria-pressed', withEmojis);
@@ -734,7 +742,24 @@ function paretoFront(board) {
 }
 function drawPareto(board, front) {
   const rows = board.filter(r => timeOf[r.entry] != null);
-  const W = 1080, H = 540, left = 64, right = 24, top = 60, bottom = 52;
+  const W = 1080, left = 64, right = 24, bottom = 52;
+  const point = (cx, cy, e, onFront, title = '') => {
+    if (withEmojis) return `<text x="${cx}" y="${cy + (onFront ? 6 : 4.5)}" text-anchor="middle" font-size="${onFront ? 14 : 11}">${title}${ENC_MARK[e]}</text>`;
+    const edge = onFront ? ' r="6.5" stroke="var(--surface)" stroke-width="2"' : ' r="4.5" opacity=".55"';
+    return `<circle cx="${cx}" cy="${cy}" fill="${encColor(e)}"${edge}>${title}</circle>`;
+  };
+  // The legend sits above the plot, boxed, so it is read before the points; it wraps, and the plot starts below it.
+  const encs = [...ENCS.map(e => e[0]), 'end-to-end'].filter(e => rows.some(r => r.encoding === e));
+  const items = [...encs.map(e => [point(0, 0, e, false), ENC_LABEL[e]]), ['<line x1="-8" x2="6" stroke="var(--warn)" stroke-width="2"/>', 'Pareto front']];
+  let lx = left + 16, ly = 23, legendW = 0, legend = '';
+  items.forEach(([mark, t]) => {
+    const w = 30 + t.length * 8;
+    if (lx + w > W - right) { lx = left + 16; ly += 24; }
+    legend += `<g transform="translate(${lx + 6} ${ly}) scale(1.3)">${mark}</g><text class="lbl" x="${lx + 18}" y="${ly + 5}">${t}</text>`;
+    lx += w;
+    legendW = Math.max(legendW, lx - left);
+  });
+  const top = ly + 37, H = 480 + top;
   const lt = rows.map(r => Math.log10(timeOf[r.entry]));
   const tMin = Math.floor(Math.min(...lt)), tMax = Math.ceil(Math.max(...lt));
   const eMin = Math.floor((Math.min(...rows.map(r => r.elo)) - 60) / 200) * 200;
@@ -765,11 +790,6 @@ function drawPareto(board, front) {
     s += `<path d="${path}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linejoin="round"/>`;
   }
   const tip = r => `<title>${r.entry}: Elo ${fmt(r.elo)}, ${fmt(timeOf[r.entry], 2)} s per 1K rows</title>`;
-  const point = (cx, cy, e, onFront, title = '') => {
-    if (withEmojis) return `<text x="${cx}" y="${cy + (onFront ? 6 : 4.5)}" text-anchor="middle" font-size="${onFront ? 14 : 11}">${title}${ENC_MARK[e]}</text>`;
-    const edge = onFront ? ' r="6.5" stroke="var(--surface)" stroke-width="2"' : ' r="4.5" opacity=".55"';
-    return `<circle cx="${cx}" cy="${cy}" fill="${encColor(e)}"${edge}>${title}</circle>`;
-  };
   // With colored points the color carries the encoding; it is named too once two encodings share the board.
   const encTag = r => encSel.length < 2 ? '' : ` <tspan fill="${encColor(r.encoding)}" font-weight="600">${ENC_LABEL[r.encoding]}</tspan>`;
   const boxes = rows.map(r => ({ x0: px(r) - 6, x1: px(r) + 6, y0: py(r) - 6, y1: py(r) + 6 }));
@@ -805,16 +825,7 @@ function drawPareto(board, front) {
       if (!hit(box)) { boxes.push(box); s += `<text class="other" x="${x0}" y="${y0 + 10}">${r.model}</text>`; break; }
     }
   });
-  // The legend sits above the plot, boxed, so it is read before the points.
-  const encs = [...ENCS.map(e => e[0]), 'end-to-end'].filter(e => rows.some(r => r.encoding === e));
-  const items = [...encs.map(e => [point(0, 0, e, false), ENC_LABEL[e]]), ['<line x1="-8" x2="6" stroke="var(--warn)" stroke-width="2"/>', 'Pareto front']];
-  const widths = items.map(([, t]) => 30 + t.length * 8), legendW = widths.reduce((a, b) => a + b, 0) + 16;
-  s += `<rect x="${left}" y="8" width="${legendW}" height="30" rx="15" fill="var(--bg)" stroke="var(--line)"/>`;
-  let lx = left + 16;
-  items.forEach(([mark, t], i) => {
-    s += `<g transform="translate(${lx + 6} 23) scale(1.3)">${mark}</g><text class="lbl" x="${lx + 18}" y="28">${t}</text>`;
-    lx += widths[i];
-  });
+  s += `<rect x="${left}" y="8" width="${legendW}" height="${ly + 7}" rx="15" fill="var(--bg)" stroke="var(--line)"/>${legend}`;
   s += '</svg>';
   document.getElementById('paretoChart').innerHTML = `<div style="padding:12px 8px 4px">${s}</div>`;
 }
@@ -926,9 +937,18 @@ function modelPicker() {
 function drawElo(board) {
   const groups = [];
   board.forEach(r => { let g = groups.find(g => g.model === r.model); if (!g) groups.push(g = { model: r.model, rows: [] }); g.rows.push(r); });
-  const ORDER = ['frozen', 'large', 'tar', 'large-tar', 'tfidf', 'tile', 'case', 'lighttar', 'large-lighttar', 'mmview', 'large-mmview', 'end-to-end'];
+  const ORDER = ['frozen', 'large', 'tar', 'large-tar', 'tfidf', 'tile', 'case', 'lighttar', 'large-lighttar', 'mmview', 'large-mmview', 'lighttar-mmview', 'large-lighttar-mmview', 'end-to-end'];
   groups.forEach(g => g.rows.sort((a, b) => ORDER.indexOf(a.encoding) - ORDER.indexOf(b.encoding)));
-  const W = 1080, H = 460, left = 56, right = 16, top = 40, bottom = 116, slot = (W - left - right) / groups.length;
+  const W = 1080, left = 56, right = 16, bottom = 116;
+  // The legend wraps, and the plot starts below its last row.
+  let lx = left, ly = 16, legend = '';
+  ORDER.filter(e => board.some(r => r.encoding === e)).forEach(e => {
+    const w = 26 + ENC_LABEL[e].length * 7;
+    if (lx + w > W - right) { lx = left; ly += 20; }
+    legend += `<circle cx="${lx + 6}" cy="${ly}" r="5" fill="${encColor(e)}"/><text x="${lx + 16}" y="${ly + 4}">${ENC_LABEL[e]}</text>`;
+    lx += w + 18;
+  });
+  const top = ly + 24, H = 420 + top, slot = (W - left - right) / groups.length;
   const lo = Math.min(1000, ...board.map(r => showCI ? r.lo : r.elo)), hi = Math.max(...board.map(r => showCI ? r.hi : r.elo));
   const step = hi - lo > 1200 ? 400 : 200;
   const min = Math.floor((lo - 50) / step) * step, max = Math.ceil((hi + 50) / step) * step;
@@ -941,11 +961,7 @@ function drawElo(board) {
     s += `<text x="${left - 10}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
   }
   s += `<line x1="${left}" x2="${W - right}" y1="${y(1000)}" y2="${y(1000)}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
-  let lx = left;
-  ORDER.filter(e => board.some(r => r.encoding === e)).forEach(e => {
-    s += `<circle cx="${lx + 6}" cy="16" r="5" fill="${encColor(e)}"/><text x="${lx + 16}" y="20">${ENC_LABEL[e]}</text>`;
-    lx += 26 + ENC_LABEL[e].length * 7 + 18;
-  });
+  s += legend;
   const xOf = (g, i, j) => left + (i + 0.5) * slot + (j - (g.rows.length - 1) / 2) * Math.min(12, slot * 0.7 / g.rows.length);
   // Each encoding's dots joined across the models, so its line reads against the others; not with Pareto models only.
   if (!plotOnly.model) ORDER.forEach(e => {

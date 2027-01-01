@@ -86,7 +86,9 @@ copies of TAR-S fine-tuned with seeds 42 to 45 and 4 frozen layers; each view re
 ensemble (see Interfaces). Those runs are in `multabench/leaderboard/models_mmview/`, as a tenth entry, e.g. `TabPFN-3.5
 (MMView-S)`, listed only for the models MMView wraps. A run pays both MMView caches' encoding, timed on A100s, and the
 copies' fine-tuning. They also ran MMView on the large encoders, in `multabench/leaderboard/models_large_mmview/`, as an
-eleventh entry, e.g. `TabPFN-3.5 (MMView-L)`.
+eleventh entry, e.g. `TabPFN-3.5 (MMView-L)`. The same models ran LightTAR-MMView, with LightTAR's features in place of
+the 4 fine-tuned copies, in `multabench/leaderboard/models_lighttar_mmview/` and `models_large_lighttar_mmview/`, as two
+more entries, e.g. `TabPFN-3.5 (LightTAR-MMView-S)`.
 
 `MISSING_REASONS` in `multabench/leaderboard/export.py` says why each entry lacks a result on a dataset; the Space lists
 these runs, and the entries not run yet, under the board.

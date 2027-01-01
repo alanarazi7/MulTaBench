@@ -35,6 +35,9 @@ LARGE_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lar
 MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_mmview")
 # The same with 8 views of the large encoders.
 LARGE_MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_mmview")
+# MMView with LightTAR's features in place of the 4 fine-tuned copies, on the small encoders and on the large ones.
+LIGHTTAR_MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lighttar_mmview")
+LARGE_LIGHTTAR_MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar_mmview")
 ANCHOR = "RandomForest"
 INIT = 1000
 
