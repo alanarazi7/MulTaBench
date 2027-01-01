@@ -25,9 +25,7 @@ botocore==1.44.18
     #   boto3
     #   s3transfer
 certifi==2026.11.20
-    # via
-    #   -c /databricks/dynamic-secrets/shared/managed-package-constraints/constraints.txt
-    #   requests
+    # via requests
 charset-normalizer==3.5.3
     # via requests
 click==8.5.1
@@ -97,8 +95,6 @@ kernels==0.19.1
     # via transformers
 kiwisolver==1.5.1
     # via matplotlib
-lighttar==0.1.0
-    # via multabench (pyproject.toml)
 markdown-it-py==4.3.0
     # via rich
 markupsafe==3.0.4
@@ -125,7 +121,6 @@ numpy==2.4.6
     #   autogluon-core
     #   autogluon-features
     #   contourpy
-    #   lighttar
     #   matplotlib
     #   pandas
     #   peft
@@ -194,7 +189,6 @@ pandas==2.3.3
     #   autogluon-common
     #   autogluon-core
     #   autogluon-features
-    #   lighttar
     #   skrub
     #   tabsil
 peft==0.22.0
@@ -272,7 +266,6 @@ scikit-learn==1.9.1
     #   autogluon-common
     #   autogluon-core
     #   autogluon-features
-    #   lighttar
     #   skrub
     #   tabsil
 scipy==1.17.1
