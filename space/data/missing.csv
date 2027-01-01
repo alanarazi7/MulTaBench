@@ -1,18 +1,34 @@
 entry,model,encoding,dataset,tier,task,modality,folds,reason
+Causilo (LightTAR-S),Causilo,lighttar,,,,,480,Frozen-S only
+Causilo (LightTAR-L),Causilo,large-lighttar,,,,,480,Frozen-S only
+EXAONE-Tabular (LightTAR-S),EXAONE-Tabular,lighttar,,,,,480,Frozen-S only
+EXAONE-Tabular (LightTAR-L),EXAONE-Tabular,large-lighttar,,,,,480,Frozen-S only
 LimiX-2 (MMView-S),LimiX-2,mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
 LimiX-2 (MMView-L),LimiX-2,large-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
-Mitra-v2 (LightTAR),Mitra-v2,lighttar,,,,,480,Frozen-S only
+Mitra-v2 (LegacyLightTAR-S),Mitra-v2,legacy-lighttar,,,,,480,Frozen-S only
+Mitra-v2 (LegacyLightTAR-L),Mitra-v2,large-legacy-lighttar,,,,,480,Frozen-S only
+Mitra-v2 (LightTAR-S),Mitra-v2,lighttar,,,,,480,Frozen-S only
 Mitra-v2 (LightTAR-L),Mitra-v2,large-lighttar,,,,,480,Frozen-S only
+TabDPT (LegacyLightTAR-L),TabDPT,large-legacy-lighttar,,,,,480,Frozen-S only
+TabDPT (LightTAR-S),TabDPT,lighttar,,,,,480,Frozen-S only
 TabDPT (LightTAR-L),TabDPT,large-lighttar,,,,,480,Frozen-S only
+TabPFN-3.5-Fast (LightTAR-S),TabPFN-3.5-Fast,lighttar,,,,,480,Frozen-S only
+TabPFN-3.5-Fast (LightTAR-L),TabPFN-3.5-Fast,large-lighttar,,,,,480,Frozen-S only
 TabSil 1.5 (Frozen-L),TabSil 1.5,large,,,,,480,Frozen-S only
 TabSil 1.5 (TF-IDF),TabSil 1.5,tfidf,,,,,240,Frozen-S only
 TabSil 1.5 (TILE),TabSil 1.5,tile,,,,,240,Frozen-S only
 TabSil 1.5 (CASE),TabSil 1.5,case,,,,,240,Frozen-S only
-TabSil 1.5 (LightTAR),TabSil 1.5,lighttar,,,,,480,Frozen-S only
+TabSil 1.5 (LegacyLightTAR-S),TabSil 1.5,legacy-lighttar,,,,,480,Frozen-S only
+TabSil 1.5 (LegacyLightTAR-L),TabSil 1.5,large-legacy-lighttar,,,,,480,Frozen-S only
+TabSil 1.5 (LightTAR-S),TabSil 1.5,lighttar,,,,,480,Frozen-S only
 TabSil 1.5 (LightTAR-L),TabSil 1.5,large-lighttar,,,,,480,Frozen-S only
 Thinkcat-Small (Frozen-L),Thinkcat-Small,large,,,,,480,Frozen-S only
 Thinkcat-Small (TF-IDF),Thinkcat-Small,tfidf,,,,,240,Frozen-S only
 Thinkcat-Small (TILE),Thinkcat-Small,tile,,,,,240,Frozen-S only
 Thinkcat-Small (CASE),Thinkcat-Small,case,,,,,240,Frozen-S only
-Thinkcat-Small (LightTAR),Thinkcat-Small,lighttar,,,,,480,Frozen-S only
+Thinkcat-Small (LegacyLightTAR-S),Thinkcat-Small,legacy-lighttar,,,,,480,Frozen-S only
+Thinkcat-Small (LegacyLightTAR-L),Thinkcat-Small,large-legacy-lighttar,,,,,480,Frozen-S only
+Thinkcat-Small (LightTAR-S),Thinkcat-Small,lighttar,,,,,480,Frozen-S only
 Thinkcat-Small (LightTAR-L),Thinkcat-Small,large-lighttar,,,,,480,Frozen-S only
+Xiaomi-TabLDM (LightTAR-S),Xiaomi-TabLDM,lighttar,,,,,480,Frozen-S only
+Xiaomi-TabLDM (LightTAR-L),Xiaomi-TabLDM,large-lighttar,,,,,480,Frozen-S only

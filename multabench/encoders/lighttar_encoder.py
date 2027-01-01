@@ -1,11 +1,10 @@
-"""LightTAR 0.2 (Shapira et al., 2026, https://arxiv.org/abs/2611.17600) as released, on all text columns together
+"""LightTAR (Shapira et al., 2026, https://arxiv.org/abs/2611.17600) as released, on all text columns together
 (each column's PCA of frozen E5 and its five default feature groups, some read from all columns at once), or on the
 image column (PCA of frozen DINO, neighbors, attention and PLS); it fits the two kinds separately (see its README).
 The -lighttar encoders run 0.2.2's GatedLightTAR, which keeps LightTAR's features or only the frozen PCA, as a small
-LightGBM prefers on inner folds of the training rows; -lighttar-023 and -lighttar-020 run 0.2.3 and 0.2.0 without the
-gate. Their features
-depend on the fold's training rows and target, not on the model, so they are cached per fold: the training rows'
-out-of-fold features and the test rows' from the fit on all training rows. Needs the encoder's extra (LIGHTTAR_RELEASES)."""
+LightGBM prefers on inner folds of the training rows; -lighttar-023 runs 0.2.3 without the gate. Their features depend
+on the fold's training rows and target, not on the model, so they are cached per fold: the training rows' out-of-fold
+features and the test rows' from the fit on all training rows. Needs the encoder's extra (LIGHTTAR_RELEASES)."""
 import math
 from typing import Dict, List, Optional, Tuple
 

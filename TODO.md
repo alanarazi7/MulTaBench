@@ -14,12 +14,14 @@ file as the PRs that complete them are merged.
 
 ## Runs
 
+- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR), now that the selected models have 0.2.3 entries: its entries and results
+      (`models_legacy_lighttar/`, `models_large_legacy_lighttar/`), the four `-lighttar` encoders, the gate
+      (`gate_lighttar`, `GATED_LIGHTTAR_ENCODERS`), its pins, costs, docs and tests. Make 0.2.3 the `lighttar` extra
+      and update the locks. The other models then have no LightTAR entry.
 - [ ] TILE: LimiX-2 on Melbourne Airbnb, 6 runs, flagged missing. Its 10K × 1,646 training context nearly fills the
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
       in the wrapper, or a GPU with more memory, which the official runs' hardware rules out.
-- [ ] LightTAR-L Legacy: TabM on Melbourne Airbnb, fold 1, flagged missing: TabM predicts NaN, so `log_loss` fails.
-      Other encodings are fine: find which LightTAR features blow up TabM's training.
 
 - [ ] Move `benchmark.py`, `sweep.py` and `collect_results.py` into the package, like
       `multabench.embeddings.embed`, so they run with `python -m` without a checkout.
@@ -27,8 +29,6 @@ file as the PRs that complete them are merged.
       encoder resolution, running and writing the result), leaving the script a thin entry point.
 - [ ] Separate LightTAR-MMView from MMView: today it is only an `mmview*` model run with a `-lighttar-023` encoder,
       through special cases in `MMView._views`. Give it a named encoder that returns its 8 views, and split `_views`.
-- [ ] Clean up the LightTAR variants (`-lighttar-legacy`, `-lighttar-020`, `-lighttar`, `-lighttar-023`): keep only
-      those the leaderboard shows, and remove the others' encoders, extras and docs.
 - [ ] `sweep.py` takes one `--sbatch`, so a sweep mixing CPU and GPU runs has to be split in two by
       hand. Group its runs by `run_hardware` and take a second set of sbatch arguments for CPU runs.
 - [ ] AutoGluon multimodal, the last end-to-end model, which takes the raw table without our preprocessing; the paper

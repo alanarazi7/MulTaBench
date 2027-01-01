@@ -164,7 +164,7 @@ def _lookup(cache: CachedEmbeddings, x: pd.DataFrame, encoder: CachedEncoder) ->
 
 def _lookup_lighttar(cache: CachedEmbeddings, x: pd.DataFrame, encoder: CachedEncoder, train_idx: np.ndarray,
                      test_idx: np.ndarray) -> Dict[str, Dict[str, np.ndarray]]:
-    """LightTAR 0.2.0's features of each row, keyed by its index and cells (texts after the missing-text fill)."""
+    """LightTAR's features of each row, keyed by its index and cells (texts after the missing-text fill)."""
     from multabench.encoders.lighttar_encoder import lighttar_row_keys
     features = cache.meta["features"]
     images = set(features) if isinstance(encoder, ImageEncoder) else set()

@@ -73,12 +73,9 @@ tabsil = ["tabsil == 0.2.2"]
 autogluon-mm = ["autogluon.multimodal"]
 # TIMF and TI-Adapter need tabpfn>=10.3: their own lock, requirements-timf.txt, and venv.
 timf = ["timf-tiadapter == 0.1.3"]
-# LightTAR 0.2.2 (with LightGBM for its gate) for the -lighttar encoders, 0.2.3 for -lighttar-023, 0.2.0 for
-# -lighttar-020, 0.1.0 for -lighttar-legacy; each replaces the others in any env.
+# LightTAR 0.2.2 (with LightGBM for its gate) for the -lighttar encoders, 0.2.3 for -lighttar-023; one per env.
 lighttar = ["lighttar == 0.2.2", "lightgbm"]
 lighttar-023 = ["lighttar == 0.2.3"]
-lighttar-020 = ["lighttar == 0.2.0"]
-lighttar-legacy = ["lighttar == 0.1.0"]
 # The Elo leaderboard: TabArena's bencheval, at the daily build of its main branch the leaderboard was computed with.
 leaderboard = ["bencheval == 0.1.1.dev20261015010754"]
 dev = ["pytest"]
@@ -94,7 +91,7 @@ include = ["multabench*"]
 # The published runs of every encoding, for load_published_results, and the pinned Hugging Face revisions.
 [tool.setuptools.package-data]
 "multabench.leaderboard" = ["models/*.csv", "models_tar/*.csv", "models_large/*.csv", "models_large_tar/*.csv",
-                           "models_lighttar/*.csv", "models_large_lighttar/*.csv", "models_tile/*.csv",
-                           "models_tfidf/*.csv", "models_case/*.csv", "models_mmview/*.csv",
-                           "models_large_mmview/*.csv"]
+                            "models_legacy_lighttar/*.csv", "models_large_legacy_lighttar/*.csv",
+                            "models_lighttar/*.csv", "models_large_lighttar/*.csv", "models_tile/*.csv", "models_tfidf/*.csv",
+                            "models_case/*.csv", "models_mmview/*.csv", "models_large_mmview/*.csv"]
 "multabench.datasets" = ["revisions.json"]

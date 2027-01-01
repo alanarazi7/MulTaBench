@@ -28,9 +28,12 @@ TILE_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_tile")
 TFIDF_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_tfidf")
 # Runs of the CASE interface around each model, on the text datasets.
 CASE_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_case")
-# Runs with LightTAR 0.2.0's features of each text or image column, from frozen e5-small or DINOv3-small.
+# Runs with LightTAR 0.2.2's gated features of each text or image column, from frozen e5-small or DINOv3-small.
+LEGACY_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_legacy_lighttar")
+# The same from frozen e5-large or DINOv3-large.
+LARGE_LEGACY_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_legacy_lighttar")
+# Runs with LightTAR 0.2.3's features, which have no gate, from the frozen small encoders, and from the large ones.
 LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_lighttar")
-# Runs with LightTAR 0.2.2's gated features of each text or image column, from frozen e5-large or DINOv3-large.
 LARGE_LIGHTTAR_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_large_lighttar")
 # Runs of MMView's models, each reading 8 views of the small encoders: 4 fine-tuned copies and 4 frozen layers.
 MMVIEW_RESULTS_DIR = os.path.join(os.path.dirname(__file__), "models_mmview")
