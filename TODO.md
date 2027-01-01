@@ -14,10 +14,10 @@ file as the PRs that complete them are merged.
 
 ## Runs
 
-- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR), now that every active model has its 0.2.3 entries: its entries and results
+- [ ] Remove LightTAR 0.2.2 (LegacyLightTAR), now that the selected models have 0.2.3 entries: its entries and results
       (`models_legacy_lighttar/`, `models_large_legacy_lighttar/`), the four `-lighttar` encoders, the gate
       (`gate_lighttar`, `GATED_LIGHTTAR_ENCODERS`), its pins, costs, docs and tests. Make 0.2.3 the `lighttar` extra
-      and update the locks. Inactive models then have no LightTAR entry.
+      and update the locks. The other models then have no LightTAR entry.
 - [ ] TILE: LimiX-2 on Melbourne Airbnb, 6 runs, flagged missing. Its 10K × 1,646 training context nearly fills the
       H100, and LimiX-2 recomputes it for every test batch, which goes out of memory down to 9 rows in the first of 32
       members. Leads: compute the training context once per member and reuse it for every test batch, upstream or
@@ -56,7 +56,7 @@ file as the PRs that complete them are merged.
 
 ## Submission policy
 
-Every model runs on Frozen-S, and only the active ones, `MAINTAINED_MODELS`, with the other encoders but TAR (see
+Every model runs on Frozen-S, and only the selected ones, `SELECTED_MODELS`, with the other encoders but TAR (see
 `docs/protocol.md`). Still to decide:
 
 - [ ] Check on the original grid how well a model's Frozen-S rank predicts its rank with the other encoders, i.e. what

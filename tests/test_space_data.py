@@ -4,10 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from multabench.benchmark.maintained import ON_REQUEST_ENCODINGS
-from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, RAW_IMAGE_MODELS,
-                                           SPACE_DATA_DIR, WRAPS_SOME, _encoding_board, cost, encoding_leaderboards,
-                                           leaderboards, load_entries, missing, per_dataset)
+from multabench.benchmark.selected import END_TO_END_MODELS, ON_REQUEST_ENCODINGS, SELECTED_MODELS
+from multabench.leaderboard.export import (ENCODINGS, ENTRY, FROZEN_ONLY, NOT_RUN, RAW_IMAGE_MODELS, SPACE_DATA_DIR,
+                                           WRAPS_SOME, _encoding_board, cost, encoding_leaderboards, leaderboards,
+                                           load_entries, missing, per_dataset)
 from multabench.result_keys import ResultKey, RunStatus
 
 
@@ -47,13 +47,18 @@ def test_a_model_without_the_on_request_encodings_stays_on_the_encoding_board(ru
 
 def test_each_model_reading_embeddings_has_an_entry_per_encoding(runs):
     encodings = runs.groupby(ResultKey.MODEL)["encoding"].unique().map(sorted)
-    end_to_end = ["ConTextTab", "TabSTAR-v1.1", *RAW_IMAGE_MODELS]
+    end_to_end = sorted(END_TO_END_MODELS)
     assert set(encodings[end_to_end].map(tuple)) == {("end-to-end",)}
     encodings = encodings.drop(end_to_end)
     not_run = missing(runs).query("reason in [@NOT_RUN, @FROZEN_ONLY]").groupby(ResultKey.MODEL)["encoding"].unique()
     for model, found in encodings.items():
         expected = [e for e in ENCODINGS if e not in {*WRAPS_SOME, *ON_REQUEST_ENCODINGS} or e in found]
         assert sorted([*found, *not_run.get(model, [])]) == sorted(expected), model
+
+
+def test_the_space_marks_the_selected_models():
+    models = pd.read_csv(os.path.join(SPACE_DATA_DIR, "models.csv"))
+    assert set(models[models["selected"] == "yes"]["model"]) == SELECTED_MODELS
 
 
 def test_the_space_per_dataset_results_follow_the_results(runs):

@@ -632,7 +632,7 @@ const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', 'legacy-lighttar': '🍂', 'large-legacy-lighttar': '🍁', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'end-to-end': '🔚' };
 const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
-// Inactive models run on Frozen-S only, so their other encodings are not missing runs.
+// Models that are not selected run on Frozen-S only, so their other encodings are not missing runs.
 const FROZEN_ONLY = 'Frozen-S only';
 const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_ONLY && encSel.includes(r.encoding) && modelShown(r.model))
   .map(r => r.model))];
@@ -838,6 +838,7 @@ let encSel = restore('encodings', ENCS.map(e => e[0]));
 const MODELS = [...new Set(Object.values(D.boards).flat().map(r => r.model))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 let modelsOff = new Set(restore('models_hidden', MODELS, []));
 // Hiding every model shows them all, as with the encodings.
+const UNSELECTED = MODELS.filter(m => D.info[m]?.selected !== 'yes');
 const modelShown = m => modelsOff.size === MODELS.length || !modelsOff.has(m);
 // Each board rates every entry; the encodings and models picked only choose which of them are shown.
 const slice = board => board.filter(r => (r.encoding === 'end-to-end' || encSel.includes(r.encoding)) && modelShown(r.model));
@@ -885,7 +886,7 @@ function encodingToggles() {
   if (picked.length && !textOnly) box.appendChild(note);
 }
 
-// A button opening a list of every model with a checkbox, a search box, and All and None.
+// A button opening a list of every model with a checkbox, a search box, and All, Selected and None.
 function modelPicker() {
   const box = document.getElementById('modelPick');
   if (!box.querySelector('.modelmenu')) {
@@ -895,6 +896,8 @@ function modelPicker() {
     const search = el('input', { type: 'search', placeholder: 'Search models', 'aria-label': 'Search models' });
     const set = off => { modelsOff = new Set(off); store.set('models_hidden', JSON.stringify([...modelsOff])); render(); };
     const all = el('button', { type: 'button', onclick: () => set([]) }, 'All');
+    const selected = el('button', { type: 'button', onclick: () => set(UNSELECTED),
+      title: 'A diverse set of models, run with every encoder or end-to-end' }, 'Selected');
     const none = el('button', { type: 'button', onclick: () => set(MODELS), title: 'Untick every model, to then tick a few' }, 'None');
     const list = el('div', { className: 'list' });
     MODELS.forEach(m => {
@@ -908,7 +911,7 @@ function modelPicker() {
     });
     search.oninput = () => list.querySelectorAll('label').forEach(l => { l.hidden = !l.dataset.name.includes(search.value.trim().toLowerCase()); });
     menu.append(search, el('div', { className: 'row' }), list);
-    menu.querySelector('.row').append(all, none);
+    menu.querySelector('.row').append(all, selected, none);
     const open = v => { menu.hidden = !v; toggle.setAttribute('aria-expanded', v); if (v) search.focus(); };
     toggle.onclick = () => open(menu.hidden);
     document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
@@ -917,7 +920,9 @@ function modelPicker() {
     open(false);
   }
   const shown = MODELS.filter(modelShown).length;
-  const label = modelsOff.size === MODELS.length ? 'Tick models' : shown === MODELS.length ? 'All' : `${shown} of ${MODELS.length}`;
+  const onlySelected = modelsOff.size === UNSELECTED.length && UNSELECTED.every(m => modelsOff.has(m));
+  const label = modelsOff.size === MODELS.length ? 'Tick models' : shown === MODELS.length ? 'All'
+    : onlySelected ? 'Selected' : `${shown} of ${MODELS.length}`;
   box.querySelector('.modeltoggle').innerHTML = `${label}<span class="n">▾</span>`;
   box.querySelector('.modeltoggle').setAttribute('aria-pressed', shown < MODELS.length);
   box.querySelectorAll('.list input').forEach(cb => { cb.checked = !modelsOff.has(cb.value); });
@@ -1039,7 +1044,7 @@ function renderBoard() {
   document.getElementById('boardNote').innerHTML = [`<b>${names.length} datasets</b>` + (names.length < 10 ? ' (few, so wide intervals)' : ''),
     line('Datasets', 'tier', TIERS), line('Task', 'task', TASKS), line('Modality', 'modality', MODS),
     ...(frozenSOnly().length ? [`<span class="label">Frozen-S only</span> ${frozenSOnly().join(', ')}. `
-      + 'These models are inactive: only the active ones run with the other encoders, TAR only on request. '
+      + 'These models are not selected: only the selected ones run with the other encoders, TAR only on request. '
       + '<a href="https://github.com/alanarazi7/MulTaBench/blob/master/docs/protocol.md#coverage">Policy</a>'] : [])].join('<br>');
   // The front is over every entry: the Rows choice shapes only the Leaderboard tab's plot and table.
   const front = paretoFront(entries);

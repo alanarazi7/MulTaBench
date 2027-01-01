@@ -7,7 +7,7 @@ import subprocess
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from multabench.benchmark.load import download_dataset
-from multabench.benchmark.maintained import ON_REQUEST_ENCODERS
+from multabench.benchmark.selected import ON_REQUEST_ENCODERS
 from multabench.benchmark.runs import Run
 from multabench.benchmark.splits import Size
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
@@ -70,9 +70,9 @@ def csv_arg(choices=None, cast=str):
     return parse
 
 
-def unmaintained_runs(runs: List[Run], maintained: Set[str], interfaces: Set[str]) -> List[Run]:
-    """Runs off Frozen-S (another encoder or an interface) of a model outside the maintained ones, by short name."""
-    return [run for run in runs if run.model not in maintained
+def unselected_runs(runs: List[Run], selected: Set[str], interfaces: Set[str]) -> List[Run]:
+    """Runs off Frozen-S (another encoder or an interface) of a model outside the selected ones, by short name."""
+    return [run for run in runs if run.model not in selected
             and (run.model in interfaces or run.text_encoder not in (None, DEFAULT_TEXT_ENCODER)
                  or run.image_encoder not in (None, DEFAULT_IMAGE_ENCODER))]
 
