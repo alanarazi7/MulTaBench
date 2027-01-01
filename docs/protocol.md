@@ -24,16 +24,19 @@ output coding, and Mitra-v2 mitra-finetune's class hierarchy; TabArena leaves th
 v2.5 instead. Mitra-v2 halves its context on MUL_TEXT_MELBOURNE_AIRBNB, whose 680 features run it out of GPU memory.
 Mitra-v2, TabPFN-v2 and v2.5 failed on these datasets at 1ae2320, and were rerun from b71ecb7.
 
-Every model runs on Frozen-S, the frozen small encoders above. Only the active models, `MAINTAINED_MODELS` in
-`multabench/benchmark/maintained.py`, also run on the other encodings below and on any added later. The others are
-inactive, and keep the results they have:
+Every model that reads embeddings runs on Frozen-S, the frozen small encoders above. Only the selected models,
+`SELECTED_MODELS` in `multabench/benchmark/selected.py`, also run on the other encodings below and on any added later.
+The others keep the results they have:
 
-- A new model that does not stand out from the existing ones may run on Frozen-S only, and is then inactive.
-- A model that ran on every encoding may become inactive later. Some reasons are objective, such as its cost. Others are
-  relative to the other models, to keep the active set diverse.
+- A new model that does not stand out from the existing ones may run on Frozen-S only, and is then not selected.
+- A model that ran on every encoding may leave the selection later. Some reasons are objective, such as its cost. Others
+  are relative to the other models, to keep the selection diverse.
+
+The end-to-end models (`END_TO_END_MODELS`) are selected too, though they take no other encoding. The Selected button
+in the Space's Models menu shows only the selected models, from the `selected` column of `space/data/models.csv`.
 
 TAR-S and TAR-L, the fine-tuned encoders below, stay on the leaderboard with the results they have, but are no longer
-run on new models, active or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
+run on new models, selected or not, unless specifically asked for (`ON_REQUEST_ENCODINGS`, in the same file). Over all
 datasets, TAR-S rates below Frozen-S (987 against 1000 Elo) at about 7 times its time per 1K rows, and TAR-L below
 LightTAR-L (1137 against 1242) at about 6 times its time. `sweep.py --official` refuses their encoders.
 
@@ -76,7 +79,7 @@ features of each column behind its gate, fitted on each fold's training rows and
 [embeddings](embeddings.md)). Those runs are in
 `multabench/leaderboard/models_lighttar/`, as an eighth entry, e.g. `LimiX-2 (LightTAR)`.
 
-The 22 models then active also ran the same gated LightTAR 0.2.2 on the large encoders, with
+The 22 models then selected also ran the same gated LightTAR 0.2.2 on the large encoders, with
 `--text_encoder e5-large-lighttar` and `--image_encoder dino-large-lighttar`, whose text stays frozen `e5-large`. Those
 runs are in `multabench/leaderboard/models_large_lighttar/`, as a ninth entry, e.g. `LimiX-2 (LightTAR-L)`.
 
