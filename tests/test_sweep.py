@@ -6,7 +6,7 @@ from multabench.benchmark.splits import Size
 from multabench.benchmark import sweep
 from multabench.benchmark.sweep import (DEFAULT_IMAGE_ENCODERS, DEFAULT_TEXT_ENCODERS,
                                         encoder_pairs, list_runs, on_request_encoders, pending_runs, prefetch,
-                                        sbatch_commands, select_datasets, unmaintained_runs, venv_python,
+                                        sbatch_commands, select_datasets, unselected_runs, venv_python,
                                         write_jobs_file, write_slurm_script)
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.encoders.constants import ImageEncoder, TextEncoder
@@ -155,17 +155,17 @@ def test_official_sweeps_leave_out_the_fine_tuned_encoders():
     assert on_request_encoders(everything) == {e for e in [*TextEncoder, *ImageEncoder] if e.endswith("-tar")}
 
 
-def test_only_maintained_models_run_off_frozen_s():
+def test_only_selected_models_run_off_frozen_s():
     runs = list_runs(["light", "tabsil15", "tile_tabsil15"], [TEXT, IMAGE_TEXT], DEFAULT_TEXT_ENCODERS,
                      DEFAULT_IMAGE_ENCODERS, folds=[0], size=Size.TEN_K)
-    off = unmaintained_runs(runs, maintained={"light"}, interfaces={"tile_tabsil15"})
+    off = unselected_runs(runs, selected={"light"}, interfaces={"tile_tabsil15"})
     frozen_s = [r for r in runs if r.model == "tabsil15" and r not in off]
     assert {(r.text_encoder, r.image_encoder) for r in frozen_s} == {(TextEncoder.E5_SMALL, None),
                                                                       (TextEncoder.E5_SMALL, ImageEncoder.DINO_SMALL)}
     assert {r.model for r in off} == {"tabsil15", "tile_tabsil15"}
 
 
-def test_every_maintained_model_is_a_baseline():
+def test_every_selected_model_is_a_baseline():
     from benchmark import BASELINES
-    from multabench.benchmark.maintained import MAINTAINED_MODELS
-    assert MAINTAINED_MODELS <= {m.MODEL_NAME for m in BASELINES}
+    from multabench.benchmark.selected import SELECTED_MODELS
+    assert SELECTED_MODELS <= {m.MODEL_NAME for m in BASELINES}

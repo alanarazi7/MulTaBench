@@ -7,7 +7,7 @@ from collections import Counter
 import pandas as pd
 from joblib import Parallel, delayed
 
-from multabench.benchmark.maintained import MAINTAINED_MODELS, ON_REQUEST_ENCODINGS
+from multabench.benchmark.selected import ON_REQUEST_ENCODINGS, SELECTED_MODELS
 from multabench.benchmark.splits import SPLITS
 from multabench.datasets.all_datasets import Modality, MulTaBenchDatasetID, dataset_modality
 from multabench.datasets.info import Tier, dataset_info
@@ -53,7 +53,7 @@ RAW_IMAGE_MODELS = ["TI-Adapter", "TIMF"]
 NOT_RUN = "Not run yet"
 FROZEN_ONLY = "Frozen-S only"
 # Why an entry has no result on a dataset, by encoding, model and dataset; an entry with none at all is not run yet,
-# or for a model outside MAINTAINED_MODELS, Frozen-S only.
+# or for a model outside SELECTED_MODELS, Frozen-S only.
 MISSING_REASONS: dict[tuple[str, str, str], str] = {
     (encoding, "LimiX-2", "MUL_TEXT_SPOTIFY_GENRES"): "Still running after 13 hours" for encoding in WRAPS_SOME}
 
@@ -257,7 +257,7 @@ def missing(runs: pd.DataFrame) -> pd.DataFrame:
         datasets = encoding_datasets(encoding)
         lacking = Counter(d for d in datasets for f in range(SPLITS) if (model, encoding, d, f) not in done)
         if lacking.total() == len(datasets) * SPLITS:
-            reason = NOT_RUN if model in MAINTAINED_MODELS or encoding == "frozen" else FROZEN_ONLY
+            reason = NOT_RUN if model in SELECTED_MODELS or encoding == "frozen" else FROZEN_ONLY
             rows.append((model, encoding, None, lacking.total(), reason))
         else:
             rows += [(model, encoding, d, n, MISSING_REASONS[encoding, model, d]) for d, n in sorted(lacking.items())]

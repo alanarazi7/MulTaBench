@@ -56,7 +56,7 @@ file as the PRs that complete them are merged.
 
 ## Submission policy
 
-Every model runs on Frozen-S, and only the active ones, `MAINTAINED_MODELS`, with the other encoders but TAR (see
+Every model runs on Frozen-S, and only the selected ones, `SELECTED_MODELS`, with the other encoders but TAR (see
 `docs/protocol.md`). Still to decide:
 
 - [ ] Check on the original grid how well a model's Frozen-S rank predicts its rank with the other encoders, i.e. what
