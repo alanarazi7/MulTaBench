@@ -41,8 +41,8 @@ text stays frozen `e5-large`.
 
 LightTAR-MMView combines LightTAR ([paper](https://arxiv.org/abs/2611.17600)) and MMView
 ([paper](https://arxiv.org/abs/2612.40043)) by running MMView's models with these encoders: LightTAR's features, one fit
-per fold, take the place of the 4 fine-tuned copies, and the other 4 views read the frozen layers of the same encoder, so
-nothing is fine-tuned.
+per fold, take the place of the 4 fine-tuned copies, and the other 4 views read the frozen layers of the same encoder,
+so nothing is fine-tuned.
 
 The TILE interface, `multabench/embeddings-tile`, is frozen and cached once per dataset too, but it embeds each
 string cell in the context of its row: the input is the whole row serialized as TILE serializes it, every column but
