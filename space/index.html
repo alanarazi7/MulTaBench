@@ -68,6 +68,7 @@ td.num, th.num { text-align: right; }
 .model a { color: inherit; text-decoration: none; }
 .model a:hover { text-decoration: underline; }
 .mlogo { width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; border-radius: 4px; object-fit: contain; background: #fff; }
+.mlogo.pair { width: 16px; height: 16px; margin: 0 0 0 4px; }
 .dev { font: 500 11px/1 var(--mono); border-radius: 4px; padding: 3px 6px; background: var(--soft); color: var(--muted); }
 .ci { color: var(--muted); font-size: 12.5px; }
 .chart svg { display: block; width: 100%; height: auto; }
@@ -220,8 +221,8 @@ pre.bib { margin: 0; padding: 16px 18px; font: 12.5px/1.5 var(--mono); white-spa
           <li><b class="enc large-lighttar">LightTAR-L</b> 🪽: LightTAR on the frozen large encoders.</li>
           <li><b class="enc mmview">MMView-S</b> 🔭 (<a href="https://arxiv.org/abs/2612.40043">Sergazinov et al., 2026</a>): the model's own ensemble split over 8 views of the small encoders (4 TAR-S seeds, 4 frozen layers), with no added members.</li>
           <li><b class="enc large-mmview">MMView-L</b> 🔬: MMView on the large encoders (4 TAR-L seeds, 4 frozen layers).</li>
-          <li><b class="enc lighttar-mmview">LightTAR-MMView-S</b> 🐦 (<img class="mlogo" src="assets/logos/technion.svg" alt="Technion"> <a href="https://arxiv.org/abs/2611.17600">LightTAR</a>, <img class="mlogo" src="assets/logos/yandex.png" alt="Yandex"> <a href="https://arxiv.org/abs/2612.40043">MMView</a>): MMView-S with LightTAR's features in place of the 4 TAR-S seeds, so nothing is fine-tuned.</li>
-          <li><b class="enc large-lighttar-mmview">LightTAR-MMView-L</b> 🦅: the same on the large encoders.</li>
+          <li><b class="enc lighttar-mmview">LightTAR-MMView-S</b> <img class="mlogo pair" src="assets/logos/technion.svg" alt="Technion"><img class="mlogo pair" src="assets/logos/yandex.png" alt="Yandex"> (<a href="https://arxiv.org/abs/2611.17600">Shapira et al., 2026</a> and <a href="https://arxiv.org/abs/2612.40043">Sergazinov et al., 2026</a>): the two methods combined. MMView-S with LightTAR's features in place of the 4 TAR-S seeds, so nothing is fine-tuned.</li>
+          <li><b class="enc large-lighttar-mmview">LightTAR-MMView-L</b>: LightTAR-MMView on the large encoders.</li>
         </ul>
         </details>
       </div>
@@ -630,7 +631,11 @@ const ENC_TITLE = { frozen: 'Frozen small encoders', tar: 'Small encoders fine-t
 const encColor = e => `var(--${e === 'end-to-end' ? 'e2e' : e})`;
 // A short mark for the encoding, in place of the "(Frozen-S)" or "(TAR-S)" of an entry's name.
 const ENC_MARK = { frozen: '❄️', tar: '🎯', large: '🧊', 'large-tar': '🏹', tfidf: '🔤', tile: '🧱', case: '💼', lighttar: '🪶', 'large-lighttar': '🪽', mmview: '🔭', 'large-mmview': '🔬', 'lighttar-mmview': '🐦', 'large-lighttar-mmview': '🦅', 'end-to-end': '🔚' };
-const encodingCell = (e, extra = '') => `<td><span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${extra}</td>`;
+// LightTAR-MMView combines two methods, so it carries both groups' logos.
+const ENC_LOGOS = Object.fromEntries(['lighttar-mmview', 'large-lighttar-mmview'].map(e => [e, [['technion.svg', 'Technion (LightTAR)'], ['yandex.png', 'Yandex (MMView)']]]));
+const encLogos = e => (ENC_LOGOS[e] || []).map(([f, t]) => `<img class="mlogo pair" src="assets/logos/${f}" alt="" title="${t}">`).join('');
+const encChip = e => `<span class="chip ${e}" title="${ENC_TITLE[e]}">${ENC_LABEL[e]}</span>${encLogos(e)}`;
+const encodingCell = (e, extra = '') => `<td>${encChip(e)}${extra}</td>`;
 const TIERS = [['core', 'Core'], ['extended', 'Extended']];
 // Models that are not selected run on Frozen-S only, so their other encodings are not missing runs.
 const FROZEN_ONLY = 'Frozen-S only';
@@ -638,7 +643,7 @@ const frozenSOnly = () => [...new Set(D.missing.filter(r => r.reason === FROZEN_
   .map(r => r.model))];
 const TASKS = [['classification', 'Classification'], ['regression', 'Regression']];
 const MODS = [['text', 'Text'], ['image', 'Image']];
-const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬'], ['lighttar-mmview', 'LightTAR-MMView-S 🐦'], ['large-lighttar-mmview', 'LightTAR-MMView-L 🦅']];
+const ENCS = [['frozen', 'Frozen-S'], ['tar', 'TAR-S'], ['large', 'Frozen-L'], ['large-tar', 'TAR-L'], ['tfidf', 'TF-IDF 🔤'], ['tile', 'TILE 📝'], ['case', 'CASE 💼'], ['lighttar', 'LightTAR-S 🪶'], ['large-lighttar', 'LightTAR-L 🪽'], ['mmview', 'MMView-S 🔭'], ['large-mmview', 'MMView-L 🔬'], ['lighttar-mmview', 'LightTAR-MMView-S'], ['large-lighttar-mmview', 'LightTAR-MMView-L']];
 const ENC_HINTS = { frozen: 'Small encoders as they are', tar: 'Small encoders fine-tuned on the labels',
   large: 'Large encoders as they are', 'large-tar': 'Large encoders fine-tuned on the labels',
   tfidf: 'TF-IDF + SVD per text column', tile: 'Each cell embedded in its row by Llama-3.1-8B',
@@ -875,7 +880,7 @@ function encodingToggles() {
   box.querySelectorAll('button, .tilenote').forEach(b => b.remove());
   [['all', 'All'], ...ENCS].forEach(([key, label]) => {
     const keys = key === 'all' ? all : [key], na = TEXT_ONLY.includes(key) && !textOnly;
-    const b = el('button', { type: 'button' }, `${label}<span class="n">${na ? '✕' : count(keys)}</span>`);
+    const b = el('button', { type: 'button' }, `${label}${encLogos(key)}<span class="n">${na ? '✕' : count(keys)}</span>`);
     if (ENC_HINTS[key]) b.title = ENC_HINTS[key];
     if (na) { b.classList.add('na'); b.title = `${ENC_HINTS[key]}. Text datasets only: picking it switches Modality to Text`; }
     b.setAttribute('aria-pressed', key === 'all' ? isAll : !isAll && encSel.includes(key));
@@ -1150,7 +1155,7 @@ function renderDatasets() {
   t.querySelectorAll('th[data-k]').forEach(th => { th.onclick = () => { dsSortBy = th.dataset.k || null; renderDatasets(); }; });
   const tb = el('tbody');
   rows.forEach((r, i) => {
-    tb.appendChild(el('tr', {}, `<td class="sticky model"><span class="chip ${r.encoding}" title="${ENC_TITLE[r.encoding]}">${ENC_LABEL[r.encoding]}</span> ${r.model}</td>`
+    tb.appendChild(el('tr', {}, `<td class="sticky model">${encChip(r.encoding)} ${r.model}</td>`
       + `<td class="cell"><b>${fmt(avgRank[r.entry], 1)}</b></td>`
       + names.map(d => { const c = cell[d + '|' + r.entry]; return c ? `<td class="cell" style="background:${shade(c.p)}" title="${tip(c)}">${text(c)}</td>` : '<td class="cell">—</td>'; }).join('')));
   });
