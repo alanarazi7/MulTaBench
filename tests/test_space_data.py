@@ -16,9 +16,18 @@ def runs():
     return load_entries()
 
 
-def test_the_space_leaderboards_follow_the_results(runs):
+@pytest.fixture(scope="module")
+def boards(runs):
+    return leaderboards(runs, bootstraps=2)
+
+
+@pytest.fixture(scope="module")
+def costs(runs):
+    return cost(runs)
+
+
+def test_the_space_leaderboards_follow_the_results(boards):
     shown = pd.read_csv(os.path.join(SPACE_DATA_DIR, "leaderboards.csv"))
-    boards = leaderboards(runs, bootstraps=2)
     assert len(boards.groupby(["tier", "task", "modality"])) == 3 * 3 * 3
     # Entries whose Elo ties can sort either way from one machine to another, so the boards are compared by entry.
     key = ["tier", "task", "modality", ENTRY]
@@ -33,7 +42,11 @@ def test_the_space_encoding_boards_follow_the_results(runs):
     shown = pd.read_csv(os.path.join(SPACE_DATA_DIR, "encodings.csv"))
     boards = encoding_leaderboards(runs, bootstraps=2)
     assert len(boards.groupby(["tier", "task", "modality"])) == 3 * 3 * 3
-    for column in ["tier", "task", "modality", "encoding", "datasets", "models"]:
+    # Tied encodings can sort either way from one machine to another, so the boards are compared by encoding.
+    key = ["tier", "task", "modality", "encoding"]
+    shown, boards = shown.set_index(key).sort_index(), boards.set_index(key).sort_index()
+    assert shown.index.equals(boards.index)
+    for column in ["datasets", "models"]:
         assert (shown[column] == boards[column]).all()
     assert np.allclose(shown["elo"], boards["elo"], atol=1e-3)
 
@@ -71,10 +84,10 @@ def test_the_space_missing_runs_follow_the_results(runs):
     assert shown.fillna("").equals(missing(runs).fillna(""))
 
 
-def test_the_space_cost_follows_the_results(runs):
+def test_the_space_cost_follows_the_results(costs):
     key = ["tier", "task", "modality", ENTRY]
     shown = pd.read_csv(os.path.join(SPACE_DATA_DIR, "cost.csv")).set_index(key).sort_index()
-    computed = cost(runs).set_index(key).sort_index()
+    computed = costs.set_index(key).sort_index()
     assert len(computed.groupby(["tier", "task", "modality"])) == 3 * 3 * 3
     assert shown.index.equals(computed.index)
     for column in ["train_s_per_1k", "inference_s_per_1k", "finetune_s_per_1k", "text_encode_s_per_1k",
@@ -82,23 +95,21 @@ def test_the_space_cost_follows_the_results(runs):
         assert np.allclose(shown[column], computed[column], atol=1e-3)
 
 
-def test_raw_text_models_pay_no_text_encoding(runs):
-    encode = cost(runs).query("tier == 'all' and task == 'all' and modality == 'all'").set_index(ENTRY)
+def test_raw_text_models_pay_no_text_encoding(costs):
+    encode = costs.query("tier == 'all' and task == 'all' and modality == 'all'").set_index(ENTRY)
     assert (encode.loc[["ConTextTab", "TabSTAR-v1.1"], "text_encode_s_per_1k"] == 0).all()
     assert (encode.drop(["ConTextTab", "TabSTAR-v1.1"])["text_encode_s_per_1k"] > 0).all()
     assert (encode["image_encode_s_per_1k"] > 0).all()
 
 
-def test_raw_image_models_are_rated_only_on_image_boards_and_pay_no_image_encoding(runs):
-    boards = leaderboards(runs, bootstraps=2)
+def test_raw_image_models_are_rated_only_on_image_boards_and_pay_no_image_encoding(boards, costs):
     assert set(boards[boards[ENTRY].isin(RAW_IMAGE_MODELS)]["modality"]) == {"image"}
-    encode = cost(runs).query("tier == 'all' and task == 'all'").set_index(ENTRY).loc[RAW_IMAGE_MODELS]
+    encode = costs.query("tier == 'all' and task == 'all'").set_index(ENTRY).loc[RAW_IMAGE_MODELS]
     assert (encode["image_encode_s_per_1k"] == 0).all() and (encode["text_encode_s_per_1k"] > 0).all()
 
 
-def test_the_text_boards_pay_no_image_encoding(runs):
-    encode = cost(runs)
-    assert (encode[encode["modality"] == "text"]["image_encode_s_per_1k"] == 0).all()
+def test_the_text_boards_pay_no_image_encoding(costs):
+    assert (costs[costs["modality"] == "text"]["image_encode_s_per_1k"] == 0).all()
 
 
 def test_every_model_has_a_developer_logo_and_link(runs):
@@ -112,8 +123,8 @@ def test_every_model_has_a_developer_logo_and_link(runs):
     assert models["link"].str.startswith("https://").all()
 
 
-def test_only_tar_lighttar_and_mmview_entries_pay_fine_tuning(runs):
+def test_only_tar_lighttar_and_mmview_entries_pay_fine_tuning(costs):
     """LightTAR pays its fit and transform as fine-tuning, see with_tar_encode_times; MMView its copies' fine-tuning."""
-    finetune = cost(runs).set_index("encoding")["finetune_s_per_1k"]
+    finetune = costs.set_index("encoding")["finetune_s_per_1k"]
     tar = [e for e in ENCODINGS if e.endswith("tar") or e in WRAPS_SOME]
     assert (finetune.loc[tar] > 0).all() and (finetune.drop(tar) == 0).all()

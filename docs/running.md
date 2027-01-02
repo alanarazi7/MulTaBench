@@ -21,8 +21,8 @@ other encoder but the fine-tuned TAR ones (see [protocol](protocol.md#coverage))
 
 Use the model's default hyperparameters, since the leaderboard doesn't tune, and pin anything downloaded, such as
 weights, to a version or commit. Check that `benchmark.py` runs it on a text and an image dataset, and say in the pull
-request on which datasets the model can't run, e.g. too many classes, so they go into `EXPECTED_FAILURES` in
-`tests/test_leaderboard_results.py`. Add a row to `space/data/models.csv` with the developer, a small square logo in
+request on which datasets the model can't run, e.g. too many classes, so they go into `MISSING_REASONS` in
+`multabench/leaderboard/export.py`. Add a row to `space/data/models.csv` with the developer, a small square logo in
 `space/assets/logos/` and a link to the paper or technical report.
 
 ## Environments
