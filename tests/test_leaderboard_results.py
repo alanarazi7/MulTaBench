@@ -59,7 +59,7 @@ def test_each_dataset_uses_the_encoders_of_its_columns(runs):
     name, df, encoding = runs
     embeds_text = MODELS[name].USE_TEXT_EMBEDDINGS
     size = "large" if encoding.startswith("large") else "small"
-    tar = "-lighttar-023" if encoding.endswith("lighttar") else "-tar" if encoding.endswith("tar") else ""
+    tar = "-lighttar-023" if "lighttar" in encoding else "-tar" if encoding.endswith("tar") else ""
     for dataset, encoders in df.groupby(ResultKey.DATASET)[[ResultKey.TEXT_ENCODER, ResultKey.IMAGE_ENCODER]]:
         modality = dataset_modality(MulTaBenchDatasetID[dataset])
         text_tar = tar if modality == Modality.TEXT else ""

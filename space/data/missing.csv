@@ -5,10 +5,13 @@ EXAONE-Tabular (LightTAR-S),EXAONE-Tabular,lighttar,,,,,480,Frozen-S only
 EXAONE-Tabular (LightTAR-L),EXAONE-Tabular,large-lighttar,,,,,480,Frozen-S only
 LimiX-2 (MMView-S),LimiX-2,mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
 LimiX-2 (MMView-L),LimiX-2,large-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Still running after 13 hours
+LimiX-2 (LightTAR-MMView-S),LimiX-2,lighttar-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Takes 7 to 8 hours per run
+LimiX-2 (LightTAR-MMView-L),LimiX-2,large-lighttar-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,6,Takes 7 to 8 hours per run
 Mitra-v2 (LightTAR-S),Mitra-v2,lighttar,,,,,480,Frozen-S only
 Mitra-v2 (LightTAR-L),Mitra-v2,large-lighttar,,,,,480,Frozen-S only
 TabDPT (LightTAR-S),TabDPT,lighttar,,,,,480,Frozen-S only
 TabDPT (LightTAR-L),TabDPT,large-lighttar,,,,,480,Frozen-S only
+TabFM (LightTAR-MMView-L),TabFM,large-lighttar-mmview,MUL_TEXT_SPOTIFY_GENRES,core,classification,text,2,Two folds not run yet
 TabPFN-3.5-Fast (LightTAR-S),TabPFN-3.5-Fast,lighttar,,,,,480,Frozen-S only
 TabPFN-3.5-Fast (LightTAR-L),TabPFN-3.5-Fast,large-lighttar,,,,,480,Frozen-S only
 TabSil 1.5 (Frozen-L),TabSil 1.5,large,,,,,480,Frozen-S only
