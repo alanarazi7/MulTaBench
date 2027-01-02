@@ -7,6 +7,7 @@ import traceback
 
 from multabench.utils.devices import get_device
 from multabench.baselines.autogluon_mm import AutoGluonMM
+from multabench.baselines.bishop1 import Bishop1
 from multabench.baselines.catboost import CatBoost
 from multabench.baselines.causilo import Causilo
 from multabench.baselines.causilo15 import Causilo15
@@ -58,6 +59,7 @@ BASELINES = [TabSTARv1p1,
              Causilo, Causilo15, TabFM,
              TabDPT13, XiaomiTabLDM, EXAONETabular,
              MitraV2, LimiX2, TabSil15, TabPOINT, ThinkcatSmall,
+             Bishop1,
              TIAdapter, TIMF,
              *TILE_MODELS, *CASE_MODELS, *MMVIEW_MODELS]
 
